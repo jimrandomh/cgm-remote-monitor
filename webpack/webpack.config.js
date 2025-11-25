@@ -91,6 +91,16 @@ const rules = [
     }
   },
   {
+    test: /\.(ts|tsx)$/,
+    use: {
+      loader: 'ts-loader',
+      options: {
+        transpileOnly: true
+      }
+    },
+    exclude: /node_modules/
+  },
+  {
     test: /\.css$/i,
     use: [ 'style-loader',
       {
@@ -161,6 +171,7 @@ module.exports = {
     rules
   },
   resolve: {
+    extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
     fallback: {
       'process/browser': require.resolve('process/browser'),
       events: require.resolve('events/')
