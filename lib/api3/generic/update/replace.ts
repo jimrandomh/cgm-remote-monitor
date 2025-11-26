@@ -2,7 +2,7 @@
 
 const apiConst = require('../../const.json')
   , security = require('../../security')
-  , validate = require('./validate.js')
+  , validate = require('./validate')
   , path = require('path')
   , opTools = require('../../shared/operationTools')
   ;

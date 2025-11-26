@@ -22,5 +22,17 @@
 // the Dexcom SGV data.
 'use strict';
 
-require('./lib/server/server');
+const path = require('path');
+
+try {
+  require('ts-node').register({
+    project: path.join(__dirname, 'tsconfig.json'),
+    transpileOnly: true
+  });
+} catch (error) {
+  console.error('ts-node is required to run Nightscout from source. Please run `npm install`.', error);
+  throw error;
+}
+
+require('./lib/server/server.ts');
 

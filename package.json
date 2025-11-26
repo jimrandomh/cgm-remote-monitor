@@ -26,10 +26,10 @@
     "url": "https://github.com/nightscout/cgm-remote-monitor/issues"
   },
   "scripts": {
-    "start": "ts-node --project ./tsconfig.json --transpile-only lib/server/server.js",
-    "test": "env-cmd -f ./my.test.env mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.js --exit ./tests/*.test.js",
-    "test-single": "env-cmd -f ./my.test.env mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.js --exit ./tests/$TEST.test.js",
-    "test-ci": "env-cmd -f ./tests/ci.test.env nyc --reporter=lcov --reporter=text-summary mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.js --exit ./tests/*.test.js",
+    "start": "node server.js",
+    "test": "env-cmd -f ./my.test.env mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.ts --exit ./tests/*.test.ts",
+    "test-single": "env-cmd -f ./my.test.env mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.ts --exit ./tests/$TEST.test.ts",
+    "test-ci": "env-cmd -f ./tests/ci.test.env nyc --reporter=lcov --reporter=text-summary mocha --timeout 5000 --require ts-node/register/transpile-only --require ./tests/hooks.ts --exit ./tests/*.test.ts",
     "env": "env",
     "postinstall": "webpack --mode production --config webpack/webpack.config.js && npm run-script post-generate-keys",
     "bundle": "webpack --mode production --config webpack/webpack.config.js && npm run-script post-generate-keys",
@@ -37,13 +37,13 @@
     "bundle-analyzer": "webpack --mode development --config webpack/webpack.config.js --profile --json > stats.json && webpack-bundle-analyzer stats.json",
     "post-generate-keys": "node bin/generateRandomString.js >node_modules/.cache/_ns_cache/randomString",
     "coverage": "cat ./coverage/lcov.info | env-cmd -f ./tests/ci.test.env codacy-coverage || echo NO COVERAGE",
-    "dev": "env-cmd -f ./my.env nodemon --exec \"ts-node --project ./tsconfig.json --transpile-only\" lib/server/server.js 0.0.0.0",
-    "dev-test": "env-cmd -f ./my.devtest.env nodemon --exec \"ts-node --project ./tsconfig.json --transpile-only\" lib/server/server.js 0.0.0.0",
-    "prod": "env-cmd -f ./my.prod.env ts-node --project ./tsconfig.json --transpile-only lib/server/server.js 0.0.0.0",
+    "dev": "env-cmd -f ./my.env nodemon --watch lib --watch tests --ext ts,js,json --inspect server.js 0.0.0.0",
+    "dev-test": "env-cmd -f ./my.devtest.env nodemon --watch lib --watch tests --ext ts,js,json --inspect server.js 0.0.0.0",
+    "prod": "env-cmd -f ./my.prod.env node server.js 0.0.0.0",
     "lint": "eslint lib",
     "tsc": "tsc --noEmit"
   },
-  "main": "lib/server/server.js",
+  "main": "lib/server/server.ts",
   "nodemonConfig": {
     "ignore": [
       "tests/*",
@@ -136,6 +136,8 @@
     "swagger-ui-express": "^4.5.0",
     "traverse": "^0.6.6",
     "uuid": "^9.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
     "webpack": "^5.74.0",
     "webpack-cli": "^4.10.0"
   },
@@ -156,8 +158,6 @@
     "should": "^13.2.3",
     "supertest": "^3.4.2",
     "ts-loader": "^9.5.4",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
     "webpack-bundle-analyzer": "^4.5.0",
     "webpack-dev-middleware": "^4.3.0",
     "webpack-hot-middleware": "^2.25.2",

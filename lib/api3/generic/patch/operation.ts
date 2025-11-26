@@ -3,7 +3,7 @@
 const _ = require('lodash')
   , apiConst = require('../../const.json')
   , security = require('../../security')
-  , validate = require('./validate.js')
+  , validate = require('./validate')
   , opTools = require('../../shared/operationTools')
   , dateTools = require('../../shared/dateTools')
   , FieldsProjector = require('../../shared/fieldsProjector')

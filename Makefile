@@ -1,6 +1,6 @@
 
 # Nightscout tests/builds/analysis
-TESTS=tests/*.js
+TESTS=tests/*.ts
 MONGO_CONNECTION?=mongodb://localhost:27017/test_db
 CUSTOMCONNSTR_mongo_settings_collection?=test_settings
 CUSTOMCONNSTR_mongo_collection?=test_sgvs
@@ -19,6 +19,7 @@ MONGO_SETTINGS=MONGO_CONNECTION=${MONGO_CONNECTION} \
 # inserted into the default `$PATH` enviroinment, making pointing to
 # the unwrapped mocha executable necessary.
 MOCHA=./node_modules/mocha/bin/_mocha
+MOCHA_FLAGS=--require ts-node/register/transpile-only --require ./tests/hooks.ts
 # Pinned from dependency list.
 ISTANBUL=./node_modules/.bin/istanbul
 ANALYZED=./coverage/lcov.info
@@ -31,7 +32,7 @@ all: test
 
 coverage:
 	NODE_ENV=test ${MONGO_SETTINGS} \
-	${ISTANBUL} cover ${MOCHA} -- --timeout 15000 -R tap ${TESTS}
+	${ISTANBUL} cover ${MOCHA} -- ${MOCHA_FLAGS} --timeout 15000 -R tap ${TESTS}
 
 report:
 	test -f ${ANALYZED} && \
@@ -43,16 +44,16 @@ report:
 
 test_onebyone:
 	python -c 'import os,sys,fcntl; flags = fcntl.fcntl(sys.stdout, fcntl.F_GETFL); fcntl.fcntl(sys.stdout, fcntl.F_SETFL, flags&~os.O_NONBLOCK);'
-	for var in tests/*.js; do ${MONGO_SETTINGS} ${MOCHA} --timeout 30000 --exit --bail -R tap $$var; done | tap-set-exit
+	for var in tests/*.ts; do ${MONGO_SETTINGS} ${MOCHA} ${MOCHA_FLAGS} --timeout 30000 --exit --bail -R tap $$var; done | tap-set-exit
 
 test:
-	${MONGO_SETTINGS} ${MOCHA} --timeout 30000 --exit --bail -R tap ${TESTS}
+	${MONGO_SETTINGS} ${MOCHA} ${MOCHA_FLAGS} --timeout 30000 --exit --bail -R tap ${TESTS}
 
 ci_tests:
 	python -c 'import os,sys,fcntl; flags = fcntl.fcntl(sys.stdout, fcntl.F_GETFL); fcntl.fcntl(sys.stdout, fcntl.F_SETFL, flags&~os.O_NONBLOCK);'
 #	NODE_ENV=test ${MONGO_SETTINGS} \
 #	${ISTANBUL} cover ${MOCHA} --report lcovonly -- --timeout 5000 -R tap ${TESTS}	
-	for var in tests/*.js; do ${MONGO_SETTINGS} ${MOCHA} --timeout 30000 --exit --bail -R tap $$var; done
+	for var in tests/*.ts; do ${MONGO_SETTINGS} ${MOCHA} ${MOCHA_FLAGS} --timeout 30000 --exit --bail -R tap $$var; done
 
 docker_release:
 	# Get the version from the package.json file

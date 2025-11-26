@@ -238,7 +238,7 @@ function create (env, ctx) {
     });
   });
 
-  const clockviews = require('./clocks.js')(env, ctx);
+  const clockviews = require('./clocks')(env, ctx);
   clockviews.setLocals(app.locals);
 
   app.use("/clock", clockviews);
