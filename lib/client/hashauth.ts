@@ -3,7 +3,7 @@
 var crypto = require('crypto');
 var Storages = require('js-storage');
 
-var hashauth = {
+var hashauth: any = {
   initialized: false
 };
 

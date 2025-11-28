@@ -2,7 +2,7 @@
 
 var moment;
 
-var cleanentriesdb = {
+var cleanentriesdb: AdminPlugin = {
   name: 'cleanentriesdb'
   , label: 'Clean Mongo entries (glucose entries) database'
   , pluginType: 'admin'

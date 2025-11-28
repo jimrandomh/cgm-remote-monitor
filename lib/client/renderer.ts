@@ -14,7 +14,7 @@ const zeroDate = new Date(0);
 
 function init (client, d3) {
 
-  var renderer = {};
+  var renderer: any = {};
 
   var utils = client.utils;
   var translate = client.translate;
@@ -134,7 +134,7 @@ function init (client, d3) {
       }
 
       function getRawbgInfo () {
-        var info = {};
+        var info: any = {};
         var sbx = client.sbx.withExtendedSettings(client.rawbg);
         if (d.type === 'sgv') {
           info.noise = client.rawbg.noiseCodeToDisplay(d.mgdl, d.noise);
@@ -530,7 +530,7 @@ function init (client, d3) {
   }
 
   function prepareArc (treatment, radius, bolusSettings) {
-    var arc_data = [
+    var arc_data: any[] = [
       // white carb half-circle on top
       { 'element': '', 'color': 'white', 'start': -1.5708, 'end': 1.5708, 'inner': 0, 'outer': radius.R1 }
       , { 'element': '', 'color': 'transparent', 'start': -1.5708, 'end': 1.5708, 'inner': radius.R2, 'outer': radius.R3 },

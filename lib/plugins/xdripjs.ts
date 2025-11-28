@@ -11,7 +11,7 @@ function init(ctx) {
   var lastStateNotification = null;
   var translate = ctx.language.translate;
 
-  var sensorState = {
+  var sensorState: any = {
     name: 'xdripjs'
     , label: 'CGM Status'
     , pluginType: 'pill-status'
@@ -61,7 +61,7 @@ function init(ctx) {
     var recentHours = 24; 
     var recentMills = sbx.time - times.hours(recentHours).msecs;
 
-    var result = {
+    var result: any = {
       seenDevices: { }
       , latest: null
       , lastDevice: null

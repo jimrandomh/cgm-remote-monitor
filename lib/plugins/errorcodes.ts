@@ -5,7 +5,7 @@ var times = require('../times');
 
 function init(ctx) {
 
-  var errorcodes = {
+  var errorcodes: any = {
     name: 'errorcodes'
     , label: 'Dexcom Error Codes'
     , pluginType: 'notification'

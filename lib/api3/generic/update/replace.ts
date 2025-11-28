@@ -38,7 +38,7 @@ async function replace (opCtx, doc, storageDoc, options) {
     throw new Error('empty matchedCount');
 
   res.setHeader('Last-Modified', now.toUTCString());
-  const fields = {
+  const fields: any = {
     lastModified: now.getTime()
   }
 

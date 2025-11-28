@@ -8,7 +8,7 @@ function init (ctx) {
 
   var translate = ctx.language.translate;
 
-  var basal = {
+  var basal: any = {
     name: 'basal'
     , label: 'Basal Profile'
     , pluginType: 'pill-minor'

@@ -45,7 +45,7 @@ function mapSGVs(req, sbx) {
   var cal = sbx.lastEntry(sbx.data.cals);
 
   return _.map(reverseAndSlice(sbx.data.sgvs, req), function transformSGV(sgv) {
-    var transformed = {
+    var transformed: any = {
       sgv: scaleMgdlAPebbleLegacyHackThatWillNotGoAway(sgv.mgdl), trend: directionToTrend(sgv.direction), direction: sgv.direction, datetime: sgv.mills
     };
 

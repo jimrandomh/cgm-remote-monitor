@@ -35,7 +35,7 @@ const findLatestMills = (data) => {
     return max;
 }
 
-function mergeProcessSort(oldData, newData, ageLimit) {
+function mergeProcessSort(oldData, newData, ageLimit?: any) {
 
   processForRuntime(newData);
 
@@ -73,7 +73,7 @@ function mergeProcessSort(oldData, newData, ageLimit) {
 
 function init(env, ctx) {
 
-    var dataloader = {};
+    var dataloader: any = {};
 
     dataloader.update = function update(ddata, opts, done) {
 

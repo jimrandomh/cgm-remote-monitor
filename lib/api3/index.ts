@@ -13,13 +13,13 @@ const express = require('express')
 
 function configure (env, ctx) {
 
-  const self = { }
+  const self: any = { }
     , app = express()
     ;
 
   self.setENVTruthy = function setENVTruthy (varName, defaultValue) {
     //for some reason Azure uses this prefix, maybe there is a good reason
-    let value = process.env['CUSTOMCONNSTR_' + varName]
+    let value: string|boolean|undefined = process.env['CUSTOMCONNSTR_' + varName]
       || process.env['CUSTOMCONNSTR_' + varName.toLowerCase()]
       || process.env[varName]
       || process.env[varName.toLowerCase()];
@@ -81,7 +81,7 @@ function configure (env, ctx) {
       app.get('/test', async function test (req, res) {
 
         try {
-          const opCtx = {app, ctx, env, req, res};
+          const opCtx: any = {app, ctx, env, req, res};
           opCtx.auth = await security.authenticate(opCtx);
           await security.demandPermission(opCtx, 'api:entries:read');
           res.status(apiConst.HTTP.OK).end();

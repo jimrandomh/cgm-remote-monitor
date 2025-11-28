@@ -6,7 +6,7 @@ var language = require('../lib/language')();
 require('should');
 
 describe('Verifyauth REST api', function ( ) {
-  var self = this;
+  var self: any = this;
   
   this.timeout(10000);
   var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';

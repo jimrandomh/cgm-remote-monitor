@@ -7,7 +7,7 @@ var consts = require('../constants');
 var Storages = require('js-storage');
 
 function init (client, $) {
-  var careportal = {};
+  var careportal: any = {};
 
   var translate = client.translate;
   var storage = Storages.localStorage;
@@ -16,7 +16,7 @@ function init (client, $) {
   var eventTime = $('#eventTimeValue');
   var eventDate = $('#eventDateValue');
 
-  function setDateAndTime (time) {
+  function setDateAndTime (time?: any) {
     time = time || client.ctx.moment();
     eventTime.val(time.hours() + ":" + time.minutes());
     eventDate.val(time.toISOString().split('T')[0]);
@@ -248,7 +248,7 @@ function init (client, $) {
     var eventType = $('#eventType').val();
     var selectedReason = $('#reason').val();
 
-    var data = {
+    var data: any = {
       enteredBy: $('#enteredBy').val()
       , eventType: eventType
       , otp: $('#otp').val()

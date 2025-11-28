@@ -18,7 +18,7 @@ var PADDING_BOTTOM = 30
 var loadTime = Date.now();
 
 function init (client, d3, $) {
-  var chart = {};
+  var chart: any = {};
 
   var utils = client.utils;
   var renderer = client.renderer;

@@ -5,7 +5,7 @@
 require('should');
 
 describe('Socket.IO in REST API3', function() {
-  const self = this
+  const self: any = this
     , testConst = require('./fixtures/api3/const.json')
     , apiConst = require('../lib/api3/const.json')
     , instance = require('./fixtures/api3/instance')

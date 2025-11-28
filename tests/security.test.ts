@@ -7,7 +7,7 @@ const language = require('../lib/language')();
 
 describe('API_SECRET', function() {
   var api;
-  var scope = this;
+  var scope: any = this;
   var websocket;
   var app;
   var server;

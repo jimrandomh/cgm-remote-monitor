@@ -7,7 +7,7 @@ var should = require('should');
 describe('ddata', function ( ) {
   // var sandbox = require('../lib/sandbox')();
   // var env = require('../lib/server/env')();
-  var ctx = {};
+  var ctx: any = {};
   ctx.ddata = require('../lib/data/ddata')();
 
   it('should be a module', function (done) {

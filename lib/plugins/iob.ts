@@ -8,7 +8,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var utils = require('../utils')(ctx);
   
-  var iob = {
+  var iob: any = {
     name: 'iob'
     , label: 'Insulin-on-Board'
     , pluginType: 'pill-major'

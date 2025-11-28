@@ -23,7 +23,7 @@ function fallbackCreatedAt (doc) {
 
 
 function setupGenericCollections (ctx, env, app) {
-  const cols = { }
+  const cols: any = { }
     , enabledCols = app.get('enabledCollections');
 
   if (_.includes(enabledCols, 'devicestatus')) {

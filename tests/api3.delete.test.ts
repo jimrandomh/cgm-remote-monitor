@@ -4,7 +4,7 @@
 require('should');
 
 describe('API3 UPDATE', function() {
-  const self = this
+  const self: any = this
     , instance = require('./fixtures/api3/instance')
     , authSubject = require('./fixtures/api3/authSubject')
     ;

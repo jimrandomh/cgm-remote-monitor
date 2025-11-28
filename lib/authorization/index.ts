@@ -20,7 +20,7 @@ function init (env, ctx) {
   const shouldDelayRequest = ipdelaylist.shouldDelayRequest;
   const requestSucceeded = ipdelaylist.requestSucceeded;
 
-  var authorization = {};
+  var authorization: any = {};
   var storage = authorization.storage = require('./storage')(env, ctx);
   var defaultRoles = (env.settings.authDefaultRoles || '').split(/[, :]/);
 

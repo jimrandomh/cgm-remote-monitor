@@ -33,7 +33,7 @@ function getVersionInfo(app) {
 
     try {
       const srvDate = new Date()
-        , info = { version: app.get('version')
+        , info: any = { version: app.get('version')
         , apiVersion: app.get('apiVersion')
         , srvDate: srvDate.getTime()
       };

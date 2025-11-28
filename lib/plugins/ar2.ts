@@ -18,7 +18,7 @@ function init (ctx) {
   var translate = ctx.language.translate;
   var moment = ctx.moment;
 
-  var ar2 = {
+  var ar2: any = {
     name: 'ar2'
     , label: 'AR2'
     , pluginType: 'forecast'
@@ -38,7 +38,7 @@ function init (ctx) {
   ar2.setProperties = function setProperties (sbx) {
     sbx.offerProperty('ar2', function setAR2 () {
 
-      var prop = {
+      var prop: any = {
         forecast: ar2.forecast(sbx)
       };
 

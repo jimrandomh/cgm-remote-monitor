@@ -8,7 +8,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var timeago = {
+  var timeago: any = {
     name: 'timeago',
     label: 'Timeago',
     pluginType: 'pill-status',
@@ -163,7 +163,7 @@ function init(ctx) {
   ];
 
   timeago.calcDisplay = function calcDisplay(entry, time) {
-    var opts = {
+    var opts: any = {
       time: time,
       entry: entry
     };

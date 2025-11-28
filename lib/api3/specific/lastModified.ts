@@ -81,7 +81,7 @@ function configure (app, ctx, env) {
     }
 
 
-    const opCtx = { app, ctx, env, req, res };
+    const opCtx: any = { app, ctx, env, req, res };
 
     try {
       opCtx.auth = await security.authenticate(opCtx);

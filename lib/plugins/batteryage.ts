@@ -7,7 +7,7 @@ function init(ctx) {
     var translate = ctx.language.translate;
     var levels = ctx.levels;
     
-    var bage = {
+    var bage: any = {
     name: 'bage'
         , label: 'Pump Battery Age'
         , pluginType: 'pill-minor'
@@ -47,7 +47,7 @@ function init(ctx) {
         
         var prefs = bage.getPrefs(sbx);
         
-        var batteryInfo = {
+        var batteryInfo: any = {
         found: false
             , age: 0
             , treatmentDate: null

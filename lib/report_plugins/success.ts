@@ -2,7 +2,7 @@
 
 var times = require('../times');
 
-var success = {
+var success: any = {
   name: 'success'
   , label: 'Weekly Distribution'
   , pluginType: 'report'
@@ -107,7 +107,7 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
       , records: data.filter(function(record) {
         return record.displayTime > starting && record.displayTime <= ending;
       })
-    };
+    } as any;
   }).filter(function(quarter) {
     return quarter.records.length > 0;
   }).map(function(quarter, ix, all) {
@@ -140,7 +140,7 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
     return quarter;
   });
 
-  var lowComparison = function(quarter, averages, field, invert) {
+  var lowComparison = function(quarter, averages, field, invert=false) {
     if (quarter[field] < averages[field] * 0.8) {
       return (invert ? 'bad' : 'good');
     } else if (quarter[field] > averages[field] * 1.2) {

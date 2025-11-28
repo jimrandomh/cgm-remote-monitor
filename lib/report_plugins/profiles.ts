@@ -1,6 +1,6 @@
 'use strict';
 
-var profiles = {
+var profiles: any = {
   name: 'profiles'
   , label: 'Profiles'
   , pluginType: 'report'
@@ -46,7 +46,7 @@ profiles.report = function report_profiles (datastorage) {
 
   recordChange();
 
-  function recordChange (event) {
+  function recordChange (event?: Event) {
     if ($('#profiles-databaserecords option').length < 1)
       return;
     var currentindex = databaseRecords.val();
@@ -88,7 +88,7 @@ profiles.report = function report_profiles (datastorage) {
     return td;
   }
 
-  function displayRanges (array, array2) {
+  function displayRanges (array, array2?: any[]) {
     var text = '';
 
     if (array && array2) {

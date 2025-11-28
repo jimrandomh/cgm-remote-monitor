@@ -17,10 +17,9 @@ describe('sandbox', function ( ) {
         }
       }
       , pluginBase: {}
+      , language: require('../lib/language')()
     };
     
-    ctx.language = require('../lib/language')();
-
     var data = {sgvs: [{mgdl: 100, mills: now}]};
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -34,7 +33,7 @@ describe('sandbox', function ( ) {
 
   function createServerSandbox() {
     var env = require('../lib/server/env')();
-    var ctx = {};
+    var ctx: any = {};
     ctx.ddata = require('../lib/data/ddata')();
     ctx.notifications = require('../lib/notifications')(env, ctx);
     ctx.language = require('../lib/language')();

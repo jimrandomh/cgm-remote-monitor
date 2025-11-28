@@ -6,7 +6,7 @@ var request = require('request');
 var times = require('../times');
 
 function init (env, ctx) {
-  var pushover = {
+  var pushover: any = {
     PRIORITY_NORMAL: 0
     , PRIORITY_EMERGENCY: 2
   };
@@ -31,7 +31,7 @@ function init (env, ctx) {
     var selectedKeys = selectKeys(notify);
 
     function prepareMessage() {
-      var msg = {
+      var msg: any = {
         expire: times.mins(15).secs
         , title: notify.title
         , message: notify.message
@@ -100,7 +100,7 @@ function init (env, ctx) {
 function setupPushover (env) {
   var apiToken = env.extendedSettings && env.extendedSettings.pushover && env.extendedSettings.pushover.apiToken;
 
-  function keysByType (type, fallback) {
+  function keysByType (type, fallback?: any[]) {
     fallback = fallback || [];
 
     var key = env.extendedSettings && env.extendedSettings.pushover && env.extendedSettings.pushover[type];

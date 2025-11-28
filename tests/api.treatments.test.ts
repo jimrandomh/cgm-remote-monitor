@@ -8,7 +8,7 @@ var _moment = require('moment');
 
 describe('Treatment API', function ( ) {
   this.timeout(10000);
-  var self = this;
+  var self: any = this;
 
   var api_secret_hash = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
 

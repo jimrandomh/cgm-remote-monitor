@@ -5,7 +5,7 @@ var _ = require('lodash');
 function init (ctx) {
   var translate = ctx.language.translate;
 
-  var dbsize = {
+  var dbsize: any = {
     name: 'dbsize'
     , label: translate('Database Size')
     , pluginType: 'pill-status'
@@ -34,7 +34,7 @@ function init (ctx) {
 
     var recentData = sbx.data.dbstats;
 
-    var result = {
+    var result: any = {
       level: undefined
       , display: prefs.inMib ? '?MiB' : '?%'
       , status: undefined

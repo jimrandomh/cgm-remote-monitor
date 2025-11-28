@@ -67,7 +67,7 @@ function init (env, ctx) {
     }
   }
 
-  var requests = {};
+  var requests: any = {};
 
   notifications.initRequests = function initRequests () {
     requests = { notifies: [], snoozes: [] };
@@ -165,7 +165,7 @@ function init (env, ctx) {
     });
   };
 
-  notifications.ack = function ack (level, group, time, sendClear) {
+  notifications.ack = function ack (level, group, time, sendClear=false) {
     var alarm = getAlarm(level, group);
     if (!alarm) {
       console.warn('Got an ack for an unknown alarm time, level:', level, ', group:', group);

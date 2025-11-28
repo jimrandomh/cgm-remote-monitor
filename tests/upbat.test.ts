@@ -12,9 +12,9 @@ describe('Uploader Battery', function ( ) {
     var ctx = {
       settings: {}
       , language: require('../lib/language')(fs)
+      , levels: levels
     };
     ctx.language.set('en');
-    ctx.levels = levels;
     var sandbox = require('../lib/sandbox')(ctx);
     
     var sbx = sandbox.clientInit(ctx, Date.now(), data);

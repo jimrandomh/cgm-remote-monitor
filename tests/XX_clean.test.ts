@@ -5,7 +5,7 @@ var language = require('../lib/language')();
 
 describe('Clean MONGO after tests', function ( ) {
   this.timeout(10000);
-  var self = this;
+  var self: any = this;
 
   var api = require('../lib/api/');
   beforeEach(function (done) {

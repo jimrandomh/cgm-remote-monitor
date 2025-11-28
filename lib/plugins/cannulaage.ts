@@ -7,7 +7,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var cage = {
+  var cage: any = {
     name: 'cage'
     , label: 'Cannula Age'
     , pluginType: 'pill-minor'
@@ -48,7 +48,7 @@ function init(ctx) {
 
     var prefs = cage.getPrefs(sbx);
 
-    var cannulaInfo = {
+    var cannulaInfo: any = {
       found: false
       , age: 0
       , treatmentDate: null

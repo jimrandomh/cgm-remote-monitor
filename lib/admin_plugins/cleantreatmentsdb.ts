@@ -2,7 +2,7 @@
 
 var moment;
 
-var cleantreatmentsdb = {
+var cleantreatmentsdb: AdminPlugin = {
   name: 'cleantreatmentsdb'
   , label: 'Clean Mongo treatments database'
   , pluginType: 'admin'

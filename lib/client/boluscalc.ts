@@ -5,7 +5,7 @@ var times = require('../times');
 var Storages = require('js-storage');
 
 function init (client, $) {
-  var boluscalc = {};
+  var boluscalc: any = {};
 
   var translate = client.translate;
   var storage = Storages.localStorage;
@@ -44,7 +44,7 @@ function init (client, $) {
     try { document.createEvent('TouchEvent'); return true; } catch (e) { return false; }
   }
 
-  function setDateAndTime (time) {
+  function setDateAndTime (time?: Date) {
     time = time || new Date();
     eventTime.val(time.getHours() + ":" + time.getMinutes());
     eventDate.val(time.toISOString().split('T')[0]);
@@ -469,7 +469,7 @@ function init (client, $) {
   };
 
   function gatherData () {
-    var data = {};
+    var data: any = {};
     data.boluscalc = boluscalc.calculateInsulin();
     if (!data.boluscalc) {
       alert('Calculation not completed!');
@@ -660,7 +660,7 @@ function init (client, $) {
     $('#bc_quickpick').change(quickpickChange);
   };
 
-  function fillForm (event) {
+  function fillForm (event?: any) {
     $('#bc_filter_category').empty().append('<option value="">' + translate('(none)') + '</option>');
     Object.keys(categories).forEach(function eachCategory (s) {
       $('#bc_filter_category').append('<option value="' + s + '">' + s + '</option>');
@@ -676,7 +676,7 @@ function init (client, $) {
     return false;
   }
 
-  function fillSubcategories (event) {
+  function fillSubcategories (event?: any) {
     maybePrevent(event);
     filter.category = $('#bc_filter_category').val();
     filter.subcategory = '';
@@ -689,7 +689,7 @@ function init (client, $) {
     doFilter();
   }
 
-  function doFilter (event) {
+  function doFilter (event?: any) {
     if (event) {
       filter.category = $('#bc_filter_category').val();
       filter.subcategory = $('#bc_filter_subcategory').val();

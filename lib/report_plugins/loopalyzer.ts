@@ -5,7 +5,7 @@ var moment = window.moment;
 //var times = require('../times');
 //var d3 = (global && global.d3) || require('d3');
 
-var loopalyzer = {
+var loopalyzer: any = {
   name: 'loopalyzer'
   , label: 'Loopalyzer'
   , pluginType: 'report'
@@ -398,7 +398,7 @@ loopalyzer.getAllPredictionsForADay = function(datastorage, day) {
       if (moment(predicted.startDate).isSame(dayStart, 'day'))
         predictions.push(datastorage.devicestatus[i].loop.predicted);
     } else if (datastorage.devicestatus[i].openaps && datastorage.devicestatus[i].openaps.suggested && datastorage.devicestatus[i].openaps.suggested.predBGs) {
-      var entry = {};
+      var entry: any = {};
       entry.startDate = datastorage.devicestatus[i].openaps.suggested.timestamp;
       // For OpenAPS/AndroidAPS we fall back from COB if present, to UAM, then IOB
       if (datastorage.devicestatus[i].openaps.suggested.predBGs.COB) {
@@ -725,7 +725,7 @@ loopalyzer.renderProfilesTable = function(datastoreProfiles, daysToShow, client)
   // that have basal, carbratio, or sens.
   var profilesArray1 = [];
   datastoreProfiles.forEach(function(entry) {
-    var newEntry = {};
+    var newEntry: any = {};
     newEntry.startDate = entry.startDate;
     var store = entry.store;
     if (store) {

@@ -7,7 +7,7 @@ describe('pushnotify', function ( ) {
 
   it('send a pushover alarm, but only 1 time', function (done) {
     var env = require('../lib/server/env')();
-    var ctx = {};
+    var ctx: any = {};
 
     ctx.levels = levels;
     ctx.notifications = require('../lib/notifications')(env, ctx);
@@ -41,7 +41,7 @@ describe('pushnotify', function ( ) {
 
   it('send a pushover notification, but only 1 time', function (done) {
     var env = require('../lib/server/env')();
-    var ctx = {};
+    var ctx: any = {};
     ctx.levels = levels;
     ctx.notifications = require('../lib/notifications')(env, ctx);
 
@@ -73,7 +73,7 @@ describe('pushnotify', function ( ) {
 
   it('send a pushover alarm, and then cancel', function (done) {
     var env = require('../lib/server/env')();
-    var ctx = {};
+    var ctx: any = {};
     ctx.levels = levels;
 
     ctx.notifications = require('../lib/notifications')(env, ctx);

@@ -2,7 +2,7 @@
 var translate = require('../language')().translate;
 var d3 = (global && global.d3) || require('d3');
 
-var calibrations = {
+var calibrations: any = {
   name: 'calibrations'
   , label: 'Calibrations'
   , pluginType: 'report'

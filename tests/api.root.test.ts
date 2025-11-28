@@ -4,7 +4,7 @@ const request = require('supertest');
 require('should');
 
 describe('Root REST API', function() {
-  const self = this
+  const self: any = this
     , instance = require('./fixtures/api/instance')
     , semver = require('semver')
     ;

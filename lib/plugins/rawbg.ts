@@ -6,7 +6,7 @@ function init (ctx) {
 
   var translate = ctx.language.translate;
 
-  var rawbg = {
+  var rawbg: any = {
     name: 'rawbg'
     , label: 'Raw BG'
     , pluginType: 'bg-status'
@@ -21,7 +21,7 @@ function init (ctx) {
 
   rawbg.setProperties = function setProperties (sbx) {
     sbx.offerProperty('rawbg', function setRawBG ( ) {
-      var result = { };
+      var result: any = { };
       var currentSGV = sbx.lastSGVEntry();
 
       //TODO:OnlyOneCal - currently we only load the last cal, so we can't ignore future data

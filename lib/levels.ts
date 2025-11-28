@@ -2,7 +2,7 @@
 
 var constants = require('./constants');
 
-var levels = {
+var levels: any = {
   URGENT: constants.LEVEL_URGENT
   , WARN: constants.LEVEL_WARN
   , INFO: constants.LEVEL_INFO

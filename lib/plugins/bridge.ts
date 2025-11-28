@@ -36,7 +36,7 @@ function bridged (entries) {
   return payload;
 }
 
-function options (env) {
+function options (env): any {
   var config = {
     accountName: env.extendedSettings.bridge.userName
     , password: env.extendedSettings.bridge.password
@@ -67,7 +67,7 @@ function options (env) {
 
 function create (env, bus) {
 
-  var bridge = { };
+  var bridge: any = { };
 
   var opts = options(env);
   var interval = opts.interval;

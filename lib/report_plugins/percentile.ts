@@ -1,6 +1,6 @@
 'use strict';
 
-var percentile = {
+var percentile: any = {
   name: 'percentile'
   , label: 'Percentile Chart'
   , pluginType: 'report'

@@ -26,7 +26,7 @@ function normalizeDoc (doc) {
  * @param {bool} onlyValid
  */
 function parseFilter (filterDef, logicalOperator, onlyValid) {
-  let filter = { };
+  let filter: any = { };
   if (!filterDef)
     return filter;
 
@@ -108,7 +108,7 @@ function parseFilter (filterDef, logicalOperator, onlyValid) {
  */
 function filterForOne (identifier) {
 
-  const filterOpts = [ { identifier } ];
+  const filterOpts: any[] = [ { identifier } ];
 
   // fallback to "identifier = _id"
   if (checkForHexRegExp.test(identifier)) {

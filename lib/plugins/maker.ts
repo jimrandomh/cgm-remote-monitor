@@ -14,7 +14,7 @@ function init (env) {
   var announcementKeys = (env.extendedSettings && env.extendedSettings.maker &&
     env.extendedSettings.maker.announcementKey && env.extendedSettings.maker.announcementKey.split(' ')) || keys;
 
-  var maker = { };
+  var maker: any = { };
 
   var lastAllClear = 0;
 

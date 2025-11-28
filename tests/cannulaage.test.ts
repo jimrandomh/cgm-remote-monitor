@@ -39,9 +39,9 @@ describe('cage', function ( ) {
           done();
         }
       }
+      , language: require('../lib/language')()
     };
 
-    ctx.language = require('../lib/language')();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     cage.setProperties(sbx);
     cage.updateVisualisation(sbx);
@@ -66,8 +66,8 @@ describe('cage', function ( ) {
           done();
         }
       }
+      , language: require('../lib/language')()
     };
-    ctx.language = require('../lib/language')();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     cage.setProperties(sbx);
     cage.updateVisualisation(sbx);

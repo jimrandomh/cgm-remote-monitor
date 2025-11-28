@@ -1,8 +1,8 @@
 'use strict';
 
 var browserSettings = require('./browser-settings');
-var client = {};
-var latestProperties = {};
+var client: any = {};
+var latestProperties: any = {};
 
 client.query = function query () {
   var parts = (location.search || '?').substring(1).split('&');

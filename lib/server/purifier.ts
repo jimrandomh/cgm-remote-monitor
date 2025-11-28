@@ -7,7 +7,7 @@ const DOMPurify = createDOMPurify(window);
 
 function init (env, ctx) {
 
-  const purifier = {};
+  const purifier: any = {};
 
   function iterate (obj) {
     for (var property in obj) {

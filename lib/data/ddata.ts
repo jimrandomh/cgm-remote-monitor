@@ -8,7 +8,7 @@ var DEVICE_TYPE_FIELDS = ['uploader', 'pump', 'openaps', 'loop', 'xdripjs'];
 
 function init () {
 
-  var ddata = {
+  var ddata: any = {
     sgvs: []
     , treatments: []
     , mbgs: []
@@ -90,7 +90,7 @@ function init () {
   };
 
   ddata.dataWithRecentStatuses = function dataWithRecentStatuses () {
-    var results = {};
+    var results: any = {};
     results.devicestatus = ddata.recentDeviceStatus(Date.now());
     results.sgvs = ddata.sgvs;
     results.cals = ddata.cals;

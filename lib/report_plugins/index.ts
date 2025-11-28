@@ -3,7 +3,7 @@
 var _ = require('lodash');
 
 function init(ctx) {
-  var consts = {
+  var consts: any = {
         SCALE_LINEAR: 0
       , SCALE_LOG: 1
       , ORDER_OLDESTONTOP: 0
@@ -27,7 +27,7 @@ function init(ctx) {
     return client.settings.scaleY === 'linear' ? consts.SCALE_LINEAR : consts.SCALE_LOG;
   };
 
-  function plugins(name) {
+  function plugins(name?: string) {
     if (name) {
       return _.find(allPlugins, {name: name});
     } else {

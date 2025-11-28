@@ -15,7 +15,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const consts = require('../constants');
 
-const env = {
+const env: any = {
   settings: require('../settings')()
 };
 
@@ -161,7 +161,7 @@ function updateSettings () {
   }
 }
 
-function readENV (varName, defaultValue) {
+function readENV (varName: string, defaultValue?: string): string|null {
   //for some reason Azure uses this prefix, maybe there is a good reason
   var value = shadowEnv['CUSTOMCONNSTR_' + varName] ||
     shadowEnv['CUSTOMCONNSTR_' + varName.toLowerCase()] ||
@@ -186,7 +186,7 @@ function readENVTruthy (varName, defaultValue) {
 }
 
 function findExtendedSettings (envs) {
-  var extended = {};
+  var extended: any = {};
 
   extended.devicestatus = {};
   extended.devicestatus.advanced = true;

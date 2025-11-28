@@ -33,7 +33,7 @@ function configure (env, ctx) {
         const bg = sgvs[i];
         if (bg.mills >= dataCap) {
 
-          let item = {
+          let item: any = {
             sgv: bg.mgdl
             , mills: bg.mills
           };
@@ -78,7 +78,7 @@ function configure (env, ctx) {
 
         if (t.insulin || t.carbs) {
             if (t.mills >= dataCap) {
-              const _t = {
+              const _t: any = {
                   mills: t.mills
               };
               if (!isNaN(t.carbs)) _t.carbs = t.carbs;

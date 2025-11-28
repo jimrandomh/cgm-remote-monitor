@@ -12,7 +12,7 @@ function init (ctx) {
   var allPlugins = []
     , enabledPlugins = [];
 
-  function plugins (name) {
+  function plugins (name?: string) {
     if (name) {
       return _find(allPlugins, {
         name: name
@@ -216,7 +216,7 @@ function init (ctx) {
   };
 
   plugins.extendedClientSettings = function extendedClientSettings (allExtendedSettings) {
-    var clientSettings = {};
+    var clientSettings: any = {};
     _each(clientDefaultPlugins, function eachClientPlugin (plugin) {
       clientSettings[plugin.name] = allExtendedSettings[plugin.name];
     });

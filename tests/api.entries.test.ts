@@ -12,7 +12,7 @@ const FIVE_MINUTES=1000*60*5;
  
 describe('Entries REST api', function ( ) {
   var entries = require('../lib/api/entries/');
-  var self = this;
+  var self: any = this;
   var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
 
   this.timeout(10000);

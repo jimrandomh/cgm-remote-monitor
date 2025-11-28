@@ -126,17 +126,17 @@ function historyOperation (ctx, env, app, col) {
     const opCtx = { app, ctx, env, col, req, res };
 
     try {
-      opCtx.auth = await security.authenticate(opCtx);
+      const opCtxWithAuth = { ...opCtx, auth: await security.authenticate(opCtx) };
 
       if (col.colName === 'settings') {
-        await security.demandPermission(opCtx, `api:${col.colName}:admin`);
+        await security.demandPermission(opCtxWithAuth, `api:${col.colName}:admin`);
       } else {
-        await security.demandPermission(opCtx, `api:${col.colName}:read`);
+        await security.demandPermission(opCtxWithAuth, `api:${col.colName}:read`);
       }
 
       const fieldsProjector = new FieldsProjector(req.query.fields);
 
-      await history(opCtx, fieldsProjector);
+      await history(opCtxWithAuth, fieldsProjector);
 
     } catch (err) {
       console.error(err);

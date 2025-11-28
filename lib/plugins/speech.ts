@@ -8,7 +8,7 @@ function init(ctx) {
     var translate = ctx.language.translate;
     var speechLangCode = ctx.language.speechCode;
 
-    var speech = {
+    var speech: any = {
         name: 'speech',
         label: 'Speech',
         pluginType: 'pill-status',

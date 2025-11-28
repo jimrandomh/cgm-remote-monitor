@@ -130,7 +130,7 @@ describe('boluswizardpreview', function ( ) {
     };
 
     var sandbox = require('../lib/sandbox')();
-    var ctx = {
+    var ctx: any = {
       settings: {
         units: 'mmol'
       }
@@ -140,7 +140,7 @@ describe('boluswizardpreview', function ( ) {
     
     ctx.language = require('../lib/language')();
     
-    var data = {sgvs: [{mills: before, mgdl: 100}, {mills: now, mgdl: 100}]};
+    var data: any = {sgvs: [{mills: before, mgdl: 100}, {mills: now, mgdl: 100}]};
     data.treatments = [{mills: now, insulin: '1.0'}];
     data.devicestatus = [];
     data.profile = require('../lib/profilefunctions')([profileData], ctx);
@@ -174,7 +174,7 @@ describe('boluswizardpreview', function ( ) {
     };
 
     var sandbox = require('../lib/sandbox')();
-    var ctx = {
+    var ctx: any = {
       settings: {
         units: 'mmol'
       }
@@ -184,7 +184,7 @@ describe('boluswizardpreview', function ( ) {
     
     ctx.language = require('../lib/language')();
 
-    var data = {sgvs: [{mills: before, mgdl: 175}, {mills: now, mgdl: 153}]};
+    var data: any = {sgvs: [{mills: before, mgdl: 175}, {mills: now, mgdl: 153}]};
     data.treatments = [{mills: now, insulin: '0.45'}];
     data.devicestatus = [];
     data.profile = require('../lib/profilefunctions')([profileData], ctx);
@@ -274,7 +274,7 @@ describe('boluswizardpreview', function ( ) {
   });
 
   it('set a pill to the BWP with infos', function (done) {
-    var ctx = {
+    var ctx: any = {
       settings: {}
       , pluginBase: {
         updatePillText: function mockedUpdatePillText(plugin, options) {

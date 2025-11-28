@@ -8,7 +8,7 @@ var ObjectID = require('mongodb').ObjectID;
 var find_options = require('../server/query');
 
 function init (env, ctx) {
-  var storage = { };
+  var storage: any = { };
 
   var rolesCollection = ctx.store.collection(env.authentication_collections_prefix + 'roles');
   var subjectsCollection = ctx.store.collection(env.authentication_collections_prefix + 'subjects');

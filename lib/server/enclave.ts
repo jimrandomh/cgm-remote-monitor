@@ -10,7 +10,7 @@ const fs = require('fs');
 
 const init = function init () {
 
-  const enclave = {};
+  const enclave: any = {};
   const secrets = {};
   const apiKey = Symbol('api-secret');
   const apiKeySHA1 = Symbol('api-secretSHA1');

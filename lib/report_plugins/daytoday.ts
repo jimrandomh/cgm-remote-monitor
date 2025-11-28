@@ -5,7 +5,7 @@ var moment = window.moment;
 var times = require('../times');
 var d3 = (global && global.d3) || require('d3');
 
-var daytoday = {
+var daytoday: any = {
   name: 'daytoday'
   , label: 'Day to day'
   , pluginType: 'report'
@@ -347,7 +347,7 @@ daytoday.report = function report_daytoday (datastorage, sorteddaystoshow, optio
           if (data.devicestatus[i].loop && data.devicestatus[i].loop.predicted) {
             predictions.push(data.devicestatus[i].loop.predicted);
           } else if (data.devicestatus[i].openaps && data.devicestatus[i].openaps.suggested && data.devicestatus[i].openaps.suggested.predBGs) {
-            var entry = {};
+            var entry: any = {};
             entry.startDate = data.devicestatus[i].openaps.suggested.timestamp;
             // For OpenAPS/AndroidAPS we fall back from COB if present, to UAM, then IOB
             if (data.devicestatus[i].openaps.suggested.predBGs.COB) {
@@ -386,10 +386,11 @@ daytoday.report = function report_daytoday (datastorage, sorteddaystoshow, optio
             }
             for (var entryIndex in entry.values) {
               if (!d.isAfter(end)) {
-                var value = {};
-                value.sgv = client.utils.scaleMgdl(entry.values[entryIndex]);
-                value.date = d.toDate();
-                value.color = 'purple';
+                var value = {
+                  sgv: client.utils.scaleMgdl(entry.values[entryIndex])
+                  , date: d.toDate()
+                  , color: 'purple'
+                }
                 p.push(value);
                 d.add(5, 'minutes');
               }

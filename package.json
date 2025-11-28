@@ -144,6 +144,7 @@
   "devDependencies": {
     "@types/jquery": "^3.5.33",
     "@types/mocha": "^10.0.10",
+    "@types/moment": "^2.11.29",
     "@types/node": "^24.10.1",
     "@types/should": "^11.2.0",
     "@types/tough-cookie": "^4.0.0",

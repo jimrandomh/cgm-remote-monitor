@@ -4,7 +4,7 @@ var times = require('../times');
 
 function init(ctx) {
 
-  var simplealarms = {
+  var simplealarms: any = {
     name: 'simplealarms'
     , label: 'Simple Alarms'
     , pluginType: 'notification'
@@ -37,7 +37,7 @@ function init(ctx) {
   };
 
   simplealarms.compareBGToTresholds = function compareBGToTresholds(scaledSGV, sbx) {
-    var result = { level: levels.INFO };
+    var result: any = { level: levels.INFO };
 
     if (sbx.settings.alarmUrgentHigh && scaledSGV > sbx.scaleMgdl(sbx.settings.thresholds.bgHigh)) {
       result.level = levels.URGENT;

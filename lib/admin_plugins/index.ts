@@ -1,5 +1,14 @@
 'use strict';
 
+declare global {
+  type AdminPlugin = {
+    name: string;
+    label: string;
+    pluginType: "admin";
+    actions?: any[]
+  }
+}
+
 var _find = require('lodash/find');
 var _each = require('lodash/each');
 
@@ -13,7 +22,7 @@ function init(ctx) {
       , require('./futureitems')(ctx)
     ];
 
-  function plugins(name) {
+  function plugins(name?: string) {
     if (name) {
       return _find(allPlugins, {name: name});
     } else {

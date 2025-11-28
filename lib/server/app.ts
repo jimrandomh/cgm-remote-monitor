@@ -41,7 +41,7 @@ function create (env, ctx) {
 
       const enableCSP = env.secureCsp ? true : false;
 
-      let cspPolicy = false;
+      let cspPolicy: any = false;
 
       if (enableCSP) {
         var secureCspReportOnly = env.secureCspReportOnly;

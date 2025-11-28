@@ -399,7 +399,7 @@ var init = function init () {
   }
 
   // Handling html events and setting/getting values
-  function switchStyle(event) {
+  function switchStyle(event?: Event) {
     if (!$('#pe_perGIvalues').is(':checked')) {
       $('#pe_simple').show('slow');
       $('#pe_advanced').hide('slow');
@@ -410,7 +410,7 @@ var init = function init () {
     maybePreventDefault(event);
   }
 
-  function fillTimeRanges(event) {
+  function fillTimeRanges(event?: Event) {
     if (event) {
       GUIToObject();
     }
@@ -664,7 +664,7 @@ var init = function init () {
     return client.settings.timeFormat === 24 ? time.format('HH:mm') : time.format('h:mm A');
   }
 
-  function profileSubmit(event) {
+  function profileSubmit(event?: Event) {
     if (!client.hashauth.isAuthenticated()) {
       window.alert(translate('Your device is not authenticated yet'));
       return false;

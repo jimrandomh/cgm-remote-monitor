@@ -2,7 +2,7 @@
 
 function init() {
 
-  var runtime = {
+  var runtime: any = {
     name: 'runtimestate'
     , label: 'Runtime state'
     , pluginType: 'fake'

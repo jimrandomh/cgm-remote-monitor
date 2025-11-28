@@ -7,7 +7,7 @@ require('should');
 const jwt = require('jsonwebtoken');
 
 describe('Security of REST API V1', function() {
-  const self = this
+  const self: any = this
     , instance = require('./fixtures/api3/instance')
     , authSubject = require('./fixtures/api3/authSubject');
 

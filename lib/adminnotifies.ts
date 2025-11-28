@@ -4,7 +4,7 @@ const _ = require('lodash');
 
 function init (ctx) {
 
-  const adminnotifies = {};
+  const adminnotifies: any = {};
 
   adminnotifies.addNotify = function addnotify (notify) {
     if (!ctx.settings.adminNotifiesEnabled) {

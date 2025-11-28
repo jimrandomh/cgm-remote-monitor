@@ -2,7 +2,7 @@
 
 function init() {
 
-  var direction = {
+  var direction: any = {
     name: 'direction'
     , label: 'BG direction'
     , pluginType: 'bg-status'
@@ -39,7 +39,7 @@ function init() {
   };
 
   direction.info = function info(sgv) {
-    var result = { display: null };
+    var result: any = { display: null };
 
     if (!sgv) { return result; }
 

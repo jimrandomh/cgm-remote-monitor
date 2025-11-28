@@ -14,7 +14,7 @@ var dayColors = [
   , 'rgb(0, 234, 188)'
 ];
 
-var weektoweek = {
+var weektoweek: any = {
   name: 'weektoweek'
   , label: 'Week to week'
   , pluginType: 'report'

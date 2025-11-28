@@ -17,7 +17,7 @@ const constants = require('../constants');
 
 function cache (env, ctx) {
 
-  const data = {
+  const data: any = {
     treatments: []
     , devicestatus: []
     , entries: []

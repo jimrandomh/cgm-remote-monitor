@@ -5,7 +5,7 @@
 require('should');
 
 describe('API3 READ', function () {
-  const self = this
+  const self: any = this
     , testConst = require('./fixtures/api3/const.json')
     , instance = require('./fixtures/api3/instance')
     , authSubject = require('./fixtures/api3/authSubject')

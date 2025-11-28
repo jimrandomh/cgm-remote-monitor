@@ -1,6 +1,6 @@
 const { data } = require("jquery");
 
-const dataProcessor = {};
+const dataProcessor: any = {};
 
 function _hhmmAfter (hhmm, mills) {
   var date = new Date(mills);

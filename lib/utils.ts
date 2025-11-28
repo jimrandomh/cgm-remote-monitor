@@ -10,7 +10,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var timeago = require('./plugins/timeago')(ctx);
 
-  var utils = { };
+  var utils: any = { };
 
   utils.scaleMgdl = function scaleMgdl (mgdl) {
     if (settings.units === 'mmol' && mgdl) {

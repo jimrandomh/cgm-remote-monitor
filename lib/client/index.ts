@@ -20,7 +20,7 @@ var browserSettings;
 var moment = window.moment;
 var timezones = moment.tz.names();
 
-var client = {};
+var client: any = {};
 
 var hashauth = require('./hashauth');
 client.hashauth = hashauth.init(client, $);
@@ -365,7 +365,7 @@ client.load = function load (serverSettings, callback) {
   }
 
   function generateTitle () {
-    function s (value, sep) { return value ? value + ' ' : sep || ''; }
+    function s (value, sep?: string) { return value ? value + ' ' : sep || ''; }
 
     var title = '';
 
@@ -396,7 +396,7 @@ client.load = function load (serverSettings, callback) {
   }
 
   function checkAnnouncement () {
-    var result = {
+    var result: any = {
       inProgress: currentAnnouncement ? Date.now() - currentAnnouncement.received < times.mins(5).msecs : false
     };
 
@@ -434,7 +434,7 @@ client.load = function load (serverSettings, callback) {
   }
 
   // clears the current user brush and resets to the current real time data
-  function updateBrushToNow (skipBrushing) {
+  function updateBrushToNow (skipBrushing=false) {
 
     // update brush and focus chart with recent data
     var brushExtent = client.dataExtent();
@@ -769,7 +769,7 @@ client.load = function load (serverSettings, callback) {
     }
   }
 
-  function stopAlarm (isClient, silenceTime, notify) {
+  function stopAlarm (isClient, silenceTime, notify?: any) {
     alarmInProgress = false;
     alarmMessage = null;
     container.removeClass('urgent warning');
@@ -951,7 +951,7 @@ client.load = function load (serverSettings, callback) {
     }, times.secs(10).msecs);
   }
 
-  function refreshChart (updateToNow) {
+  function refreshChart (updateToNow=false) {
     if (updateToNow) {
       updateBrushToNow();
     }

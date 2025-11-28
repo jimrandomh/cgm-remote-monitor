@@ -5,7 +5,7 @@ var should = require('should');
 var language = require('../lib/language')();
 
 //Mocked ctx
-var ctx = {};
+var ctx: any = {};
 // var env = {}; Unused variable
 var now = Date.now();
 

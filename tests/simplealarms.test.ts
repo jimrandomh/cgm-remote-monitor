@@ -3,7 +3,7 @@ var levels = require('../lib/levels');
 
 describe('simplealarms', function ( ) {
   var env = require('../lib/server/env')();
-  var ctx = {
+  var ctx: any = {
     settings: {}
     , language: require('../lib/language')()
     , levels: levels

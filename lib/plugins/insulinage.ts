@@ -7,7 +7,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var iage = {
+  var iage: any = {
     name: 'iage'
     , label: 'Insulin Age'
     , pluginType: 'pill-minor'
@@ -46,7 +46,7 @@ function init(ctx) {
 
   iage.findLatestTimeChange = function findLatestTimeChange(sbx) {
 
-    var insulinInfo = {
+    var insulinInfo: any = {
       found: false
       , age: 0
       , treatmentDate: null

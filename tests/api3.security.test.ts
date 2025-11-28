@@ -7,7 +7,7 @@ const request = require('supertest')
 require('should');
 
 describe('Security of REST API3', function() {
-  const self = this
+  const self: any = this
     , instance = require('./fixtures/api3/instance')
     , authSubject = require('./fixtures/api3/authSubject')
     ;

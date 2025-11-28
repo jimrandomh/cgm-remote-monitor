@@ -20,7 +20,7 @@ describe('ar2', function ( ) {
   var now = Date.now();
   var before = now - FIVE_MINS;
 
-  function prepareSandbox(base) {
+  function prepareSandbox(base?: any) {
     var sbx = base || require('../lib/sandbox')().serverInit(env, ctx);
     bgnow.setProperties(sbx);
     ar2.setProperties(sbx);

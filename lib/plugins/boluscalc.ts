@@ -4,7 +4,7 @@
 
 function init() {
 
-  var boluscalc = {
+  var boluscalc: any = {
     name: 'boluscalc'
     , label: 'Bolus Wizard'
     , pluginType: 'drawer'

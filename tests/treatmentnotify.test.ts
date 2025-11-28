@@ -5,7 +5,7 @@ var levels = require('../lib/levels');
 describe('treatmentnotify', function ( ) {
 
   var env = require('../lib/server/env')();
-  var ctx = {};
+  var ctx: any = {};
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
   ctx.levels = levels;

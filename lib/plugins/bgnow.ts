@@ -12,7 +12,7 @@ function init (ctx) {
   var translate = ctx.language.translate;
   var utils = require('../utils')(ctx);
 
-  var bgnow = {
+  var bgnow: any = {
     name: 'bgnow'
     , label: 'BG Now'
     , pluginType: 'pill-primary'
@@ -110,7 +110,7 @@ function init (ctx) {
       return bucket;
     }
 
-    var details = { };
+    var details: any = { };
 
     var sgvs = _.filter(bucket.sgvs, notError);
 
@@ -156,7 +156,7 @@ function init (ctx) {
       return null;
     }
 
-    var delta = {
+    var delta: any = {
       absolute: recent.mean - previous.mean
       , elapsedMins: (recent.mills - previous.mills) / times.min().msecs
     };

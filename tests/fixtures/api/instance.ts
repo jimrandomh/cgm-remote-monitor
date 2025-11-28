@@ -9,7 +9,7 @@ const fs = require('fs')
   ;
 
 function configure () {
-  const self = { };
+  const self: any = { };
 
   self.prepareEnv = function prepareEnv({ apiSecret, useHttps, authDefaultRoles, enable }) {
 
@@ -51,7 +51,7 @@ function configure () {
     return new Promise(function (resolve, reject) {
 
       try {
-        let instance = { },
+        let instance: any = { },
           hasBooted = false
         ;
 

@@ -7,7 +7,7 @@ var TOOLTIP_WIDTH = 275;  //min-width + padding
 
 function init (majorPills, minorPills, statusPills, bgStatus, tooltip) {
 
-  var pluginBase = { };
+  var pluginBase: any = { };
 
   pluginBase.forecastInfos = [];
   pluginBase.forecastPoints = {};

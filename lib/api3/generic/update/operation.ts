@@ -70,9 +70,9 @@ function updateOperation (ctx, env, app, col) {
     const opCtx = { app, ctx, env, col, req, res };
 
     try {
-      opCtx.auth = await security.authenticate(opCtx);
+      const opCtxWithAuth = { ...opCtx, auth: await security.authenticate(opCtx) };
 
-      await update(opCtx);
+      await update(opCtxWithAuth);
 
     } catch (err) {
       console.error(err);

@@ -38,8 +38,8 @@ describe('insulinage', function ( ) {
                     done();
                 }
             }
+            , language: require('../lib/language')()
         };
-       ctx.language = require('../lib/language')();
 
         var sbx = sandbox.clientInit(ctx, Date.now(), data);
         iage.setProperties(sbx);
@@ -65,8 +65,8 @@ describe('insulinage', function ( ) {
                     done();
                 }
             }
+            , language: require('../lib/language')()
         };
-       ctx.language = require('../lib/language')();
 
         var sbx = sandbox.clientInit(ctx, Date.now(), data);
         iage.setProperties(sbx);

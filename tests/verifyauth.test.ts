@@ -101,7 +101,7 @@ describe('verifyauth', function ( ) {
   });
 
 
-  function ping_authorized_endpoint (app, httpResponse, fn, passres) {
+  function ping_authorized_endpoint (app, httpResponse, fn, passres=false) {
       request(app)
         .get('/verifyauth')
         .set('api-secret', app.api_secret || '')

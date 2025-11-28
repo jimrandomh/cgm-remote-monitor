@@ -2,7 +2,7 @@
 
 const MongoClient = require('mongodb').MongoClient;
 
-const mongo = {
+const mongo: any = {
   client: null,
   db: null,
 };

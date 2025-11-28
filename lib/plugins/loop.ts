@@ -12,7 +12,7 @@ function init (ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var loop = {
+  var loop: any = {
     name: 'loop'
     , label: 'Loop'
     , pluginType: 'pill-status'
@@ -86,7 +86,7 @@ function init (ctx) {
       return desc;
     }
 
-    var result = {
+    var result: any = {
       lastLoop: null
       , lastEnacted: null
       , lastPredicted: null

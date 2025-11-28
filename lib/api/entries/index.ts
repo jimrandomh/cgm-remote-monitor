@@ -628,7 +628,7 @@ function configure (app, wares, ctx, env) {
      * RegExp with the prefix and suffix prepended, and appended,
      * respectively.
      */
-    function iter_regex (prefix, suffix) {
+    function iter_regex (prefix?: string, suffix?: string) {
       /**
        * @function make
        * @returns RegExp Make a RegExp with configured prefix and suffix

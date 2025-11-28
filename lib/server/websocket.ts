@@ -25,7 +25,7 @@ function init (env, ctx, server) {
 
   var io;
   var watchers = 0;
-  var lastData = {};
+  var lastData: any = {};
   var lastProfileSwitch = null;
 
   // TODO: this would be better to have somehow integrated/improved
@@ -51,7 +51,7 @@ function init (env, ctx, server) {
 
     var activeProfile = ctx.ddata.lastProfileFromSwitch;
 
-    var info = {
+    var info: any = {
       status: 'ok'
       , name: env.name
       , version: env.version
@@ -351,7 +351,7 @@ function init (env, ctx, server) {
             }
 
             var selected = false;
-            var query_similiar = {
+            var query_similiar: any = {
               created_at: { $gte: new Date(new Date(data.data.created_at).getTime() - maxtimediff).toISOString(), $lte: new Date(new Date(data.data.created_at).getTime() + maxtimediff).toISOString() }
             };
             if (data.data.insulin) {

@@ -3,7 +3,7 @@
 var _ = window._;
 var moment = window.moment;
 
-var treatments = {
+var treatments: any = {
   name: 'treatments'
   , label: 'Treatments'
   , pluginType: 'report'

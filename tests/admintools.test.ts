@@ -65,7 +65,7 @@ var someData = {
 
 
 describe('admintools', function ( ) {
-  var self = this;
+  var self: any = this;
   this.timeout(45000); // TODO: see why this test takes longer on CI to complete
   before(function (done) {
     benv.setup(function() {

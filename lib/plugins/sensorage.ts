@@ -8,7 +8,7 @@ function init(ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var sage = {
+  var sage: any = {
     name: 'sage'
     , label: 'Sensor Age'
     , pluginType: 'pill-minor'
@@ -69,7 +69,7 @@ function init(ctx) {
 
   sage.findLatestTimeChange = function findLatestTimeChange(sbx) {
 
-    var returnValue = {
+    var returnValue: any = {
       'Sensor Start': {
         found: false
       }

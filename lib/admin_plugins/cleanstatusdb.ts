@@ -2,7 +2,7 @@
 
 var moment;
 
-var cleanstatusdb = {
+var cleanstatusdb: AdminPlugin = {
   name: 'cleanstatusdb'
   , label: 'Clean Mongo status database'
   , pluginType: 'admin'

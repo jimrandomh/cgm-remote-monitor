@@ -61,9 +61,9 @@ function readOperation (ctx, env, app, col) {
     const opCtx = { app, ctx, env, col, req, res };
 
     try {
-      opCtx.auth = await security.authenticate(opCtx);
+      const opCtxWithAuth = { ...opCtx, auth: await security.authenticate(opCtx) };
 
-      await read(opCtx);
+      await read(opCtxWithAuth);
 
     } catch (err) {
       console.error(err);

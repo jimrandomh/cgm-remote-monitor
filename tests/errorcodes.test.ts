@@ -6,7 +6,7 @@ describe('errorcodes', function ( ) {
 
   var now = Date.now();
   var env = require('../lib/server/env')();
-  var ctx = {};
+  var ctx: any = {};
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
   ctx.language = require('../lib/language')();

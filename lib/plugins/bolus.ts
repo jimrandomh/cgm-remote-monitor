@@ -2,7 +2,7 @@
 
 function init () {
 
-  var bolus = {
+  var bolus: any = {
     name: 'bolus'
     , label: 'Bolus'
     , pluginType: 'fake'

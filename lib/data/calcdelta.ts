@@ -4,7 +4,7 @@ var _ = require('lodash');
 
 module.exports = function calcDelta (oldData, newData) {
 
-  var delta = {'delta': true};
+  var delta: any = {'delta': true};
   var changesFound = false;
 
   // if there's no updates done so far, just return the full set

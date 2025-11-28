@@ -44,7 +44,7 @@ function createOperation (ctx, env, app, col) {
 
   return async function operation (req, res) {
 
-    const opCtx = { app, ctx, env, col, req, res };
+    const opCtx: any = { app, ctx, env, col, req, res };
 
     try {
       opCtx.auth = await security.authenticate(opCtx);

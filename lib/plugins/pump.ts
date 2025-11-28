@@ -12,7 +12,7 @@ function init (ctx) {
   var openaps = require('./openaps')(ctx);
   var levels = ctx.levels;
 
-  var pump = {
+  var pump: any = {
     name: 'pump'
     , label: 'Pump'
     , pluginType: 'pill-status'
@@ -316,7 +316,7 @@ function init (ctx) {
     var time = (sbx.data.profile && sbx.data.profile.getTimezone()) ? moment(sbx.time).tz(sbx.data.profile.getTimezone()) : moment(sbx.time);
     var now = time.hours() + time.minutes() / 60.0 + time.seconds() / 3600.0;
     var batteryWarn = !(prefs.warnBattQuietNight && (now < prefs.dayStart || now > prefs.dayEnd));
-    var result = {
+    var result: any = {
       level: levels.NONE
       , clock: pump.clock ? { value: moment(pump.clock) } : null
       , reservoir: pump.reservoir || pump.reservoir === 0 ? { value: pump.reservoir } : null

@@ -12,7 +12,7 @@ function init (profileData, ctx) {
 var moment = ctx.moment;
 
   var cache = new c.Cache();
-  var profile = {};
+  var profile: any = {};
 
   profile.clear = function clear() {
     cache.clear();
@@ -36,7 +36,7 @@ var moment = ctx.moment;
     var convertedProfiles = [];
     _.each(dataArray, function(profile) {
       if (!profile.defaultProfile) {
-        var newObject = {};
+        var newObject: any = {};
         newObject.defaultProfile = 'Default';
         newObject.store = {};
         newObject.startDate = profile.startDate ? profile.startDate : '1980-01-01';

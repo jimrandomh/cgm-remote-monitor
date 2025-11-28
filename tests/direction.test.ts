@@ -6,13 +6,13 @@ describe('BG direction', function ( ) {
 
   var now = Date.now();
 
-  function setupSandbox(data, pluginBase) {
+  function setupSandbox(data, pluginBase?: any) {
     var ctx = {
       settings: {}
       , pluginBase: pluginBase || {}
+      , language: require('../lib/language')()
     };
 
-    ctx.language = require('../lib/language')();
 
     var sandbox = require('../lib/sandbox')();
     return sandbox.clientInit(ctx, Date.now(), data);

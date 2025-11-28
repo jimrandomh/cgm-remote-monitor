@@ -2,7 +2,7 @@
 
 function init() {
 
-  var careportal = {
+  var careportal: any = {
     name: 'careportal'
     , label: 'Care Portal'
     , pluginType: 'drawer'

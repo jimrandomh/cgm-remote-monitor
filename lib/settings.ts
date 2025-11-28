@@ -5,7 +5,7 @@ var constants = require('./constants.json');
 
 function init () {
 
-  var settings = {
+  var settings: any = {
     units: 'mg/dl'
     , timeFormat: 12
     , dayStart: 7.0
@@ -192,7 +192,7 @@ function init () {
     return nameType === 'env' ? _.snakeCase(key).toUpperCase() : key;
   }
 
-  function eachSettingAs (nameType) {
+  function eachSettingAs (nameType?: string) {
 
     function mapKeys (accessor, keys) {
       _.forIn(keys, function each (value, key) {
@@ -218,8 +218,8 @@ function init () {
 
     function getAndPrepare (key) {
       var raw = accessor(nameFromKey(key, nameType)) || '';
-      var cleaned = decodeURIComponent(raw).toLowerCase();
-      cleaned = cleaned ? cleaned.split(' ') : [];
+      var decoded = decodeURIComponent(raw).toLowerCase();
+      var cleaned = decoded ? decoded.split(' ') : [];
       cleaned = _.filter(cleaned, function(e) { return e !== ""; } );
       return cleaned;
     }

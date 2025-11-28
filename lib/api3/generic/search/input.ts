@@ -87,7 +87,7 @@ function parseFilter (req, res) {
  * Parse sorting from query string
  */
 function parseSort (req, res) {
-  let sort = {}
+  let sort: any = {}
     , sortDirection = 1;
 
   if (req.query.sort && req.query.sort$desc) {

@@ -4,7 +4,7 @@ const _ = require('lodash');
 
 function init (env) {
 
-  const ipDelayList = {};
+  const ipDelayList: any = {};
 
   const DELAY_ON_FAIL = _.get(env, 'settings.authFailDelay') || 5000;
   const FAIL_AGE = 60000;

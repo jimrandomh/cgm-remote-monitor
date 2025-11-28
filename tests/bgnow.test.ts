@@ -18,6 +18,7 @@ describe('BG Now', function ( ) {
   var before = now - FIVE_MINS;
 
   it('should calculate BG Delta', function (done) {
+    const language = { translate: function(text) { return text; } };
     var ctx = {
       settings: { units: 'mg/dl' }
       , pluginBase: {
@@ -27,12 +28,11 @@ describe('BG Now', function ( ) {
           should.not.exist(options.info);
           done();
         }
-      , language: { translate: function(text) { return text; } }
+      , language
       }
+      , language
+      , levels: require('../lib/levels')
     };
-    
-    ctx.language = ctx.pluginBase.language;
-    ctx.levels = require('../lib/levels');
    
     var data = {sgvs: [{mills: before, mgdl: 100}, {mills: now, mgdl: 105}]};
 

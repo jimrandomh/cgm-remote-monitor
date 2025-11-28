@@ -9,7 +9,7 @@ var consts = require('../constants');
 function init (ctx) {
   var moment = ctx.moment;
   var utils = require('../utils')(ctx);
-  var openaps = {
+  var openaps: any = {
     name: 'openaps'
     , label: 'OpenAPS'
     , pluginType: 'pill-status'
@@ -97,7 +97,7 @@ function init (ctx) {
     var prefs = openaps.getPrefs(sbx);
     var recent = moment(sbx.time).subtract(prefs.warn / 2, 'minutes');
 
-    var result = {
+    var result: any = {
       seenDevices: {}
       , lastEnacted: null
       , lastNotEnacted: null
@@ -122,7 +122,7 @@ function init (ctx) {
       return device;
     }
 
-    function toMoments (status) {
+    function toMoments (status): any {
       var enacted = false;
       var notEnacted = false;
       if (status.openaps.enacted && status.openaps.enacted.timestamp && (status.openaps.enacted.recieved || status.openaps.enacted.received)) {

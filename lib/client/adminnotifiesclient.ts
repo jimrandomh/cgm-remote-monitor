@@ -2,7 +2,7 @@
 
 function init (client, $) {
 
-  var notifies = {};
+  var notifies: any = {};
 
   client.notifies = notifies;
 
@@ -36,7 +36,7 @@ function init (client, $) {
 
   notifies.updateAdminNotifies();
 
-  function wrapmessage(title, message, count, ago, persistent) {
+  function wrapmessage(title, message, count?: number, ago?: number, persistent=false) {
     let html = '<hr><p><b>' + title + '</b></p><p class="adminNotifyMessage">' + message + '</p>';
 
     let additional = '';

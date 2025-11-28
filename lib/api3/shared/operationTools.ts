@@ -26,9 +26,9 @@ function sendJSON ({ res, result, status, fields }) {
 }
 
 
-function sendJSONStatus (res, status, title, description, warning) {
+function sendJSONStatus (res, status, title, description?: string, warning?: string) {
 
-  const json = {
+  const json: any = {
     status: status
   };
 

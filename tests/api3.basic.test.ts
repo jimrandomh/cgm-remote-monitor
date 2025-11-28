@@ -4,7 +4,7 @@ const request = require('supertest');
 require('should');
 
 describe('Basic REST API3', function() {
-  const self = this
+  const self: any = this
     , testConst = require('./fixtures/api3/const.json')
     , instance = require('./fixtures/api3/instance')
     ;

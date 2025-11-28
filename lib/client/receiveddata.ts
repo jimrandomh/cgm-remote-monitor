@@ -4,7 +4,7 @@ var _ = require('lodash');
 
 var TWO_DAYS = 172800000;
 
-function mergeDataUpdate (isDelta, cachedDataArray, receivedDataArray, maxAge) {
+function mergeDataUpdate (isDelta, cachedDataArray, receivedDataArray, maxAge?: number) {
 
   function nsArrayDiff (oldArray, newArray) {
     var knownMills = [];

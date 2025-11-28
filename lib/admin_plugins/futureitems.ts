@@ -1,6 +1,9 @@
 'use strict';
 
-var futureitems = {
+var futureitems: AdminPlugin & {
+  treatmentrecords?: any[];
+  entriesrecords?: any[];
+} = {
   name: 'futureitems'
   , label: 'Remove future items from mongo database'
   , pluginType: 'admin'

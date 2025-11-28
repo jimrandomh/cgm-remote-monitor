@@ -129,7 +129,7 @@ client.init(function loaded () {
     console.log('Done initeditor()');
   }
   
-  function updateSaveButton(event) {
+  function updateSaveButton(event?: Event) {
     if($('#fe_id').val()==='') {
       $('#fe_editcreate').text(translate('Create new record'));
     } else {
@@ -138,7 +138,7 @@ client.init(function loaded () {
      maybePreventDefault(event);
   }
   
-  function fillFilterSubcategories(event) {
+  function fillFilterSubcategories(event?: Event) {
     var s;
     maybePreventDefault(event,GUIToObject);
 
@@ -194,7 +194,7 @@ client.init(function loaded () {
     }
   }
 
-  function fillForm(event) {
+  function fillForm(event?: any) {
     $('#fe_filter_category').empty().append(new Option(translate('(none)'),''));
     $('#fe_category_list').empty().append(new Option(translate('(none)'),''));
     for (var s in categories) {
@@ -211,7 +211,7 @@ client.init(function loaded () {
     return false;
   }
   
-  function doFilter(event) {
+  function doFilter(event?: any) {
     if (event) {
       GUIToObject();
     }
@@ -511,7 +511,7 @@ client.init(function loaded () {
     showhidden = $('#fe_quickpick_showhidden').is(':checked');
   }
   
-  function clearRec(event) {
+  function clearRec(event?: Event) {
     foodrec = _.cloneDeep(foodrec_template);
     objectToGUI();
     updateSaveButton();
@@ -668,7 +668,7 @@ client.init(function loaded () {
     return (v1<v2?-1:(v1>v2?1:0));
   }
 
-  function maybePreventDefault(event,after) {
+  function maybePreventDefault(event: Event, after?: ()=>void) {
     if (event) {
       event.preventDefault();
     }

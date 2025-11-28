@@ -5,7 +5,7 @@
 // some are in node_modules/d3/src/locale
 
 
-var d3locales = { };
+var d3locales: any = { };
 
 d3locales.cs_CZ = {
   decimal: ',',

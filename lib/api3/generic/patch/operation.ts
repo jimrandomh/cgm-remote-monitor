@@ -104,9 +104,9 @@ function patchOperation (ctx, env, app, col) {
     const opCtx = { app, ctx, env, col, req, res };
 
     try {
-      opCtx.auth = await security.authenticate(opCtx);
+      const opCtxWithAuth = { ...opCtx, auth: await security.authenticate(opCtx) };
 
-      await patch(opCtx);
+      await patch(opCtxWithAuth);
 
     } catch (err) {
       console.error(err);

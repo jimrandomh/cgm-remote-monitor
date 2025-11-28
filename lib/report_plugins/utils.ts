@@ -3,7 +3,7 @@
 var consts = require('../constants');
 
 var moment = window.moment;
-var utils = { };
+var utils: any = { };
 
 function init( ) {
   return utils;

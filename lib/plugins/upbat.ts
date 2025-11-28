@@ -6,7 +6,7 @@ var times = require('../times');
 function init(ctx) {
   var translate = ctx.language.translate;
 
-  var upbat = {
+  var upbat: any = {
     name: 'upbat'
     , label: 'Uploader Battery'
     , pluginType: 'pill-status'
@@ -42,7 +42,7 @@ function init(ctx) {
       return ('uploader' in status) && sbx.entryMills(status) <= sbx.time && sbx.entryMills(status) >= recentMills;
     });
 
-    var result = {
+    var result: any = {
       level: undefined
       , display: '?%'
       , status: undefined

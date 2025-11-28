@@ -59,7 +59,7 @@ function storage (env, ctx) {
       // TODO document this feature
       if (!err && obj.preBolus) {
         //create a new object to insert copying only the needed fields
-        var pbTreat = {
+        var pbTreat: any = {
           created_at: (new Date(new Date(results.created_at).getTime() + (obj.preBolus * 60000))).toISOString(),
           eventType: obj.eventType,
           carbs: results.preBolusCarbs
@@ -203,7 +203,7 @@ function prepareData(obj) {
   const d = moment(obj.created_at).isValid() ? moment.parseZone(obj.created_at) : moment();
   obj.created_at = d.toISOString();
 
-  var results = {
+  var results: any = {
     created_at: obj.created_at
     , preBolusCarbs: ''
   };

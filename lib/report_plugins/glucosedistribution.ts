@@ -2,7 +2,7 @@
 
 var consts = require('../constants');
 
-var glucosedistribution = {
+var glucosedistribution: any = {
   name: 'glucosedistribution'
   , label: 'Distribution'
   , pluginType: 'report'
@@ -133,7 +133,7 @@ glucosedistribution.report = function report_glucosedistribution (datastorage, s
     enabledHours[i] = $('#glucosedistribution-' + i).is(':checked');
   }
 
-  var result = {};
+  var result: any = {};
 
   // Filter data for noise
   // data cleaning pass 0 - remove duplicates and non-sgv entries, sort

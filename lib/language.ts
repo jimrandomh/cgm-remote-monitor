@@ -74,7 +74,7 @@ function init (fs) {
     return text;
   };
 
-  language.translate = function translate (text, options) {
+  language.translate = function translate (text, options?: any) {
     var translated;
     if (options && options.ci) {
       translated = language.translateCI(text);
@@ -143,7 +143,7 @@ function init (fs) {
   }
 
   // this is a server only call and needs fs by reference as the class is also used in the client
-  language.loadLocalization = function loadLocalization (fs, path) {
+  language.loadLocalization = function loadLocalization (fs, path?: string) {
     let filename = './translations/' + this.getFilename(this.lang);
     if (path) filename = path.resolve(__dirname, filename);
     /* eslint-disable-next-line security/detect-non-literal-fs-filename */ // verified false positive; well defined set of values

@@ -77,7 +77,7 @@ async function markAsDeleted (opCtx) {
   const { ctx, col, req, res, auth } = opCtx;
 
   const identifier = req.params.identifier;
-  const setFields = { 'isValid': false, 'srvModified': (new Date).getTime() };
+  const setFields: any = { 'isValid': false, 'srvModified': (new Date).getTime() };
 
   if (auth && auth.subject && auth.subject.name) {
     setFields.modifiedBy = auth.subject.name;
@@ -103,7 +103,7 @@ function deleteOperation (ctx, env, app, col) {
 
   return async function operation (req, res) {
 
-    const opCtx = { app, ctx, env, col, req, res };
+    const opCtx: any = { app, ctx, env, col, req, res };
 
     try {
       opCtx.auth = await security.authenticate(opCtx);

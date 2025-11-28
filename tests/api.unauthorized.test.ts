@@ -20,7 +20,7 @@ describe('authed REST api', function ( ) {
     this.archive = null;
     this.app = require('express')( );
     this.app.enable('api');
-    var self = this;
+    var self: any = this;
     self.known_key = known;
     require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
       self.app.use('/', entries(self.app, self.wares, ctx, env));
@@ -49,8 +49,11 @@ describe('authed REST api', function ( ) {
   it('disallow unauthorized POST', function (done) {
     var app = this.app;
 
-    var new_entry = {type: 'sgv', sgv: 100, date: Date.now() };
-    new_entry.dateString = new Date(new_entry.date).toISOString( );
+    const now = Date.now();
+    var new_entry = {
+      type: 'sgv', sgv: 100, date: now
+      , dateString: new Date(now).toISOString( )
+    };
     request(app)
       .post('/entries.json?')
       .send([new_entry])
@@ -80,8 +83,11 @@ describe('authed REST api', function ( ) {
     var app = this.app;
     var known_key = this.known_key;
 
-    var new_entry = {type: 'sgv', sgv: 100, date: Date.now() };
-    new_entry.dateString = new Date(new_entry.date).toISOString( );
+    var now = Date.now();
+    var new_entry = {
+      type: 'sgv', sgv: 100, date: now
+      , dateString: new Date(now).toISOString( )
+    };
     request(app)
       .post('/entries.json?')
       .set('api-secret', known_key)

@@ -2,7 +2,9 @@
 
 const _ = require('lodash');
 
-var subjects = {
+var subjects: AdminPlugin & {
+  records?: any[];
+} = {
   name: 'subjects'
   , label: 'Subjects - People, Devices, etc'
   , pluginType: 'admin'
@@ -52,7 +54,7 @@ function createOrSaveSubject (subject, client, callback) {
   });
 }
 
-function deleteSubject (subject, client, callback) {
+function deleteSubject (subject, client, callback?: ()=>void) {
   $.ajax({
     method: 'DELETE'
     , url: '/api/v2/authorization/subjects/' + subject._id

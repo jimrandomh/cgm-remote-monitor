@@ -27,9 +27,9 @@ var init = function init () {
       , maxCarbsValue = 0
       , maxDailyCarbsValue = 0;
     var maxdays = 6 * 31;
-    var datastorage = {};
-    var daystoshow = {};
-    var sorteddaystoshow = [];
+    var datastorage: any = {};
+    var daystoshow: any = {};
+    var sorteddaystoshow: any[] = [];
 
     var targetBGdefault = {
       'mg/dl': {
@@ -56,7 +56,7 @@ var init = function init () {
       , name: ''
     };
 
-    function fillFoodForm (event) {
+    function fillFoodForm (event?: Event) {
       $('#rp_category').empty().append('<option value="">' + translate('(none)') + '</option>');
       Object.keys(food_categories).forEach(function eachCategory (s) {
         $('#rp_category').append('<option value="' + s + '">' + s + '</option>');
@@ -71,7 +71,7 @@ var init = function init () {
       return maybePrevent(event);
     }
 
-    function fillFoodSubcategories (event) {
+    function fillFoodSubcategories (event?: Event) {
       filter.category = $('#rp_category').val();
       filter.subcategory = '';
       $('#rp_subcategory').empty().append('<option value="">' + translate('(none)') + '</option>');
@@ -84,7 +84,7 @@ var init = function init () {
       return maybePrevent(event);
     }
 
-    function doFoodFilter (event) {
+    function doFoodFilter (event?: Event) {
       if (event) {
         filter.category = $('#rp_category').val();
         filter.subcategory = $('#rp_subcategory').val();
@@ -196,7 +196,7 @@ var init = function init () {
     }
 
     function show (event) {
-      var options = {
+      var options: any = {
         width: 1000
         , height: 300
         , weekwidth: 1000
@@ -580,7 +580,7 @@ var init = function init () {
         return;
       }
       // patientData = [actual, predicted, mbg, treatment, cal, devicestatusData];
-      var data = {};
+      var data: any = {};
       var cgmData = []
         , mbgData = []
         , treatmentData = []
@@ -892,10 +892,11 @@ var init = function init () {
           return true;
         }
       }).map(function(r) {
-        var ret = {};
-        ret.sgv = parseFloat(r.sgv);
-        ret.bgValue = parseInt(r.y);
-        ret.displayTime = r.date;
+        var ret = {
+          sgv: parseFloat(r.sgv),
+          bgValue: parseInt(r.y),
+          displayTime: r.date,
+        };
         return ret;
       });
 

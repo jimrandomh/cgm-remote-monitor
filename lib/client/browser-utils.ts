@@ -62,7 +62,7 @@ function init ($) {
     }
   }
 
-  function closeDrawer (id, callback) {
+  function closeDrawer (id, callback?: () => void) {
     lastOpenedDrawer = null;
     $('html, body').css({ scrollTop: 0 });
     $(id).css({ display: 'none', right: '-300px' });
@@ -82,7 +82,7 @@ function init ($) {
       lastOpenedDrawer = id;
       if (prepare) { prepare(); }
 
-      var style = { display: 'block', right: '0' };
+      var style: any = { display: 'block', right: '0' };
 
       var windowWidth = $(window).width();
       var windowHeight = $(window).height();
@@ -108,7 +108,7 @@ function init ($) {
 
   }
 
-  function toggleDrawer (id, openPrepare, closeCallback) {
+  function toggleDrawer (id, openPrepare?: () => void, closeCallback?: () => void) {
     if (lastOpenedDrawer === id) {
       closeDrawer(id, closeCallback);
     } else {

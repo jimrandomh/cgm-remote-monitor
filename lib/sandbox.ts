@@ -5,7 +5,7 @@ var units = require('./units')();
 var times = require('./times');
 
 function init () {
-  var sbx = {};
+  var sbx: any = {};
 
   function reset () {
     sbx.properties = {};

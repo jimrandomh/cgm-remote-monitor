@@ -61,7 +61,7 @@ function createTestSubject (authStorage, subjectName, roles) {
 
 
 async function initJwts (accessToken, tokensNeeded, app) {
-  const jwt = {}
+  const jwt: any = {}
   if (!_.isArray(tokensNeeded) || !app)
     return jwt;
 

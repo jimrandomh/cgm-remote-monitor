@@ -8,7 +8,7 @@ function init (ctx) {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var bwp = {
+  var bwp: any = {
     name: 'bwp'
     , label: 'Bolus Wizard Preview'
     , pluginType: 'pill-minor'
@@ -103,7 +103,7 @@ function init (ctx) {
 
   bwp.calc = function calc (sbx) {
 
-    var results = {
+    var results: any = {
       effect: 0
       , outcome: 0
       , bolusEstimate: 0.0

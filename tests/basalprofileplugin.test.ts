@@ -11,8 +11,8 @@ describe('basalprofile', function ( ) {
   var ctx = {
     settings: {}
     , language: language
+    , ddata: require('../lib/data/ddata')()
   };
-  ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
 
   var basal = require('../lib/plugins/basalprofile')(ctx);
@@ -56,7 +56,7 @@ describe('basalprofile', function ( ) {
   var profile = require('../lib/profilefunctions')([profileData], helper.ctx);
 
   it('update basal profile pill', function (done) {
-    var data = {};
+    var data: any = {};
 
     var ctx = {
       settings: {}
@@ -81,7 +81,7 @@ describe('basalprofile', function ( ) {
   });
 
   it('should handle virtAsst requests', function (done) {
-    var data = {};
+    var data: any = {};
 
     var ctx = {
       settings: {}

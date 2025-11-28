@@ -2,7 +2,7 @@
 
 // Craft a JSON friendly status (or error) message.
 function sendJSONStatus(res, status, title, description, warning) {
-  var json = {
+  var json: any = {
     status: status,
     message: title,
     description: description

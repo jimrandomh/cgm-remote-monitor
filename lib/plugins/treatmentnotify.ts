@@ -8,7 +8,7 @@ const MANUAL_TREATMENTS = ['BG Check', 'Meal Bolus', 'Carb Correction', 'Correct
 
 function init(ctx) {
 
-  const treatmentnotify = {
+  const treatmentnotify: any = {
     name: 'treatmentnotify'
     , label: 'Treatment Notifications'
     , pluginType: 'notification'

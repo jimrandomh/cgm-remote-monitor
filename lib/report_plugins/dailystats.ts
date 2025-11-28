@@ -1,6 +1,6 @@
 'use strict';
 
-var dailystats = {
+var dailystats: any = {
   name: 'dailystats'
   , label: 'Daily Stats'
   , pluginType: 'report'

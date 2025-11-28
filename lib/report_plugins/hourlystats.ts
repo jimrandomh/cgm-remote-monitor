@@ -2,7 +2,7 @@
 
 var times = require('../times');
 
-var hourlystats = {
+var hourlystats: any = {
   name: 'hourlystats'
   , label: 'Hourly stats'
   , pluginType: 'report'

@@ -4,21 +4,21 @@
 require('should');
 var language = require('../lib/language')();
 
-const ctx = {};
+const ctx: any = {};
 
 ctx.bus = {};
 ctx.bus.on = function mockOn(channel, f) { };
 ctx.settings = {};
 ctx.settings.adminNotifiesEnabled = true;
 
-const mockJqueryResults = {};
-const mockButton = {};
+const mockJqueryResults: any = {};
+const mockButton: any = {};
 
 mockButton.click = function() {};
 mockButton.css = function() {};
 mockButton.show = function() {};
 
-const mockDrawer = {};
+const mockDrawer: any = {};
 
 const mockJQuery = function mockJquery(p) {
     if (p == '#adminnotifies') return mockButton;
@@ -26,14 +26,14 @@ const mockJQuery = function mockJquery(p) {
     return mockJqueryResults;
 };
 
-const mockClient = {};
+const mockClient: any = {};
 
 mockClient.translate = language.translate;
 mockClient.headers = function () {return {};}
 
 const adminnotifies = require('../lib/adminnotifies')(ctx);
 
-var window = {};
+var window: any = {};
 //global.window = window;
 
 window.setTimeout = function () { return; }

@@ -1,7 +1,7 @@
 'use strict';
 
 function init() {
-  var override = {
+  var override: any = {
     name: 'override'
     , label: 'Override'
     , pluginType: 'pill-status'
