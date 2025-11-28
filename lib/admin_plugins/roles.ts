@@ -31,9 +31,22 @@ roles.actions = [{
   , preventClose: true
   , code: function createNewRole (client, callback) {
     var role = {};
-    openDialog(role, client, callback);
+    openDialog(role, client);
   }
 }];
+
+function normalizeInputValue (value): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.join(' ');
+  }
+  if (value === undefined || value === null) {
+    return '';
+  }
+  return String(value);
+}
 
 function createOrSaveRole (role, client, callback) {
 
@@ -121,8 +134,9 @@ function openDialog (role, client) {
         , click: function() {
 
           role.name = $('#edrole_name').val();
+          var rawPermissions = normalizeInputValue($('#edrole_permissions').val()).toLowerCase();
           role.permissions =
-            _.chain($('#edrole_permissions').val().toLowerCase().split(/[;, ]/))
+            _.chain(rawPermissions.split(/[;, ]/))
             .map(_.trim)
             .reject(_.isEmpty)
             .sort()

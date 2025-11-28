@@ -8,7 +8,7 @@ describe('basalprofile', function ( ) {
 
   var sandbox = require('../lib/sandbox')();
   var env = require('../lib/server/env')();
-  var ctx = {
+  var ctx: any = {
     settings: {}
     , language: language
     , ddata: require('../lib/data/ddata')()

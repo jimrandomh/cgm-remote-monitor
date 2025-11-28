@@ -18,7 +18,7 @@ function create (conf, api) {
     var query = find_options(opts);
 
     var pipeline = (conf.pipeline || [ ]).concat(opts.pipeline || [ ]);
-    var groupBy = [ {$match: query } ].concat(pipeline).concat(template( ));
+    var groupBy = ([] as any[]).concat([{ $match: query }], pipeline, template( ));
     console.log('$match query', query);
     console.log('AGGREGATE', groupBy);
     api( ).aggregate(groupBy, done);

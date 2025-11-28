@@ -30,9 +30,22 @@ subjects.actions = [{
   }
   , preventClose: true
   , code: function createNewSubject (client, callback) {
-    openDialog({}, client, callback);
+    openDialog({}, client);
   }
 }];
+
+function normalizeInputValue (value): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.join(' ');
+  }
+  if (value === undefined || value === null) {
+    return '';
+  }
+  return String(value);
+}
 
 function createOrSaveSubject (subject, client, callback) {
 
@@ -121,8 +134,9 @@ function openDialog (subject, client) {
         , class: 'leftButton'
         , click: function() {
           subject.name = $('#edsub_name').val();
+          var rawRoles = normalizeInputValue($('#edsub_roles').val()).toLowerCase();
           subject.roles =
-            _.chain($('#edsub_roles').val().toLowerCase().split(/[;, ]/))
+            _.chain(rawRoles.split(/[;, ]/))
             .map(_.trim)
             .reject(_.isEmpty)
             .sort()

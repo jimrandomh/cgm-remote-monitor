@@ -5,7 +5,7 @@ const language = require('../lib/language')(fs);
 const settings = require('../lib/settings')();
 const levels = require('../lib/levels');
 
-function helper() {
+const helper: any = function helperFactory() {
 
     helper.ctx = {
         language: language

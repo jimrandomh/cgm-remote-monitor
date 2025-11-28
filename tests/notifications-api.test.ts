@@ -20,7 +20,7 @@ describe('Notifications API', function ( ) {
     env.enclave.isApiKey(known).should.equal(true);
     env.testMode = true;
 
-    var ctx = {
+    var ctx: any = {
       bus: new Stream
       , ddata: {
         lastUpdated: Date.now()

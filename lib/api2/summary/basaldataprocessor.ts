@@ -5,13 +5,14 @@ const dataProcessor: any = {};
 function _hhmmAfter (hhmm, mills) {
   var date = new Date(mills);
   var withSameDate = new Date(
-    1900 + date.getYear()
+    date.getFullYear()
     , date.getMonth()
     , date.getDate()
     , parseInt(hhmm.substr(0, 2), 10)
     , parseInt(hhmm.substr(3, 5), 10)
   ).getTime();
-  return withSameDate > date ? withSameDate : withSameDate + 24 * 60 * 60 * 1000;
+  var millis = date.getTime();
+  return withSameDate > millis ? withSameDate : withSameDate + 24 * 60 * 60 * 1000;
 }
 
 // Outputs temp basal objects describing the profile temps for the duration

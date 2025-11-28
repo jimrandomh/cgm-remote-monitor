@@ -17,7 +17,7 @@ function configure () {
       process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
     }
     else {
-      process.env.INSECURE_USE_HTTP = true;
+      process.env.INSECURE_USE_HTTP = 'true';
     }
     process.env.API_SECRET = apiSecret;
 

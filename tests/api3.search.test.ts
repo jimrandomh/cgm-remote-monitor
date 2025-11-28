@@ -194,7 +194,7 @@ describe('API3 SEARCH', function() {
     const descending = res.body.result;
     descending.length.should.equal(length);
 
-    for (let i in ascending) {
+    for (let i = 0; i < ascending.length; i++) {
       ascending[i].should.eql(descending[length - i - 1]);
 
       if (i > 0) {

@@ -274,7 +274,7 @@ function init (ctx) {
       enacted: result.lastEnacted && result.lastEnacted.moment
       , notEnacted: result.lastNotEnacted && result.lastNotEnacted.moment
       , suggested: result.lastSuggested && result.lastSuggested.moment
-    }, false, recent);
+    }, false);
 
     return result;
   };

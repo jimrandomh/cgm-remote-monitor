@@ -130,7 +130,7 @@ function init (env, ctx, server) {
       // console.log(LOG_WS + 'running websocket.emitData', ctx.ddata.lastUpdated);
       if (lastProfileSwitch !== ctx.ddata.lastProfileFromSwitch) {
         // console.log(LOG_WS + 'profile switch detected OLD: ' + lastProfileSwitch + ' NEW: ' + ctx.ddata.lastProfileFromSwitch);
-        delta.status = status(ctx.ddata.profiles);
+        delta.status = status();
         lastProfileSwitch = ctx.ddata.lastProfileFromSwitch;
       }
       io.to('DataReceivers').compress(true).emit('dataUpdate', delta);
@@ -558,7 +558,7 @@ function init (env, ctx, server) {
               let data = lastData.dataWithRecentStatuses();
 
               if (message.status) {
-                data.status = status(data.profiles);
+                data.status = status();
               }
 
               socket.emit('dataUpdate', data);

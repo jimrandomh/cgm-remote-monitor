@@ -6,10 +6,16 @@ var extensionsMiddleware = require('../lib/middleware/express-extension-to-accep
 
 var acceptJsonRequests = extensionsMiddleware(['json']);
 
+type MockRequest = {
+  path: string;
+  url: string;
+  headers: Record<string, string | undefined>;
+};
+
 describe('Express extension middleware', function ( ) {
 
   it('Valid json request should be given accept header for application/json', function () {
-    var entriesRequest = {
+    var entriesRequest: MockRequest = {
       path: '/api/v1/entries.json',
       url: '/api/v1/entries.json',
       headers: {}
@@ -20,7 +26,7 @@ describe('Express extension middleware', function ( ) {
   });
 
   it('Invalid json request should NOT be given accept header', function () {
-    var invalidEntriesRequest = {
+    var invalidEntriesRequest: MockRequest = {
       path: '/api/v1/entriesXjson',
       url: '/api/v1/entriesXjson',
       headers: {}

@@ -117,8 +117,8 @@ function create (env, bus) {
       if  (!should_run()) return;
 
 
-      opts.fetch.minutes = parseInt((new Date() - mostRecentRecord) / 60000);
-      opts.fetch.maxCount = parseInt((opts.fetch.minutes / 5) + 1);
+      opts.fetch.minutes = Math.floor((new Date().getTime() - mostRecentRecord) / 60000);
+      opts.fetch.maxCount = Math.floor((opts.fetch.minutes / 5) + 1);
       opts.firstFetchCount = opts.fetch.maxCount;
       console.log("Fetching Share Data: ", 'minutes', opts.fetch.minutes, 'maxCount', opts.fetch.maxCount);
       engine(opts);

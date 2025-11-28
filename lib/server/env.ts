@@ -161,7 +161,7 @@ function updateSettings () {
   }
 }
 
-function readENV (varName: string, defaultValue?: string): string|null {
+function readENV (varName: string, defaultValue?: any): any {
   //for some reason Azure uses this prefix, maybe there is a good reason
   var value = shadowEnv['CUSTOMCONNSTR_' + varName] ||
     shadowEnv['CUSTOMCONNSTR_' + varName.toLowerCase()] ||

@@ -324,12 +324,12 @@ function init (client, serverSettings, $) {
     showLocalstorageError();
   }
 
-  init.loadAndWireForm = function loadAndWireForm () {
+  exportedInit.loadAndWireForm = function loadAndWireForm () {
     loadForm();
     wireForm();
   };
 
-  init.loadPluginSettings = function loadPluginSettings (client) {
+  exportedInit.loadPluginSettings = function loadPluginSettings (client) {
 
     client.plugins.eachEnabledPlugin(function each (plugin) {
       if (plugin.getClientPrefs) {
@@ -351,9 +351,16 @@ function init (client, serverSettings, $) {
       }
     });
 
-  }
+  };
 
   return settings;
 }
 
-module.exports = init;
+type BrowserSettingsInit = typeof init & {
+  loadAndWireForm: () => void;
+  loadPluginSettings: (client: any) => void;
+};
+
+const exportedInit = init as BrowserSettingsInit;
+
+module.exports = exportedInit;

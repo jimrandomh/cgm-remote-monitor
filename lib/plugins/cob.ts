@@ -238,13 +238,16 @@ function init (ctx) {
       var carbs_hr = profile.getCarbAbsorptionRate(treatment.mills, spec_profile);
       var carbs_min = carbs_hr / 60;
 
+      var carbAmount = typeof treatment.carbs === 'number' ? treatment.carbs : parseFloat(treatment.carbs);
+      if (isNaN(carbAmount)) return '';
+
       var decayedBy = new Date(carbTime);
-      var minutesleft = (lastDecayedBy - carbTime) / 1000 / 60;
-      decayedBy.setMinutes(decayedBy.getMinutes() + Math.max(delay, minutesleft) + treatment.carbs / carbs_min);
+      var minutesleft = (new Date(lastDecayedBy).getTime() - carbTime.getTime()) / 1000 / 60;
+      decayedBy.setMinutes(decayedBy.getMinutes() + Math.max(delay, minutesleft) + carbAmount / carbs_min);
       if (delay > minutesleft) {
-        initialCarbs = parseInt(treatment.carbs);
+        initialCarbs = Math.trunc(carbAmount);
       } else {
-        initialCarbs = parseInt(treatment.carbs) + minutesleft * carbs_min;
+        initialCarbs = Math.trunc(carbAmount) + minutesleft * carbs_min;
       }
       var startDecay = new Date(carbTime);
       startDecay.setMinutes(carbTime.getMinutes() + delay);

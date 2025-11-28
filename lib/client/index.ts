@@ -987,7 +987,7 @@ client.load = function load (serverSettings, callback) {
     });
   })();
 
-  window.onresize = refreshChart;
+  window.onresize = () => refreshChart(true);
 
   updateClock();
   updateTimeAgoSoon();

@@ -146,10 +146,10 @@ function init () {
       return value;
     }
 
-    if (isNaN(value)) {
+    if (isNaN(Number(value))) {
       var rawValues = value && value.split(' ') || [];
       return _.map(rawValues, function(num) {
-        return isNaN(num) ? null : Number(num);
+        return isNaN(Number(num)) ? null : Number(num);
       });
     } else {
       return [Number(value)];
@@ -161,12 +161,12 @@ function init () {
       return value;
     }
 
-    if (typeof value === 'string' && isNaN(value)) {
+    if (typeof value === 'string' && isNaN(Number(value))) {
       const decommaed = value.replace(',','.');
-      if (!isNaN(decommaed)) { value = decommaed; }
+      if (!isNaN(Number(decommaed))) { value = decommaed; }
     }
 
-    if (isNaN(value)) {
+    if (isNaN(Number(value))) {
       return value;
     } else {
       return Number(value);

@@ -712,7 +712,7 @@ var init = function init () {
         }
       }
 
-      $.when(loadCGMData(), loadTreatmentData(), loadDevicestatusData()).done(function() {
+      ($.when as any)(loadCGMData(), loadTreatmentData(), loadDevicestatusData()).done(function() {
         $('#info-' + day).html('<b>' + translate('Processing data of') + ' ' + day + ' ...</b>');
         processData(data, day, options, callback);
       });
@@ -742,7 +742,7 @@ var init = function init () {
     function loadProfilesRange (dateFrom, dateTo, dayCount, callback) {
       $('#info > b').html('<b>' + translate('Loading profile range') + ' ...</b>');
 
-      $.when(
+      ($.when as any)(
           loadProfilesRangeCore(dateFrom, dateTo, dayCount)
           , loadProfilesRangePrevious(dateFrom)
           , loadProfilesRangeNext(dateTo)

@@ -153,11 +153,14 @@ function purgeCache(moduleName) {
 
   // Remove cached paths to the module.
   // Thanks to @bentael for pointing this out.
-  Object.keys(module.constructor._pathCache).forEach(function(cacheKey) {
-    if (cacheKey.indexOf(moduleName)>0) {
-      delete module.constructor._pathCache[cacheKey];
-    }
-  });
+  const constructorWithCache = module.constructor as any;
+  if (constructorWithCache && constructorWithCache._pathCache) {
+    Object.keys(constructorWithCache._pathCache).forEach(function(cacheKey) {
+      if (cacheKey.indexOf(moduleName)>0) {
+        delete constructorWithCache._pathCache[cacheKey];
+      }
+    });
+  }
 }
 
 /**
@@ -168,13 +171,14 @@ function purgeCache(moduleName) {
  */
 function searchCache(moduleName, callback) {
   // Resolve the module identified by the specified name
-  var mod = require.resolve(moduleName);
+  var modulePath = require.resolve(moduleName);
 
   // Check if the module has been resolved and found within
   // the cache
-  if (mod && ((mod = require.cache[mod]) !== undefined)) {
+  var cachedModule = modulePath && require.cache[modulePath];
+  if (cachedModule) {
     // Recursively go over the results
-    (function traverse(mod) {
+    (function traverse(mod: NodeModule) {
       // Go over each of the module's children and
       // traverse them
       mod.children.forEach(function (child) {
@@ -184,7 +188,7 @@ function searchCache(moduleName, callback) {
       // Call the specified callback providing the
       // found cached module
       callback(mod);
-    }(mod));
+    }(cachedModule));
   }
 }
 

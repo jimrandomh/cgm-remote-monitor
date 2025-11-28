@@ -177,10 +177,10 @@ client.render = function render () {
   // Restyle body bg
   if (thresholdReached) {
     $('body').css('background-color', 'grey').css('color', 'black');
-    $('.ar').css('filter', 'brightness(0%)').html(arrow);
+    $('.ar').css('filter', 'brightness(0%)').empty().append(arrow);
   } else {
     $('body').css('color', bgColor ? 'white' : 'grey');
-    $('.ar').css('filter', bgColor ? 'brightness(100%)' : 'brightness(50%)').html(arrow);
+    $('.ar').css('filter', bgColor ? 'brightness(100%)' : 'brightness(50%)').empty().append(arrow.clone());
   }
 
   updateClock();
@@ -190,16 +190,14 @@ client.render = function render () {
 function updateClock () {
   let timeDivisor = parseInt(client.settings.timeFormat ? client.settings.timeFormat : 12, 10);
   let today = new Date()
-    , h = today.getHours() % timeDivisor;
+    , hourValue = today.getHours() % timeDivisor;
   if (timeDivisor === 12) {
-    h = (h === 0) ? 12 : h; // In the case of 00:xx, change to 12:xx for 12h time
+    hourValue = (hourValue === 0) ? 12 : hourValue; // In the case of 00:xx, change to 12:xx for 12h time
   }
-  if (timeDivisor === 24) {
-    h = (h < 10) ? ("0" + h) : h; // Pad the hours with a 0 in 24h time
-  }
-  let m = today.getMinutes();
-  if (m < 10) m = "0" + m;
-  $('.tm').html(h + ":" + m);
+  let hourText = timeDivisor === 24 && hourValue < 10 ? "0" + hourValue : hourValue.toString();
+  let minutesValue = today.getMinutes();
+  let minutesText = minutesValue < 10 ? "0" + minutesValue : minutesValue.toString();
+  $('.tm').html(hourText + ":" + minutesText);
 }
 
 client.init = function init () {

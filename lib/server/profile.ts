@@ -5,6 +5,7 @@ var consts = require('../constants');
 
 function storage (collection, ctx) {
    var ObjectID = require('mongodb').ObjectID;
+   var queryOptions: any = null;
 
   function create (obj, fn) {
     obj.created_at = (new Date( )).toISOString( );
@@ -33,7 +34,7 @@ function storage (collection, ctx) {
 
   function list_query (opts, fn) {
 
-    storage.queryOpts = {
+    queryOptions = {
       walker: {}
       , dateField: 'startDate'
     };
@@ -52,8 +53,8 @@ function storage (collection, ctx) {
   }
 
   function query_for (opts) {
-      var retVal = find_options(opts, storage.queryOpts);
-      return retVal;
+    var retVal = find_options(opts, queryOptions);
+    return retVal;
   }
 
   function query_sort (opts) {

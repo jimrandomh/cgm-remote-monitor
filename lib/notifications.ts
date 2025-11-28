@@ -148,7 +148,7 @@ function init (env, ctx) {
       var highestAlarm = notifications.findHighestAlarm(group);
 
       if (highestAlarm) {
-        var snoozedBy = notifications.snoozedBy(highestAlarm, group);
+        var snoozedBy = notifications.snoozedBy(highestAlarm);
         if (snoozedBy) {
           logSnoozingEvent(highestAlarm, snoozedBy);
           notifications.ack(snoozedBy.level, group, snoozedBy.lengthMills, true);

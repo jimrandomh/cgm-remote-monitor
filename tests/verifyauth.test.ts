@@ -9,7 +9,7 @@ describe('verifyauth', function ( ) {
 
   this.timeout(25000);
 
-  var scope = this;
+  var scope: any = this;
   function setup_app (env, fn) {
     require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
       ctx.app = api(env, ctx);

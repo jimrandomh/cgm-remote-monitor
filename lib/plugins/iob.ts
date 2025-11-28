@@ -22,6 +22,10 @@ function init(ctx) {
     });
   };
 
+  function roundToThreeDecimals (value) {
+    return Number(Number(value).toFixed(3));
+  }
+
   iob.calcTotal = function calcTotal(treatments, devicestatus, profile, time, spec_profile) {
     if (time === undefined) {
       time = Date.now();
@@ -34,9 +38,9 @@ function init(ctx) {
     if (_.isEmpty(result)) {
       result = treatmentResult;
     } else if (treatmentResult.iob) {
-      result.treatmentIob = +(Math.round(treatmentResult.iob + "e+3")  + "e-3");
+      result.treatmentIob = roundToThreeDecimals(treatmentResult.iob);
     }
-    if (result.iob) result.iob = +(Math.round(result.iob + "e+3")  + "e-3");
+    if (result.iob) result.iob = roundToThreeDecimals(result.iob);
     return addDisplay(result);
   };
 
@@ -162,7 +166,7 @@ function init(ctx) {
     });
 
     return {
-      iob: +(Math.round(totalIOB + "e+3")  + "e-3")
+      iob: roundToThreeDecimals(totalIOB)
       , activity: totalActivity
       , lastBolus: lastBolus
       , source: translate('Care Portal')

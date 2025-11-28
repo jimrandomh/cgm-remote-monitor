@@ -102,7 +102,7 @@ async function authSubject (authStorage, tokensNeeded, app) {
   await createRole(authStorage, 'apiDelete', 'api:*:delete');
   await createRole(authStorage, 'noneRole', '');
 
-  const subject = {
+  const subject: Record<string, any> = {
     apiAll: await createTestSubject(authStorage, 'apiAll', ['apiAll']),
     apiAdmin: await createTestSubject(authStorage, 'apiAdmin', ['apiAdmin']),
     apiCreate: await createTestSubject(authStorage, 'apiCreate', ['apiCreate']),

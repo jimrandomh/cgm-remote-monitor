@@ -85,7 +85,7 @@ function init (ctx) {
     if (basalValue.treatment) {
       tempText = basalValue.treatment.percent ? (basalValue.treatment.percent > 0 ? '+' : '') + basalValue.treatment.percent + '%' :
         !isNaN(basalValue.treatment.absolute) ? basalValue.treatment.absolute + 'U/h' : '';
-      remaining = parseInt(basalValue.treatment.duration - times.msecs(sbx.time - basalValue.treatment.mills).mins);
+      remaining = Math.floor(basalValue.treatment.duration - times.msecs(sbx.time - basalValue.treatment.mills).mins);
       info.push({label: '------------', value: ''});
       info.push({label: translate('Active temp basal'), value: tempText});
       info.push({label: translate('Active temp basal start'), value: new Date(basalValue.treatment.mills).toLocaleString()});
@@ -96,7 +96,7 @@ function init (ctx) {
       
     if (basalValue.combobolustreatment) {
       tempText = (basalValue.combobolustreatment.relative ? '+' + basalValue.combobolustreatment.relative + 'U/h' : '');
-      remaining = parseInt(basalValue.combobolustreatment.duration - times.msecs(sbx.time - basalValue.combobolustreatment.mills).mins);
+      remaining = Math.floor(basalValue.combobolustreatment.duration - times.msecs(sbx.time - basalValue.combobolustreatment.mills).mins);
       info.push({label: '------------', value: ''});
       info.push({label: translate('Active combo bolus'), value: tempText});
       info.push({label: translate('Active combo bolus start'), value: new Date(basalValue.combobolustreatment.mills).toLocaleString()});

@@ -114,13 +114,14 @@ function init (ctx) {
 
     var sgvs = _.filter(bucket.sgvs, notError);
 
-    function calcMean ( ) {
+    function calcMean (values?) {
+      var samples = values || sgvs;
       var sum = 0;
-      _.forEach(sgvs, function eachSGV (sgv) {
+      _.forEach(samples, function eachSGV (sgv) {
         sum += Number(sgv.mgdl);
       });
 
-      return sum / sgvs.length;
+      return sum / samples.length;
     }
 
     var mean = calcMean(sgvs);
