@@ -137,7 +137,7 @@ dailystats.report = function report_dailystats (datastorage, sorteddaystoshow, o
       }
     ];
     $.plot(
-      '#dailystat-chart-' + day.toString()
+      $('#dailystat-chart-' + day.toString())
       , inrange, {
         series: {
           pie: {

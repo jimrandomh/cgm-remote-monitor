@@ -470,7 +470,7 @@ glucosedistribution.report = function report_glucosedistribution (datastorage, s
 
   setTimeout(function() {
     $.plot(
-      '#glucosedistribution-overviewchart'
+      $('#glucosedistribution-overviewchart')
       , stats, {
         series: {
           pie: {

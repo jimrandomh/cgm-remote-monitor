@@ -128,7 +128,7 @@ hourlystats.report = function report_hourlystats (datastorage, sorteddaystoshow,
   report.append(table);
 
   $.plot(
-    '#hourlystats-overviewchart'
+    $('#hourlystats-overviewchart')
     , [{
       data: stats
       , candle: true

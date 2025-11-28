@@ -1122,7 +1122,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot('#loopalyzer-basal', chartBasalData, chartBasalOptions);
+  $.plot($('#loopalyzer-basal'), chartBasalData, chartBasalOptions);
 
   // Chart 2: Blood glucose
   markings = [];
@@ -1163,7 +1163,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot('#loopalyzer-bg', chartBGData, chartBGOptions);
+  $.plot($('#loopalyzer-bg'), chartBGData, chartBGOptions);
 
   // Chart 3: Delta temp basals
   markings = [];
@@ -1192,7 +1192,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot('#loopalyzer-tempbasal', chartTempBasalData, chartTempBasalOptions);
+  $.plot($('#loopalyzer-tempbasal'), chartTempBasalData, chartTempBasalOptions);
 
   // Chart 4: IOB
   markings = [];
@@ -1265,6 +1265,6 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot('#loopalyzer-cob', chartCOBData, chartCOBOptions);
+  $.plot($('#loopalyzer-cob'), chartCOBData, chartCOBOptions);
 
 };
