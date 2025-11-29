@@ -3,6 +3,7 @@
 var should = require('should');
 var _ = require('lodash');
 const helper = require('./inithelper')();
+import bgnowPlugin from '../lib/plugins/bgnow';
 
 var FIVE_MINS = 300000;
 var SIX_MINS = 360000;
@@ -11,7 +12,7 @@ describe('BG Now', function ( ) {
 
   const ctx = helper.ctx;
 
-  var bgnow = require('../lib/plugins/bgnow')(ctx);
+  var bgnow = bgnowPlugin(ctx);
   var sandbox = require('../lib/sandbox')(ctx);
 
   var now = Date.now();

@@ -1,10 +1,8 @@
 /* jshint node: true */
-'use strict';
+import _ from 'lodash';
+var connect = require('minimed-connect-to-nightscout');
 
-var _ = require('lodash'),
-  connect = require('minimed-connect-to-nightscout');
-
-function init (env, entries, devicestatus, bus) {
+export function init (env, entries?, devicestatus?, bus?) {
   if (env.extendedSettings.mmconnect && env.extendedSettings.mmconnect.userName && env.extendedSettings.mmconnect.password) {
     return {run: makeRunner(env, entries, devicestatus, bus)};
   } else {
@@ -34,7 +32,7 @@ function makeRunner (env, entries, devicestatus, bus) {
   };
 }
 
-function getOptions (env) {
+export function getOptions (env) {
   return {
     username: env.extendedSettings.mmconnect.userName
     , password: env.extendedSettings.mmconnect.password
@@ -94,7 +92,7 @@ function createMaybe_ (collection, items, callback) {
   }
 }
 
-function rawDataEntry (data) {
+export function rawDataEntry (data) {
   var cleansed = _.cloneDeep(data);
 
   // redact PII
@@ -114,9 +112,4 @@ function rawDataEntry (data) {
   };
 }
 
-module.exports = {
-  init: init
-  // exposed for testing
-  , getOptions: getOptions
-  , rawDataEntry: rawDataEntry
-};
+export type MmconnectPlugin = ReturnType<typeof init>;

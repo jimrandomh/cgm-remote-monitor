@@ -3,6 +3,7 @@
 require('should');
 const helper = require('./inithelper')();
 const levels = helper.ctx.levels;
+import insulinagePlugin from '../lib/plugins/insulinage';
 
 describe('insulinage', function ( ) {
     var env = require('../lib/server/env')();
@@ -10,7 +11,7 @@ describe('insulinage', function ( ) {
     ctx.ddata = require('../lib/data/ddata')();
     ctx.notifications = require('../lib/notifications')(env, ctx);
 
-    var iage = require('../lib/plugins/insulinage')(ctx);
+    var iage = insulinagePlugin(ctx);
     var sandbox = require('../lib/sandbox')(ctx);
     function prepareSandbox ( ) {
         var sbx = require('../lib/sandbox')().serverInit(env, ctx);

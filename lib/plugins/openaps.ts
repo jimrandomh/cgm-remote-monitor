@@ -1,24 +1,17 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 var consts = require('../constants');
 
 // var ALL_STATUS_FIELDS = ['status-symbol', 'status-label', 'iob', 'meal-assist', 'freq', 'rssi']; Unused variable
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var utils = require('../utils')(ctx);
-  var openaps: any = {
-    name: 'openaps'
-    , label: 'OpenAPS'
-    , pluginType: 'pill-status'
-  };
   var translate = ctx.language.translate;
   var firstPrefs = true;
   var levels = ctx.levels;
 
-  openaps.getClientPrefs = function getClientPrefs() {
+  function getClientPrefs() {
     return ([{
       label: "Color prediction lines",
       id: "colorPredictionLines",
@@ -26,7 +19,7 @@ function init (ctx) {
     }]);
   }
 
-  openaps.getPrefs = function getPrefs (sbx) {
+  function getPrefs (sbx) {
 
     function cleanList (value) {
       return decodeURIComponent(value || '').toLowerCase().split(' ');
@@ -69,13 +62,13 @@ function init (ctx) {
     return prefs;
   };
 
-  openaps.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('openaps', function setOpenAPS () {
       return openaps.analyzeData(sbx);
     });
   };
 
-  openaps.analyzeData = function analyzeData (sbx) {
+  function analyzeData (sbx) {
     var recentHours = 6; //TODO dia*2
     var recentMills = sbx.time - times.hours(recentHours).msecs;
 
@@ -279,7 +272,7 @@ function init (ctx) {
     return result;
   };
 
-  openaps.getEventTypes = function getEventTypes (sbx) {
+  function getEventTypes (sbx) {
 
     var units = sbx.settings.units;
     console.log('units', units);
@@ -341,7 +334,7 @@ function init (ctx) {
     ];
   };
 
-  openaps.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx) {
     var prefs = openaps.getPrefs(sbx);
 
     if (!prefs.enableAlerts) { return; }
@@ -368,7 +361,7 @@ function init (ctx) {
     }
   };
 
-  openaps.findOfflineMarker = function findOfflineMarker (sbx) {
+  function findOfflineMarker (sbx) {
     return _.findLast(sbx.data.treatments, function match (treatment) {
       var eventTime = sbx.entryMills(treatment);
       var eventEnd = treatment.duration ? eventTime + times.mins(treatment.duration).msecs : eventTime;
@@ -376,7 +369,7 @@ function init (ctx) {
     });
   };
 
-  openaps.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.openaps;
 
     var prefs = openaps.getPrefs(sbx);
@@ -593,7 +586,7 @@ function init (ctx) {
     }
   }
 
-  openaps.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: 'MetricNow'
       , metrics: ['openaps forecast', 'forecast']
@@ -629,8 +622,23 @@ function init (ctx) {
     return level;
   }
 
+  var openaps = {
+    name: 'openaps'
+    , label: 'OpenAPS'
+    , pluginType: 'pill-status'
+    , getClientPrefs
+    , getPrefs
+    , setProperties
+    , analyzeData
+    , getEventTypes
+    , checkNotifications
+    , findOfflineMarker
+    , updateVisualisation
+    , virtAsst
+  };
   return openaps;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type OpenAPSPlugin = ReturnType<typeof init>;
+export default init;

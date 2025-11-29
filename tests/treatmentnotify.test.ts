@@ -1,6 +1,7 @@
 var _ = require('lodash');
 var should = require('should');
 var levels = require('../lib/levels');
+import treatmentnotifyPlugin from '../lib/plugins/treatmentnotify';
 
 describe('treatmentnotify', function ( ) {
 
@@ -11,7 +12,7 @@ describe('treatmentnotify', function ( ) {
   ctx.levels = levels;
   ctx.language = require('../lib/language')().set('en');
 
-  var treatmentnotify = require('../lib/plugins/treatmentnotify')(ctx);
+  var treatmentnotify = treatmentnotifyPlugin(ctx);
 
   var now = Date.now();
 

@@ -3,13 +3,14 @@
 const _ = require('lodash');
 const should = require('should');
 const helper = require('./inithelper')();
+import loopPlugin from '../lib/plugins/loop';
 
 var ctx_top = helper.getctx();
 ctx_top.language.set('en');
 const language = ctx_top.language;
 
 var env = require('../lib/server/env')();
-var loop = require('../lib/plugins/loop')(ctx_top);
+var loop = loopPlugin(ctx_top);
 var sandbox = require('../lib/sandbox')(ctx_top);
 
 var statuses = [

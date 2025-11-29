@@ -1,14 +1,15 @@
 'use strict';
 
-const _ = require('lodash');
+import _ from 'lodash';
 const helper = require('./inithelper')();
+import cobPlugin from '../lib/plugins/cob';
 
 require('should');
 
 describe('COB', function ( ) {
   var ctx = helper.ctx;
 
-  var cob = require('../lib/plugins/cob')(ctx);
+  var cob = cobPlugin(ctx);
   
   var profileData = {
     startDate: '2015-06-21'

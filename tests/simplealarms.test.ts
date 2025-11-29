@@ -1,5 +1,7 @@
 var should = require('should');
 var levels = require('../lib/levels');
+import simplealarmsPlugin from '../lib/plugins/simplealarms';
+import bgnowPlugin from '../lib/plugins/bgnow';
 
 describe('simplealarms', function ( ) {
   var env = require('../lib/server/env')();
@@ -9,11 +11,11 @@ describe('simplealarms', function ( ) {
     , levels: levels
   };
 
-  var simplealarms = require('../lib/plugins/simplealarms')(ctx);
+  var simplealarms = simplealarmsPlugin(ctx);
 
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
-  var bgnow = require('../lib/plugins/bgnow')(ctx);
+  var bgnow = bgnowPlugin(ctx);
 
   var now = Date.now();
   var before = now - (5 * 60 * 1000);

@@ -1,26 +1,18 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
 // var ALL_STATUS_FIELDS = ['status-symbol', 'status-label', 'iob', 'freq', 'rssi']; Unused variable
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
 
   var utils = require('../utils')(ctx);
   var translate = ctx.language.translate;
-  var levels = ctx.levels;
-
-  var loop: any = {
-    name: 'loop'
-    , label: 'Loop'
-    , pluginType: 'pill-status'
-  };
+  var levels = ctx.levels;  
 
   var firstPrefs = true;
 
-  loop.getPrefs = function getPrefs (sbx) {
+  function getPrefs (sbx) {
 
     var prefs = {
       warn: sbx.extendedSettings.warn ? sbx.extendedSettings.warn : 30
@@ -36,13 +28,13 @@ function init (ctx) {
     return prefs;
   };
 
-  loop.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('loop', function setLoop () {
       return loop.analyzeData(sbx);
     });
   };
 
-  loop.analyzeData = function analyzeData (sbx) {
+  function analyzeData (sbx) {
     var recentHours = 6;
     var recentMills = sbx.time - times.hours(recentHours).msecs;
 
@@ -148,7 +140,7 @@ function init (ctx) {
     return result;
   };
 
-  loop.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx) {
     var prefs = loop.getPrefs(sbx);
 
     if (!prefs.enableAlerts) { return; }
@@ -175,7 +167,7 @@ function init (ctx) {
     }
   };
 
-  loop.getEventTypes = function getEventTypes (sbx) {
+  function getEventTypes (sbx) {
 
     var units = sbx.settings.units;
     console.log('units', units);
@@ -270,7 +262,7 @@ function init (ctx) {
   // TODO: Add event listener to customize labels
 
 
-  loop.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.loop;
 
     var prefs = loop.getPrefs(sbx);
@@ -596,7 +588,7 @@ function init (ctx) {
     }
   }
 
-  loop.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: 'MetricNow'
       , metrics: ['loop forecast', 'forecast']
@@ -638,8 +630,21 @@ function init (ctx) {
     return level;
   }
 
+  var loop = {
+    name: 'loop'
+    , label: 'Loop'
+    , pluginType: 'pill-status'
+    , getPrefs
+    , setProperties
+    , analyzeData
+    , checkNotifications
+    , getEventTypes
+    , updateVisualisation
+    , virtAsst
+  };
+
   return loop;
+}) satisfies PluginModuleInit;
 
-}
-
-module.exports = init;
+export type LoopPlugin = ReturnType<typeof init>;
+export default init;

@@ -1,16 +1,14 @@
-'use strict';
-
 // this is just a fake plugin to enable hiding from settings drawer
 
-function init() {
-
-  var boluscalc: any = {
+const init = ((_ctx: PluginCtx) => {
+  const boluscalc = {
     name: 'boluscalc'
     , label: 'Bolus Wizard'
     , pluginType: 'drawer'
   };
 
   return boluscalc;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type BolusCalcPlugin = ReturnType<typeof init>;
+export default init;

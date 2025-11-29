@@ -1,19 +1,10 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var translate = ctx.language.translate;
 
-  var upbat: any = {
-    name: 'upbat'
-    , label: 'Uploader Battery'
-    , pluginType: 'pill-status'
-    , pillFlip: true
-  };
-
-  upbat.getPrefs = function getPrefs(sbx) {
+  function getPrefs(sbx) {
     return {
       warn: sbx.extendedSettings.warn ? sbx.extendedSettings.warn : 30
       , urgent: sbx.extendedSettings.urgent ? sbx.extendedSettings.urgent : 20
@@ -21,7 +12,7 @@ function init(ctx) {
     };
   };
 
-  upbat.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('upbat', function setUpbat2 ( ) {
       return upbat.analyzeData(sbx);
     });
@@ -31,7 +22,7 @@ function init(ctx) {
     return status.uploader.battery;
   }
 
-  upbat.analyzeData = function analyzeData (sbx) {
+  function analyzeData (sbx) {
 
     var prefs = upbat.getPrefs(sbx);
 
@@ -151,7 +142,7 @@ function init(ctx) {
     return result;
   };
 
-  upbat.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx) {
     var prefs = upbat.getPrefs(sbx);
 
     var prop = sbx.properties.upbat;
@@ -183,7 +174,7 @@ function init(ctx) {
     }
   };
 
-  upbat.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.upbat;
 
     var infos = null;
@@ -236,7 +227,7 @@ function init(ctx) {
     }
   }
 
-  upbat.virtAsst = {
+  const virtAsst = {
     intentHandlers: [
       {
         // for backwards compatibility
@@ -251,8 +242,20 @@ function init(ctx) {
     ]
   };
 
+  var upbat = {
+    name: 'upbat'
+    , label: 'Uploader Battery'
+    , pluginType: 'pill-status'
+    , pillFlip: true
+    , getPrefs
+    , setProperties
+    , analyzeData
+    , checkNotifications
+    , updateVisualisation
+    , virtAsst
+  };
   return upbat;
+}) satisfies PluginModuleInit;
 
-}
-
-module.exports = init;
+export type UpbatPlugin = ReturnType<typeof init>;
+export default init;

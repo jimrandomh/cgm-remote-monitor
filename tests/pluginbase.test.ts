@@ -1,7 +1,6 @@
-'use strict';
-
 require('should');
 var benv = require('benv');
+import pluginbaseInit from '../lib/plugins/pluginbase';
 
 describe('pluginbase', function ( ) {
   this.timeout(50000); // TODO: see why this test takes longer on Travis to complete
@@ -46,7 +45,7 @@ describe('pluginbase', function ( ) {
       , pluginType: 'pill-major'
     };
 
-    var pluginbase = require('../lib/plugins/pluginbase')(majorPills, minorPills, statusPills, bgStatus, tooltip);
+    var pluginbase = pluginbaseInit(majorPills, minorPills, statusPills, bgStatus, tooltip);
 
     pluginbase.updatePillText(fake, {
       value: '123'

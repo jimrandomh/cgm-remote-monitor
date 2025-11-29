@@ -1,22 +1,14 @@
-'use strict';
+import _ from 'lodash';
+var times = require('../times');
 
-const _ = require('lodash')
-const times = require('../times');
-
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
   var utils = require('../utils')(ctx);
   
-  var iob: any = {
-    name: 'iob'
-    , label: 'Insulin-on-Board'
-    , pluginType: 'pill-major'
-  };
+  const RECENCY_THRESHOLD = times.mins(30).msecs;
 
-  iob.RECENCY_THRESHOLD = times.mins(30).msecs;
-
-  iob.setProperties = function setProperties(sbx) {
+  function setProperties(sbx) {
     sbx.offerProperty('iob', function setIOB ( ) {
       return iob.calcTotal(sbx.data.treatments, sbx.data.devicestatus, sbx.data.profile, sbx.time);
     });
@@ -26,7 +18,7 @@ function init(ctx) {
     return Number(Number(value).toFixed(3));
   }
 
-  iob.calcTotal = function calcTotal(treatments, devicestatus, profile, time, spec_profile) {
+  function calcTotal(treatments, devicestatus, profile, time, spec_profile) {
     if (time === undefined) {
       time = Date.now();
     }
@@ -55,7 +47,7 @@ function init(ctx) {
     });
   }
 
-  iob.isDeviceStatusAvailable = function isDeviceStatusAvailable (devicestatus) {
+  function isDeviceStatusAvailable (devicestatus) {
 
     return _.chain(devicestatus)
         .map(iob.fromDeviceStatus)
@@ -64,7 +56,7 @@ function init(ctx) {
         .length > 0;
   };
 
-  iob.lastIOBDeviceStatus = function lastIOBDeviceStatus(devicestatus, time) {
+  function lastIOBDeviceStatus(devicestatus, time) {
     if (time && time.getTime) {
       time = time.getTime();
     }
@@ -89,7 +81,7 @@ function init(ctx) {
     return loopIOBs.last().value() || iobs.last().value();
   };
 
-  iob.IOBDeviceStatusesInTimeRange = function IOBDeviceStatusesInTimeRange (devicestatus, from, to) {
+  function IOBDeviceStatusesInTimeRange (devicestatus, from, to) {
 
     return _.chain(devicestatus)
       .filter(function (iobStatus) {
@@ -101,7 +93,7 @@ function init(ctx) {
       .value();
   };
 
-  iob.fromDeviceStatus = function fromDeviceStatus(devicestatusEntry) {
+  function fromDeviceStatus(devicestatusEntry) {
     var iobOpenAPS = _.get(devicestatusEntry, 'openaps.iob');
     var iobLoop = _.get(devicestatusEntry, 'loop.iob');
     var iobPump = _.get(devicestatusEntry, 'pump.iob');
@@ -147,7 +139,7 @@ function init(ctx) {
     }
   };
 
-  iob.fromTreatments = function fromTreatments(treatments, profile, time, spec_profile) {
+  function fromTreatments(treatments, profile, time, spec_profile) {
     var totalIOB = 0
       , totalActivity = 0;
 
@@ -173,7 +165,7 @@ function init(ctx) {
     };
   };
 
-  iob.calcTreatment = function calcTreatment(treatment, profile, time, spec_profile) {
+  function calcTreatment(treatment, profile, time, spec_profile) {
 
     var dia = 3
       , sens = 0;
@@ -212,7 +204,7 @@ function init(ctx) {
 
   };
 
-  iob.updateVisualisation = function updateVisualisation(sbx) {
+  function updateVisualisation(sbx) {
     var info = [];
 
     var prop = sbx.properties.iob;
@@ -277,7 +269,7 @@ function init(ctx) {
     return translate('virtAsstNoInsulin');
   }
 
-  iob.virtAsst = {
+  const virtAsst = {
     rollupHandlers: [{
       rollupGroup: 'Status'
       , rollupName: 'current iob'
@@ -290,8 +282,26 @@ function init(ctx) {
     }]
   };
 
+  var iob: any = {
+    name: 'iob'
+    , label: 'Insulin-on-Board'
+    , pluginType: 'pill-major'
+    , RECENCY_THRESHOLD
+    , setProperties
+    , calcTotal
+    , addDisplay
+    , isDeviceStatusAvailable
+    , lastIOBDeviceStatus
+    , IOBDeviceStatusesInTimeRange
+    , fromDeviceStatus
+    , fromTreatments
+    , calcTreatment
+    , updateVisualisation
+    , virtAsst
+  };
   return iob;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type IobPlugin = ReturnType<typeof init>;
+export default init;

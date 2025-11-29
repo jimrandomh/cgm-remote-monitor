@@ -1,6 +1,4 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
 var BG_REF = 140; //Central tendency
@@ -14,15 +12,9 @@ var AR = [-0.723, 1.716];
 //TODO: move this to css
 var AR2_COLOR = 'cyan';
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var translate = ctx.language.translate;
   var moment = ctx.moment;
-
-  var ar2: any = {
-    name: 'ar2'
-    , label: 'AR2'
-    , pluginType: 'forecast'
-  };
 
   function buildTitle (prop, sbx) {
     var rangeLabel = prop.eventName ? sbx.translate(prop.eventName, { ci: true }).toUpperCase() : sbx.translate('Check BG');
@@ -35,7 +27,7 @@ function init (ctx) {
     return title;
   }
 
-  ar2.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     sbx.offerProperty('ar2', function setAR2 () {
 
       var prop: any = {
@@ -60,7 +52,7 @@ function init (ctx) {
     });
   };
 
-  ar2.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx: PluginSbx) {
     if (sbx.time - sbx.lastSGVMills() > times.mins(10).msecs) {
       return;
     }
@@ -81,7 +73,7 @@ function init (ctx) {
     }
   };
 
-  ar2.forecast = function forecast (sbx) {
+  function forecast (sbx: PluginSbx) {
 
     var result = {
       predicted: []
@@ -108,11 +100,11 @@ function init (ctx) {
     return result;
   };
 
-  ar2.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     sbx.pluginBase.addForecastPoints(ar2.forecastCone(sbx), { type: 'ar2', label: 'AR2 Forecast' });
   };
 
-  ar2.forecastCone = function forecastCone (sbx) {
+  function forecastCone (sbx) {
 
     if (!okToForecast(sbx)) {
       return [];
@@ -188,7 +180,7 @@ function init (ctx) {
     }
   }
 
-  ar2.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: 'MetricNow'
       , metrics: ['ar2 forecast', 'forecast']
@@ -196,8 +188,20 @@ function init (ctx) {
     }]
   };
 
+  var ar2 = {
+    name: 'ar2'
+    , label: 'AR2'
+    , pluginType: 'forecast'
+    , setProperties
+    , checkNotifications
+    , forecast
+    , updateVisualisation
+    , forecastCone
+    , virtAsst
+  };
+
   return ar2;
-}
+}) satisfies PluginModuleInit;
 
 function checkForecast (forecast, sbx) {
   var result = undefined;
@@ -329,4 +333,5 @@ function buildDebug (prop, sbx) {
 
 function log10 (val) { return Math.log(val) / Math.LN10; }
 
-module.exports = init;
+export type Ar2Plugin = ReturnType<typeof init>;
+export default init;

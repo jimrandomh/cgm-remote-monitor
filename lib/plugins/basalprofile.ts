@@ -1,20 +1,13 @@
-'use strict';
 var times = require('../times');
 var consts = require('../constants');
-var _ = require('lodash');
+import _ from 'lodash';
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
 
   var translate = ctx.language.translate;
 
-  var basal: any = {
-    name: 'basal'
-    , label: 'Basal Profile'
-    , pluginType: 'pill-minor'
-  };
-
-  basal.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     if (hasRequiredInfo(sbx)) {
       var profile = sbx.data.profile;
       var current = profile.getTempBasal(sbx.time);
@@ -34,7 +27,7 @@ function init (ctx) {
   };
 
 
-  function hasRequiredInfo (sbx) {
+  function hasRequiredInfo (sbx: PluginSbx) {
 
     if (!sbx.data.profile) { return false; }
     
@@ -51,7 +44,7 @@ function init (ctx) {
     return true;
  }
 
-  basal.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx: PluginSbx) {
   
     if (!hasRequiredInfo(sbx)) {
       return;
@@ -112,7 +105,7 @@ function init (ctx) {
 
   };
 
-  function basalMessage(slots, sbx) {
+  function basalMessage(slots, sbx: PluginSbx) {
         var basalValue = sbx.data.profile.getTempBasal(sbx.time);
         var response = translate('virtAsstUnknown');
         var pwd = _.get(slots, 'pwd.value');
@@ -141,15 +134,15 @@ function init (ctx) {
         return response;
     }
 
-  function virtAsstRollupCurrentBasalHandler (slots, sbx, callback) {
+  function virtAsstRollupCurrentBasalHandler (slots, sbx: PluginSbx, callback) {
     callback(null, {results: basalMessage(slots, sbx), priority: 1});
   }
 
-  function virtAsstCurrentBasalhandler (next, slots, sbx) {
+  function virtAsstCurrentBasalhandler (next, slots, sbx: PluginSbx) {
     next(translate('virtAsstTitleCurrentBasal'), basalMessage(slots, sbx));
   }
 
-  basal.virtAsst = {
+  const virtAsst = {
     rollupHandlers: [{
       rollupGroup: 'Status'
       , rollupName: 'current basal'
@@ -162,7 +155,17 @@ function init (ctx) {
     }]
   };
 
-  return basal;
-}
+  var basal: any = {
+    name: 'basal'
+    , label: 'Basal Profile'
+    , pluginType: 'pill-minor'
+    , setProperties
+    , updateVisualisation
+    , virtAsst
+  };
 
-module.exports = init;
+  return basal;
+}) satisfies PluginModuleInit;
+
+export type BasalProfilePlugin = ReturnType<typeof init>;
+export default init;

@@ -1,24 +1,18 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
+import timeagoPlugin from './timeago';
+import openapsPlugin from './openaps';
 
-var ALL_STATUS_FIELDS = ['reservoir', 'battery', 'clock', 'status', 'device'];
+const ALL_STATUS_FIELDS = ['reservoir', 'battery', 'clock', 'status', 'device'];
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
-  var timeago = require('./timeago')(ctx);
-  var openaps = require('./openaps')(ctx);
+  var timeago = timeagoPlugin(ctx);
+  var openaps = openapsPlugin(ctx);
   var levels = ctx.levels;
 
-  var pump: any = {
-    name: 'pump'
-    , label: 'Pump'
-    , pluginType: 'pill-status'
-  };
-
-  pump.getPrefs = function getPrefs (sbx) {
+  function getPrefs (sbx) {
 
     function cleanList (value) {
       return decodeURIComponent(value || '').toLowerCase().split(' ');
@@ -61,7 +55,7 @@ function init (ctx) {
     };
   };
 
-  pump.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('pump', function setPump ( ) {
 
       var prefs = pump.getPrefs(sbx);
@@ -87,7 +81,7 @@ function init (ctx) {
     });
   };
 
-  pump.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx) {
     var prefs = pump.getPrefs(sbx);
 
     if (!prefs.enableAlerts) { return; }
@@ -108,7 +102,7 @@ function init (ctx) {
     }
   };
 
-  pump.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.pump;
 
     var prefs = pump.getPrefs(sbx);
@@ -175,7 +169,7 @@ function init (ctx) {
     }
   }
 
-  pump.virtAsst = {
+  const virtAsst = {
     intentHandlers:[
       {
         // backwards compatibility
@@ -381,7 +375,19 @@ function init (ctx) {
     return translate('%1' + ago.shortLabel + (ago.shortLabel.length === 1 ? ' ago' : ''), { params: [(ago.value ? ago.value : '')]});
   }
 
+  const pump = {
+    name: 'pump'
+    , label: 'Pump'
+    , pluginType: 'pill-status'
+    , getPrefs
+    , setProperties
+    , checkNotifications
+    , updateVisualisation
+    , virtAsst
+    , warnOnSuspend: false
+  };
   return pump;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type PumpPlugin = ReturnType<typeof init>;
+export default init;

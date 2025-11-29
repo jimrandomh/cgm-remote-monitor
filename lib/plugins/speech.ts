@@ -1,36 +1,25 @@
-'use strict';
+let lastEntryValue;
+let lastMinutes;
+let lastEntryTime;
 
-var lastEntryValue;
-var lastMinutes;
-var lastEntryTime;
+const init = ((ctx: PluginCtx) => {
+    const translate = ctx.language.translate;
+    const speechLangCode = ctx.language.speechCode;
 
-function init(ctx) {
-    var translate = ctx.language.translate;
-    var speechLangCode = ctx.language.speechCode;
-
-    var speech: any = {
-        name: 'speech',
-        label: 'Speech',
-        pluginType: 'pill-status',
-        pillFlip: true
-    };
-
-
-    speech.say = function say(sayIt) {
+    function say(sayIt) {
         console.log('saying', sayIt, 'using lang code',  speechLangCode);
         
-        var msg = new SpeechSynthesisUtterance(sayIt.toLowerCase());
+        const msg = new SpeechSynthesisUtterance(sayIt.toLowerCase());
         if (speechLangCode) msg.lang = speechLangCode;
         window.speechSynthesis.speak(msg);
     }
 
-    speech.visualizeAlarm = function visualizeAlarm(sbx, alarm, alarmMessage) {
+    function visualizeAlarm(sbx: PluginSbx, alarm, alarmMessage) {
       console.log('Speech got an Alarm Message:',alarmMessage);
       speech.say(alarmMessage);
     }
 
-    speech.updateVisualisation = function updateVisualisation(sbx) {
-
+    function updateVisualisation(sbx: PluginSbx) {
         if (sbx.data.inRetroMode) return;
 
         var timeNow = sbx.time;
@@ -44,8 +33,8 @@ function init(ctx) {
             if (lastEntryTime != entry.mills) {
 
                 var lE = sbx.scaleMgdl(lastEntryValue);
-                var cE = sbx.scaleMgdl(entry.mgdl);      
-                
+                var cE = sbx.scaleMgdl(entry.mgdl);
+
                 var delta = ((cE - lE) %1 === 0) ? cE - lE : Math.round( (cE - lE) * 10) / 10;
 
                 lastEntryValue = entry.mgdl;
@@ -63,7 +52,7 @@ function init(ctx) {
                     var iobString = sbx.roundInsulinForDisplayFormat(iob.display);
 
                     if (iobString) {
-                        sayIt += ", IOB " + iobString;
+                        sayIt += ', IOB ' + iobString;
                     }
                 }
                 speech.say(sayIt);
@@ -73,16 +62,27 @@ function init(ctx) {
                 if (timeMinutes > 5 && timeMinutes != lastMinutes && timeMinutes % 5 == 0) {
                     lastMinutes = timeMinutes;
 
-                    var lastEntryString = translate('Last entry {0} minutes ago');
-                    sayIt = lastEntryString.replace('{0}', timeMinutes);
+                    const lastEntryString = translate('Last entry {0} minutes ago');
+                    const sayIt = lastEntryString.replace('{0}', String(timeMinutes));
                     speech.say(sayIt);
                 }
             }
         }
+    }
+
+    const speech = {
+        name: 'speech',
+        label: 'Speech',
+        pluginType: 'pill-status',
+        pillFlip: true,
+        say,
+        visualizeAlarm,
+        updateVisualisation
     };
 
     return speech;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type SpeechPlugin = ReturnType<typeof init>;
+export default init;

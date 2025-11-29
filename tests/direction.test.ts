@@ -1,6 +1,7 @@
 'use strict';
 
 require('should');
+import directionPlugin from '../lib/plugins/direction';
 
 describe('BG direction', function ( ) {
 
@@ -30,7 +31,7 @@ describe('BG direction', function ( ) {
       done();
     };
 
-    var direction = require('../lib/plugins/direction')();
+    var direction = directionPlugin();
     direction.setProperties(sbx);
 
   });
@@ -47,7 +48,7 @@ describe('BG direction', function ( ) {
       done();
     };
 
-    var direction = require('../lib/plugins/direction')();
+    var direction = directionPlugin();
     direction.setProperties(sbx);
 
   });
@@ -61,13 +62,13 @@ describe('BG direction', function ( ) {
     };
 
     var sbx = setupSandbox({sgvs: [{mills: now, direction: 'Flat'}]}, pluginBase);
-    var direction = require('../lib/plugins/direction')();
+    var direction = directionPlugin();
     direction.setProperties(sbx);
     direction.updateVisualisation(sbx);
   });
 
   it('get the info for a direction', function () {
-    var direction = require('../lib/plugins/direction')();
+    var direction = directionPlugin();
 
     direction.info({mills: now, direction: 'NONE'}).label.should.equal('⇼');
     direction.info({mills: now, direction: 'NONE'}).entity.should.equal('&#8700;');

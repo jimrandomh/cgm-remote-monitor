@@ -1,8 +1,9 @@
-var should = require('should');
+import should from 'should';
 var levels = require('../lib/levels');
+import makerPlugin from '../lib/plugins/maker';
 
 describe('maker', function ( ) {
-  var maker = require('../lib/plugins/maker')(
+  var maker = makerPlugin(
     {
       extendedSettings: {maker: {key: '12345'}}
       , levels: levels
@@ -65,7 +66,7 @@ describe('maker', function ( ) {
 
 
 describe('multi announcement maker', function ( ) {
-  var maker = require('../lib/plugins/maker')({extendedSettings: {maker: {key: 'use announcementKey instead', announcementKey: '12345 6789'}}});
+  var maker = makerPlugin({extendedSettings: {maker: {key: 'use announcementKey instead', announcementKey: '12345 6789'}}});
 
   it('send 2 requests for the 2 keys', function (done) {
 

@@ -1,30 +1,22 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
 var offset = times.mins(2.5).msecs;
 var bucketFields = ['index', 'fromMills', 'toMills'];
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
 
   var moment = ctx.moment;
   var translate = ctx.language.translate;
   var utils = require('../utils')(ctx);
 
-  var bgnow: any = {
-    name: 'bgnow'
-    , label: 'BG Now'
-    , pluginType: 'pill-primary'
-  };
-
-  bgnow.mostRecentBucket = function mostRecentBucket (buckets) {
+  function mostRecentBucket (buckets) {
     return _.find(buckets, function notEmpty(bucket) {
       return bucket && !bucket.isEmpty;
     });
   };
 
-  bgnow.previousBucket = function previousBucket(recent, buckets) {
+  function previousBucket(recent, buckets) {
     var previous = null;
 
     if (_.isObject(recent)) {
@@ -36,7 +28,7 @@ function init (ctx) {
     return previous;
   };
 
-  bgnow.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     var buckets = bgnow.fillBuckets(sbx);
     var recent = bgnow.mostRecentBucket(buckets);
     var previous = bgnow.previousBucket(recent, buckets);
@@ -55,7 +47,7 @@ function init (ctx) {
     });
   };
 
-  bgnow.fillBuckets = function fillBuckets (sbx, opts) {
+  function fillBuckets (sbx, opts) {
 
     var bucketCount = (opts && opts.bucketCount) || 4;
     var bucketMins = (opts && opts.bucketMins) || 5;
@@ -103,7 +95,7 @@ function init (ctx) {
     return !entry || !entry.mgdl || entry.mgdl < 39;
   }
 
-  bgnow.analyzeBucket = function analyzeBucket (bucket) {
+  function analyzeBucket (bucket) {
 
     if (_.isEmpty(bucket.sgvs)) {
       bucket.isEmpty = true;
@@ -145,7 +137,7 @@ function init (ctx) {
     return _.merge(details, bucket);
   };
 
-  bgnow.calcDelta = function calcDelta (recent, previous, sbx) {
+  function calcDelta (recent, previous, sbx) {
 
     if (_.isEmpty(recent)) {
       //console.info('No recent CGM data is available');
@@ -185,7 +177,7 @@ function init (ctx) {
 
   };
 
-  bgnow.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.bgnow;
     var delta = sbx.properties.delta;
 
@@ -277,7 +269,7 @@ function init (ctx) {
     );
   }
 
-  bgnow.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: "MetricNow"
       , metrics: ["delta"]
@@ -285,8 +277,22 @@ function init (ctx) {
     }]
   };
 
+  var bgnow: any = {
+    name: 'bgnow'
+    , label: 'BG Now'
+    , pluginType: 'pill-primary'
+    , mostRecentBucket
+    , previousBucket
+    , setProperties
+    , fillBuckets
+    , analyzeBucket
+    , calcDelta
+    , updateVisualisation
+    , virtAsst
+  };
   return bgnow;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type BgnowPlugin = ReturnType<typeof init>;
+export default init;

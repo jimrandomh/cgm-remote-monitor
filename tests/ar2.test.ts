@@ -2,7 +2,8 @@
 
 const should = require('should');
 const helper = require('./inithelper')();
-
+import ar2Plugin from '../lib/plugins/ar2';
+import bgnowPlugin from '../lib/plugins/bgnow';
 const FIVE_MINS = 300000;
 const SIX_MINS = 360000;
 
@@ -12,8 +13,8 @@ describe('ar2', function ( ) {
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
 
-  var ar2 = require('../lib/plugins/ar2')(ctx);
-  var bgnow = require('../lib/plugins/bgnow')(ctx);
+  var ar2 = ar2Plugin(ctx);
+  var bgnow = bgnowPlugin(ctx);
 
   var env = require('../lib/server/env')();
 

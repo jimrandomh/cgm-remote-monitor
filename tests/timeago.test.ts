@@ -1,6 +1,7 @@
-var should = require('should');
+import should from 'should';
 var levels = require('../lib/levels');
 var times = require('../lib/times');
+import timeagoPlugin from '../lib/plugins/timeago';
 
 describe('timeago', function() {
   var ctx: any = {};
@@ -11,7 +12,7 @@ describe('timeago', function() {
   ctx.settings = require('../lib/settings')();
   ctx.settings.heartbeat = 0.5; // short heartbeat to speedup tests
 
-  var timeago = require('../lib/plugins/timeago')(ctx);
+  var timeago = timeagoPlugin(ctx);
 
   var env = require('../lib/server/env')();
 

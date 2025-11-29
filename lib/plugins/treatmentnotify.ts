@@ -1,20 +1,13 @@
-'use strict';
-
-const _ = require('lodash');
+import _ from 'lodash';
 const times = require('../times');
-const crypto = require('crypto');
+import crypto from 'crypto';
+import simpleAlarmsPlugin from './simplealarms';
 
 const MANUAL_TREATMENTS = ['BG Check', 'Meal Bolus', 'Carb Correction', 'Correction Bolus'];
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
 
-  const treatmentnotify: any = {
-    name: 'treatmentnotify'
-    , label: 'Treatment Notifications'
-    , pluginType: 'notification'
-  };
-
-  const simplealarms = require('./simplealarms')(ctx);
+  const simplealarms = simpleAlarmsPlugin(ctx);
 
   //automated treatments from OpenAPS or Loop shouldn't trigger notifications or snooze alarms
   function filterTreatments (sbx) {
@@ -37,7 +30,7 @@ function init(ctx) {
     return treatments;
   }
 
-  treatmentnotify.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx: PluginSbx) {
 
     var treatments = filterTreatments(sbx);
     var lastMBG = sbx.lastEntry(sbx.data.mbgs);
@@ -61,7 +54,7 @@ function init(ctx) {
         requestTreatmentNotify(lastTreatment, sbx);
       }
     }
-  };
+  }
 
   function autoSnoozeAlarms(mbgMessage, treatmentMessage, lastTreatment, sbx) {
     //announcements don't snooze alarms
@@ -162,8 +155,15 @@ function init(ctx) {
       (lastTreatment.notes ? '\n' + translate('Notes') + ': ' + lastTreatment.notes : '');
   }
 
+  const treatmentnotify = {
+    name: 'treatmentnotify'
+    , label: 'Treatment Notifications'
+    , pluginType: 'notification'
+    , checkNotifications
+  };
+
   return treatmentnotify;
-}
+}) satisfies PluginModuleInit;
 
 function isCurrent(last) {
   if (!last) {
@@ -176,4 +176,5 @@ function isCurrent(last) {
   return ago !== -1 && ago < times.mins(10).msecs;
 }
 
-module.exports = init;
+export type TreatmentNotifyPlugin = ReturnType<typeof init>;
+export default init;

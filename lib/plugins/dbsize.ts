@@ -1,18 +1,9 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
-
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var translate = ctx.language.translate;
 
-  var dbsize: any = {
-    name: 'dbsize'
-    , label: translate('Database Size')
-    , pluginType: 'pill-status'
-    , pillFlip: true
-  };
-
-  dbsize.getPrefs = function getPrefs (sbx) {
+  function getPrefs (sbx: PluginSbx) {
     return {
       warnPercentage: sbx.extendedSettings.warnPercentage ? sbx.extendedSettings.warnPercentage : 60
       , urgentPercentage: sbx.extendedSettings.urgentPercentage ? sbx.extendedSettings.urgentPercentage : 75
@@ -22,13 +13,13 @@ function init (ctx) {
     };
   };
 
-  dbsize.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     sbx.offerProperty('dbsize', function setDbsize () {
       return dbsize.analyzeData(sbx);
     });
   };
 
-  dbsize.analyzeData = function analyzeData (sbx) {
+  function analyzeData (sbx: PluginSbx) {
 
     var prefs = dbsize.getPrefs(sbx);
 
@@ -74,7 +65,7 @@ function init (ctx) {
     return result;
   };
 
-  dbsize.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx) {
     var prefs = dbsize.getPrefs(sbx);
 
     if (!prefs.enableAlerts) { return; }
@@ -96,7 +87,7 @@ function init (ctx) {
     }
   };
 
-  dbsize.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
     var prop = sbx.properties.dbsize;
 
     var infos = [{
@@ -133,7 +124,7 @@ function init (ctx) {
     }
   }
 
-  dbsize.virtAsst = {
+  const virtAsst = {
     intentHandlers: [
       {
         intent: 'MetricNow'
@@ -143,8 +134,21 @@ function init (ctx) {
     ]
   };
 
+  const dbsize = {
+    name: 'dbsize'
+    , label: translate('Database Size')
+    , pluginType: 'pill-status'
+    , pillFlip: true
+    , getPrefs
+    , setProperties
+    , analyzeData
+    , checkNotifications
+    , updateVisualisation
+    , virtAsst
+  };
   return dbsize;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type DbsizePlugin = ReturnType<typeof init>;
+export default init;

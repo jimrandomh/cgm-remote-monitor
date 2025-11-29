@@ -1,8 +1,13 @@
 'use strict';
 import pluginsInit from '../plugins';
 import alexaPlugin from '../plugins/alexa';
+import pushoverPlugin from '../plugins/pushover';
+import makerPlugin from '../plugins/maker';
+import virtAssistBasePlugin from '../plugins/virtAsstBase';
+import googlehomePlugin from '../plugins/googlehome';
+import { init as mmConnectInit } from '../plugins/mmconnect';
 
-const _ = require('lodash');
+import _ from 'lodash';
 const UPDATE_THROTTLE = 5000;
 
 function boot (env, language) {
@@ -223,8 +228,8 @@ function boot (env, language) {
 
     ctx.wares = require('../middleware/')(env);
 
-    ctx.pushover = require('../plugins/pushover')(env, ctx);
-    ctx.maker = require('../plugins/maker')(env);
+    ctx.pushover = pushoverPlugin(env, ctx);
+    ctx.maker = makerPlugin(env);
     ctx.pushnotify = require('./pushnotify')(env, ctx);
     ctx.loop = require('./loop')(env, ctx);
 
@@ -243,7 +248,7 @@ function boot (env, language) {
     ctx.purifier = require('./purifier')(env,ctx);
 
     if (env.settings.isEnabled('alexa') || env.settings.isEnabled('googlehome')) {
-      ctx.virtAsstBase = require('../plugins/virtAsstBase')(env, ctx);
+      ctx.virtAsstBase = virtAssistBasePlugin(env, ctx);
     }
 
     if (env.settings.isEnabled('alexa')) {
@@ -251,7 +256,7 @@ function boot (env, language) {
     }
 
     if (env.settings.isEnabled('googlehome')) {
-      ctx.googleHome = require('../plugins/googlehome')(env, ctx);
+      ctx.googleHome = googlehomePlugin(env, ctx);
     }
 
     next( );
@@ -351,7 +356,7 @@ function boot (env, language) {
       return next();
     }
 
-    ctx.mmconnect = require('../plugins/mmconnect').init(env, ctx.entries, ctx.devicestatus, ctx.bus);
+    ctx.mmconnect = mmConnectInit(env, ctx.entries, ctx.devicestatus, ctx.bus);
     if (ctx.mmconnect) {
       ctx.mmconnect.run();
       console.log("DEPRECATION WARNING", "PLEASE CONSIDER nightscout-connect instead.");

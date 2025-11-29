@@ -1,21 +1,12 @@
-'use strict';
-
 var times = require('../times');
 var lastChecked = new Date();
 var lastRecoveryTimeFromSuspend = new Date("1900-01-01");
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var timeago: any = {
-    name: 'timeago',
-    label: 'Timeago',
-    pluginType: 'pill-status',
-    pillFlip: true
-  };
-
-  timeago.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx) {
 
     if (!sbx.extendedSettings.enableAlerts) {
       return;
@@ -63,7 +54,7 @@ function init(ctx) {
 
   };
 
-  timeago.checkStatus = function checkStatus(sbx) {
+  function checkStatus(sbx) {
     // Check if the app has been suspended; if yes, snooze data missing alarmn for 15 seconds
     var now = new Date();
     var delta = now.getTime() - lastChecked.getTime();
@@ -112,7 +103,7 @@ function init(ctx) {
 
   };
 
-  timeago.isMissing = function isMissing(opts) {
+  function isMissing(opts) {
     if (!opts || !opts.entry || isNaN(opts.entry.mills) || isNaN(opts.time) || isNaN(opts.timeSince)) {
       return {
         label: translate('time ago'),
@@ -121,7 +112,7 @@ function init(ctx) {
     }
   };
 
-  timeago.inTheFuture = function inTheFuture(opts) {
+  function inTheFuture(opts) {
     if (opts.entry.mills - times.mins(5).msecs > opts.time) {
       return {
         label: translate('in the future'),
@@ -130,7 +121,7 @@ function init(ctx) {
     }
   };
 
-  timeago.almostInTheFuture = function almostInTheFuture(opts) {
+  function almostInTheFuture(opts) {
     if (opts.entry.mills > opts.time) {
       return {
         value: 1,
@@ -140,7 +131,7 @@ function init(ctx) {
     }
   };
 
-  timeago.isLessThan = function isLessThan(limit, divisor, label, shortLabel) {
+  function isLessThan(limit, divisor, label, shortLabel) {
     return function checkIsLessThan(opts) {
       if (opts.timeSince < limit) {
         return {
@@ -152,17 +143,7 @@ function init(ctx) {
     };
   };
 
-  timeago.resolvers = [
-    timeago.isMissing, timeago.inTheFuture, timeago.almostInTheFuture, timeago.isLessThan(times.mins(2).msecs, times.min().msecs, 'min ago', 'm'), timeago.isLessThan(times.hour().msecs, times.min().msecs, 'mins ago', 'm'), timeago.isLessThan(times.hours(2).msecs, times.hour().msecs, 'hour ago', 'h'), timeago.isLessThan(times.day().msecs, times.hour().msecs, 'hours ago', 'h'), timeago.isLessThan(times.days(2).msecs, times.day().msecs, 'day ago', 'd'), timeago.isLessThan(times.week().msecs, times.day().msecs, 'days ago', 'd'),
-    function () {
-      return {
-        label: 'long ago',
-        shortLabel: 'ago'
-      }
-    }
-  ];
-
-  timeago.calcDisplay = function calcDisplay(entry, time) {
+  function calcDisplay(entry, time) {
     var opts: any = {
       time: time,
       entry: entry
@@ -180,7 +161,7 @@ function init(ctx) {
     }
   };
 
-  timeago.updateVisualisation = function updateVisualisation(sbx) {
+  function updateVisualisation(sbx) {
     var agoDisplay = timeago.calcDisplay(sbx.lastSGVEntry(), sbx.time);
     var inRetroMode = sbx.data.inRetroMode;
 
@@ -193,8 +174,33 @@ function init(ctx) {
     });
   };
 
+  var timeago = {
+    name: 'timeago',
+    label: 'Timeago',
+    pluginType: 'pill-status',
+    pillFlip: true,
+    checkNotifications,
+    checkStatus,
+    isMissing,
+    inTheFuture,
+    almostInTheFuture,
+    isLessThan,
+    resolvers: null,
+    calcDisplay,
+    updateVisualisation
+  };
+  timeago.resolvers = [
+    timeago.isMissing, timeago.inTheFuture, timeago.almostInTheFuture, timeago.isLessThan(times.mins(2).msecs, times.min().msecs, 'min ago', 'm'), timeago.isLessThan(times.hour().msecs, times.min().msecs, 'mins ago', 'm'), timeago.isLessThan(times.hours(2).msecs, times.hour().msecs, 'hour ago', 'h'), timeago.isLessThan(times.day().msecs, times.hour().msecs, 'hours ago', 'h'), timeago.isLessThan(times.days(2).msecs, times.day().msecs, 'day ago', 'd'), timeago.isLessThan(times.week().msecs, times.day().msecs, 'days ago', 'd'),
+    function () {
+      return {
+        label: 'long ago',
+        shortLabel: 'ago'
+      }
+    }
+  ];
+
   return timeago;
+}) satisfies PluginModuleInit;
 
-}
-
-module.exports = init;
+export type TimeagoPlugin = ReturnType<typeof init>;
+export default init;

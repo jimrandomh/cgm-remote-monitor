@@ -1,14 +1,5 @@
-'use strict';
-
-function init() {
-
-  var careportal: any = {
-    name: 'careportal'
-    , label: 'Care Portal'
-    , pluginType: 'drawer'
-  };
-
-  careportal.getEventTypes = function getEventTypes () {
+const init = ((_ctx: PluginCtx) => {
+  function getEventTypes () {
 
     //TODO: use sbx and new CAREPORTAL_EVENTTYPE_GROUPS="core temps combo dad sensor site etc"
 
@@ -99,9 +90,17 @@ function init() {
       }
     ];
 
+  }
+
+  const careportal = {
+    name: 'careportal'
+    , label: 'Care Portal'
+    , pluginType: 'drawer'
+    , getEventTypes
   };
 
   return careportal;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type CarePortalPlugin = ReturnType<typeof init>;
+export default init;

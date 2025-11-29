@@ -1,6 +1,10 @@
 var should = require('should');
 var Stream = require('stream');
 const helper = require('./inithelper')();
+import boluswizardpreviewPlugin from '../lib/plugins/boluswizardpreview';
+import ar2Plugin from '../lib/plugins/ar2';
+import iobPlugin from '../lib/plugins/iob';
+import bgnowPlugin from '../lib/plugins/bgnow';
 
 describe('boluswizardpreview', function ( ) {
   var env = require('../lib/server/env')();
@@ -11,10 +15,10 @@ describe('boluswizardpreview', function ( ) {
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
 
-  var boluswizardpreview = require('../lib/plugins/boluswizardpreview')(ctx);
-  var ar2 = require('../lib/plugins/ar2')(ctx);
-  var iob = require('../lib/plugins/iob')(ctx);
-  var bgnow = require('../lib/plugins/bgnow')(ctx);
+  var boluswizardpreview = boluswizardpreviewPlugin(ctx);
+  var ar2 = ar2Plugin(ctx);
+  var iob = iobPlugin(ctx);
+  var bgnow = bgnowPlugin(ctx);
 
   function prepareSandbox ( ) {
     var sbx = require('../lib/sandbox')().serverInit(env, ctx);

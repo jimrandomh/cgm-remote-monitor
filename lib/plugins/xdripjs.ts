@@ -1,9 +1,7 @@
-'use strict';
-
 var _ = require('lodash');
 var times = require('../times');
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var levels = ctx.levels;
   var utils = require('../utils')(ctx);
@@ -11,13 +9,7 @@ function init(ctx) {
   var lastStateNotification = null;
   var translate = ctx.language.translate;
 
-  var sensorState: any = {
-    name: 'xdripjs'
-    , label: 'CGM Status'
-    , pluginType: 'pill-status'
-  };
-
-  sensorState.getPrefs = function getPrefs(sbx) {
+  function getPrefs(sbx) {
     var prefs = {
       enableAlerts: sbx.extendedSettings.enableAlerts || false
       , warnBatV: sbx.extendedSettings.warnBatV || 300
@@ -32,13 +24,13 @@ function init(ctx) {
     return prefs;
   };
 
-  sensorState.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('sensorState', function setProp ( ) {
       return sensorState.getStateString(sbx);
     });
   };
 
-  sensorState.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx) {
 
     var info = sbx.properties.sensorState;
 
@@ -55,7 +47,7 @@ function init(ctx) {
 
   };
 
-  sensorState.getStateString = function findLatestState(sbx) {
+  function getStateString(sbx) {
     var prefs = sensorState.getPrefs(sbx);
 
     var recentHours = 24; 
@@ -219,7 +211,7 @@ function init(ctx) {
     return result;
   };
 
-  sensorState.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
 
     var sensor = sbx.properties.sensorState;
     var sessionDuration = 'Unknown';
@@ -339,7 +331,7 @@ function init(ctx) {
     next(translate('virtAsstTitleCGM'+translateItem), response);
   }
 
-  sensorState.virtAsst = {
+  const virtAsst = {
     intentHandlers: [
       {
         intent: 'MetricNow'
@@ -436,8 +428,20 @@ function init(ctx) {
     ]
   };
 
+  const sensorState = {
+    name: 'xdripjs'
+    , label: 'CGM Status'
+    , pluginType: 'pill-status'
+    , getPrefs
+    , setProperties
+    , checkNotifications
+    , getStateString
+    , updateVisualisation
+    , virtAsst
+  };
   return sensorState;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type XdripJsPlugin = ReturnType<typeof init>;
+export default init;
 

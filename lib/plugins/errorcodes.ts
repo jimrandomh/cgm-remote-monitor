@@ -1,15 +1,7 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
-function init(ctx) {
-
-  var errorcodes: any = {
-    name: 'errorcodes'
-    , label: 'Dexcom Error Codes'
-    , pluginType: 'notification'
-  };
+const init = ((ctx: PluginCtx) => {
 
   var code2Display = {
     1: '?SN' //SENSOR_NOT_ACTIVE
@@ -28,15 +20,13 @@ function init(ctx) {
     , 10: 'alien'
   };
 
-  function toDisplay (errorCode) {
+  function toDisplay(errorCode: number) {
     return code2Display[errorCode] || errorCode + '??';
   }
 
-  errorcodes.toDisplay = toDisplay;
-
-  errorcodes.checkNotifications = function checkNotifications (sbx) {
-    var now = sbx.time;
-    var lastSGV = sbx.lastSGVEntry();
+  function checkNotifications(sbx: PluginSbx) {
+    const now = sbx.time;
+    const lastSGV = sbx.lastSGVEntry();
 
     var code2Level = buildMappingFromSettings(sbx.extendedSettings);
 
@@ -60,10 +50,10 @@ function init(ctx) {
       }
 
     }
-  };
+  }
 
-  function buildMappingFromSettings (extendedSettings) {
-    var mapping = {};
+  function buildMappingFromSettings(extendedSettings) {
+    const mapping: Record<number, number> = {};
 
     function addValuesToMapping (value, level) {
       if (!value || !value.split) {
@@ -85,12 +75,18 @@ function init(ctx) {
     return mapping;
   }
 
-  //for tests
-  errorcodes.buildMappingFromSettings = buildMappingFromSettings;
-
+  const errorcodes = {
+    name: 'errorcodes'
+    , label: 'Dexcom Error Codes'
+    , pluginType: 'notification'
+    , toDisplay
+    , checkNotifications
+    , buildMappingFromSettings
+  };
 
   return errorcodes;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type ErrorCodesPlugin = ReturnType<typeof init>;
+export default init;

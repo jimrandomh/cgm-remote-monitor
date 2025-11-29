@@ -2,6 +2,7 @@
 
 require('should');
 const fs = require('fs');
+import rawbgPlugin from '../lib/plugins/rawbg';
 
 describe('Raw BG', function ( ) {
   var ctx =  {
@@ -11,7 +12,7 @@ describe('Raw BG', function ( ) {
   };
   ctx.language.set('en');
 
-  var rawbg = require('../lib/plugins/rawbg')(ctx);
+  var rawbg = rawbgPlugin(ctx);
 
   var now = Date.now();
   var data = {

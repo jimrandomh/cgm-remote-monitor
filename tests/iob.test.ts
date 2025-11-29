@@ -1,8 +1,9 @@
 'use strict';
 
-const _ = require('lodash');
-const should = require('should');
+import _ from 'lodash';
+import should from 'should';
 const helper = require('./inithelper')();
+import iobPlugin from '../lib/plugins/iob';
 
 describe('IOB', function() {
 
@@ -10,7 +11,7 @@ describe('IOB', function() {
 
   ctx.settings = require('../lib/settings')();
 
-  var iob = require('../lib/plugins/iob')(ctx);
+  var iob = iobPlugin(ctx);
 
   it('should handle virtAsst requests', function (done) {
 

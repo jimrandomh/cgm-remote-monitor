@@ -1,25 +1,16 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
-
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
 
   var translate = ctx.language.translate;
 
-  var rawbg: any = {
-    name: 'rawbg'
-    , label: 'Raw BG'
-    , pluginType: 'bg-status'
-    , pillFlip: true
-  };
-
-  rawbg.getPrefs = function getPrefs (sbx) {
+  function getPrefs (sbx?: PluginSbx) {
     return {
       display: (sbx && sbx.extendedSettings.display) ? sbx.extendedSettings.display  : 'unsmoothed'
     };
   };
 
-  rawbg.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     sbx.offerProperty('rawbg', function setRawBG ( ) {
       var result: any = { };
       var currentSGV = sbx.lastSGVEntry();
@@ -41,7 +32,7 @@ function init (ctx) {
     });
   };
 
-  rawbg.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx: PluginSbx) {
     var prop = sbx.properties.rawbg;
 
     var options = prop && prop.sgv && rawbg.showRawBGs(prop.sgv.mgdl, prop.sgv.noise, prop.cal, sbx) ? {
@@ -55,7 +46,7 @@ function init (ctx) {
     sbx.pluginBase.updatePillText(rawbg, options);
   };
 
-  rawbg.calc = function calc(sgv, cal, sbx) {
+  function calc(sgv, cal, sbx?: PluginSbx) {
     var raw = 0;
     var cleaned = cleanValues(sgv, cal);
 
@@ -75,11 +66,11 @@ function init (ctx) {
     return Math.round(raw);
   };
 
-  rawbg.isEnabled = function isEnabled(sbx) {
+  function isEnabled(sbx: PluginSbx) {
     return sbx.settings.isEnabled('rawbg');
   };
 
-  rawbg.showRawBGs = function showRawBGs(mgdl, noise, cal, sbx) {
+  function showRawBGs(mgdl, noise, cal, sbx: PluginSbx) {
     return cal
       && rawbg.isEnabled(sbx)
       && (sbx.settings.showRawbg === 'always'
@@ -87,7 +78,7 @@ function init (ctx) {
          );
   };
 
-  rawbg.noiseCodeToDisplay = function noiseCodeToDisplay(mgdl, noise) {
+  function noiseCodeToDisplay(mgdl, noise) {
     var display;
     switch (parseInt(noise)) {
       case 0: display = '---'; break;
@@ -106,7 +97,7 @@ function init (ctx) {
     return display;
   };
 
-  function virtAsstRawBGHandler (next, slots, sbx) {
+  function virtAsstRawBGHandler (next, slots, sbx: PluginSbx) {
     var rawBg = _.get(sbx, 'properties.rawbg.mgdl');
     if (rawBg) {
       var response = translate('virtAsstRawBG', {
@@ -120,7 +111,7 @@ function init (ctx) {
     }
   }
 
-  rawbg.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: 'MetricNow'
       , metrics:['raw bg', 'raw blood glucose']
@@ -128,9 +119,23 @@ function init (ctx) {
     }]
   };
 
+  var rawbg = {
+    name: 'rawbg'
+    , label: 'Raw BG'
+    , pluginType: 'bg-status'
+    , pillFlip: true
+    , getPrefs
+    , setProperties
+    , updateVisualisation
+    , calc
+    , isEnabled
+    , showRawBGs
+    , noiseCodeToDisplay
+    , virtAsst
+  };
   return rawbg;
 
-}
+}) satisfies PluginModuleInit;
 
 function cleanValues (sgv, cal) {
   return {
@@ -142,4 +147,5 @@ function cleanValues (sgv, cal) {
   };
 }
 
-module.exports = init;
+export type RawbgPlugin = ReturnType<typeof init>;
+export default init;

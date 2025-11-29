@@ -1,28 +1,21 @@
-'use strict';
+import _ from 'lodash';
+var times = require('../times');
+import iobPlugin from './iob';
 
-var _ = require('lodash')
-  , times = require('../times');
-
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
-  var iob = require('./iob')(ctx);
+  var iob = iobPlugin(ctx);
 
-  var cob: any = {
-    name: 'cob'
-    , label: 'Carbs-on-Board'
-    , pluginType: 'pill-minor'
-  };
+  const RECENCY_THRESHOLD = times.mins(30).msecs;
 
-  cob.RECENCY_THRESHOLD = times.mins(30).msecs;
-
-  cob.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     sbx.offerProperty('cob', function setCOB () {
       return cob.cobTotal(sbx.data.treatments, sbx.data.devicestatus, sbx.data.profile, sbx.time);
     });
   };
 
-  cob.cobTotal = function cobTotal (treatments, devicestatus, profile, time, spec_profile) {
+  function cobTotal (treatments, devicestatus, profile, time, spec_profile?) {
 
     if (!profile || !profile.hasData()) {
       console.warn('For the COB plugin to function you need a treatment profile');
@@ -69,7 +62,7 @@ function init (ctx) {
     });
   }
 
-  cob.isDeviceStatusAvailable = function isDeviceStatusAvailable (devicestatus) {
+  function isDeviceStatusAvailable (devicestatus) {
 
     return _.chain(devicestatus)
       .map(cob.fromDeviceStatus)
@@ -78,7 +71,7 @@ function init (ctx) {
       .length > 0;
   };
 
-  cob.lastCOBDeviceStatus = function lastCOBDeviceStatus (devicestatus, time) {
+  function lastCOBDeviceStatus (devicestatus, time) {
 
     var futureMills = time + times.mins(5).msecs; //allow for clocks to be a little off
     var recentMills = time - cob.RECENCY_THRESHOLD;
@@ -94,7 +87,7 @@ function init (ctx) {
       .value();
   };
 
-  cob.COBDeviceStatusesInTimeRange = function COBDeviceStatusesInTimeRange (devicestatus, from, to) {
+  function COBDeviceStatusesInTimeRange (devicestatus, from, to) {
 
     return _.chain(devicestatus)
       .filter(function(cobStatus) {
@@ -106,7 +99,7 @@ function init (ctx) {
       .value();
   };
 
-  cob.fromDeviceStatus = function fromDeviceStatus (devicestatusEntry) {
+  function fromDeviceStatus (devicestatusEntry) {
 
     var cobObj;
     if (_.get(devicestatusEntry, 'openaps') !== undefined) {
@@ -157,7 +150,7 @@ function init (ctx) {
     }
   };
 
-  cob.fromTreatments = function fromTreatments (treatments, devicestatus, profile, time, spec_profile) {
+  function fromTreatments (treatments, devicestatus, profile, time, spec_profile?) {
     // TODO: figure out the liverSensRatio that gives the most accurate purple line predictions
     var liverSensRatio = 8;
     var totalCOB = 0;
@@ -169,7 +162,7 @@ function init (ctx) {
     _.each(treatments, function eachTreatment (treatment) {
       if (treatment.carbs && treatment.mills < time) {
         lastCarbs = treatment;
-        var cCalc = cob.cobCalc(treatment, profile, lastDecayedBy, time, spec_profile);
+        var cCalc = cob.cobCalc(treatment, profile, lastDecayedBy, time, spec_profile)!;
         var decaysin_hr = (cCalc.decayedBy - time) / 1000 / 60 / 60;
         if (decaysin_hr > -10) {
           // units: BG
@@ -213,7 +206,7 @@ function init (ctx) {
     };
   };
 
-  cob.carbImpact = function carbImpact (rawCarbImpact, insulinImpact) {
+  function carbImpact (rawCarbImpact, insulinImpact) {
     var liverSensRatio = 1.0;
     var liverCarbImpactMax = 0.7;
     var liverCarbImpact = Math.min(liverCarbImpactMax, liverSensRatio * insulinImpact);
@@ -226,7 +219,7 @@ function init (ctx) {
     };
   };
 
-  cob.cobCalc = function cobCalc (treatment, profile, lastDecayedBy, time, spec_profile) {
+  function cobCalc (treatment, profile, lastDecayedBy, time, spec_profile) {
 
     var delay = 20;
     var isDecaying = 0;
@@ -239,7 +232,7 @@ function init (ctx) {
       var carbs_min = carbs_hr / 60;
 
       var carbAmount = typeof treatment.carbs === 'number' ? treatment.carbs : parseFloat(treatment.carbs);
-      if (isNaN(carbAmount)) return '';
+      if (isNaN(carbAmount)) return null;
 
       var decayedBy = new Date(carbTime);
       var minutesleft = (new Date(lastDecayedBy).getTime() - carbTime.getTime()) / 1000 / 60;
@@ -263,11 +256,11 @@ function init (ctx) {
         , carbTime: carbTime
       };
     } else {
-      return '';
+      return null;
     }
   };
 
-  cob.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx: PluginSbx) {
 
     var prop = sbx.properties.cob;
 
@@ -294,7 +287,7 @@ function init (ctx) {
     });
   };
 
-  function virtAsstCOBHandler (next, slots, sbx) {
+  function virtAsstCOBHandler (next, slots, sbx: PluginSbx) {
     var response = '';
     var cob = _.get(sbx, 'properties.cob.cob');
     var pwd = _.get(slots, 'pwd.value');
@@ -316,7 +309,7 @@ function init (ctx) {
     next(translate('virtAsstTitleCurrentCOB'), response);
   }
 
-  cob.virtAsst = {
+  const virtAsst = {
     intentHandlers: [{
       intent: 'MetricNow'
       , metrics: ['cob', 'carbs on board', 'carbohydrates on board']
@@ -324,8 +317,27 @@ function init (ctx) {
     }]
   };
 
+  var cob = {
+    name: 'cob'
+    , label: 'Carbs-on-Board'
+    , pluginType: 'pill-minor'
+    , RECENCY_THRESHOLD
+    , setProperties
+    , cobTotal
+    , addDisplay
+    , isDeviceStatusAvailable
+    , lastCOBDeviceStatus
+    , COBDeviceStatusesInTimeRange
+    , fromDeviceStatus
+    , fromTreatments
+    , carbImpact
+    , cobCalc
+    , updateVisualisation
+    , virtAsst
+  };
   return cob;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type CobPlugin = ReturnType<typeof init>;
+export default init;

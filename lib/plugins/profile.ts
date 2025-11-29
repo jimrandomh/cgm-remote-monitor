@@ -1,16 +1,14 @@
-'use strict';
-
 // this is just a fake plugin to hold extended settings
 
-function init() {
-
-  var profile = {
+const init = ((_ctx: PluginCtx) => {
+  const profile = {
     name: 'profile'
     , label: 'Profile'
     , pluginType: 'fake'
   };
 
   return profile;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type ProfilePlugin = ReturnType<typeof init>;
+export default init;

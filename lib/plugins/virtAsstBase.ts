@@ -1,18 +1,11 @@
-'use strict';
+import _each from 'lodash/each';
 
-var _each = require('lodash/each');
+const init = ((env: any, ctx: PluginCtx) => {
+  const moment = ctx.moment;
+  const entries = ctx.entries;
+  const translate = ctx.language.translate;
 
-function init(env, ctx) {
-  var moment = ctx.moment;
-
-  function virtAsstBase() {
-    return virtAsstBase;
-  }
-
-  var entries = ctx.entries;
-  var translate = ctx.language.translate;
-
-  virtAsstBase.setupMutualIntents = function (configuredPlugin) {
+  function setupMutualIntents(configuredPlugin) {
     // full status
     configuredPlugin.addToRollup('Status', function (slots, sbx, callback) {
       entries.list({count: 1}, function (err, records) {
@@ -59,9 +52,9 @@ function init(env, ctx) {
         callback(translate('virtAsstTitleCurrentBG'), status);
       });
     }, ['bg', 'blood glucose', 'number']);
-  };
+  }
 
-  virtAsstBase.setupVirtAsstHandlers = function (configuredPlugin) {
+  function setupVirtAsstHandlers(configuredPlugin) {
     ctx.plugins.eachEnabledPlugin(function (plugin) {
       if (plugin.virtAsst) {
         if (plugin.virtAsst.intentHandlers) {
@@ -84,9 +77,15 @@ function init(env, ctx) {
         console.log('Plugin "' + plugin.name + '" does not support Virtual Assistants');
       }
     });
+  }
+
+  const virtAsstBase = {
+    setupMutualIntents,
+    setupVirtAsstHandlers
   };
 
   return virtAsstBase;
-}
+});
 
-module.exports = init;
+export type VirtAsstBasePlugin = ReturnType<typeof init>;
+export default init;

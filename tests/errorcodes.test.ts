@@ -1,6 +1,7 @@
-var _ = require('lodash');
+import _ from 'lodash';
 var should = require('should');
 var levels = require('../lib/levels');
+import errorcodesPlugin from '../lib/plugins/errorcodes';
 
 describe('errorcodes', function ( ) {
 
@@ -12,7 +13,7 @@ describe('errorcodes', function ( ) {
   ctx.language = require('../lib/language')();
   ctx.levels = levels;
 
-  var errorcodes = require('../lib/plugins/errorcodes')(ctx);
+  var errorcodes = errorcodesPlugin(ctx);
 
   it('Not trigger an alarm when in range', function (done) {
     ctx.notifications.initRequests();

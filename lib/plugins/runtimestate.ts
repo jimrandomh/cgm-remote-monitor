@@ -1,23 +1,22 @@
-'use strict';
-
-function init() {
-
-  var runtime: any = {
-    name: 'runtimestate'
-    , label: 'Runtime state'
-    , pluginType: 'fake'
-  };
-  
-  runtime.setProperties = function setProperties(sbx) {
+const init = ((_ctx: PluginCtx) => {
+  function setProperties(sbx: PluginSbx) {
     sbx.offerProperty('runtimestate', function setProp ( ) {
       return {
         state: sbx.runtimeState
       };
     });
+  }
+
+  const runtime = {
+    name: 'runtimestate'
+    , label: 'Runtime state'
+    , pluginType: 'fake'
+    , setProperties
   };
 
   return runtime;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type RuntimeStatePlugin = ReturnType<typeof init>;
+export default init;

@@ -3,6 +3,7 @@ const fs = require('fs');
 const language = require('../lib/language')(fs);
 
 const helper = require('./inithelper')();
+import basalprofilePlugin from '../lib/plugins/basalprofile';
 
 describe('basalprofile', function ( ) {
 
@@ -15,7 +16,7 @@ describe('basalprofile', function ( ) {
   };
   ctx.notifications = require('../lib/notifications')(env, ctx);
 
-  var basal = require('../lib/plugins/basalprofile')(ctx);
+  var basal = basalprofilePlugin(ctx);
 
   var profileData = 
   {

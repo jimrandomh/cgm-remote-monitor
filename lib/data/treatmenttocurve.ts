@@ -2,6 +2,7 @@
 
 var _ = require('lodash');
 var consts = require('../constants');
+import rawbgPlugin from '../plugins/rawbg';
 
 const MAX_BG_MMOL = 22;
 const MAX_BG_MGDL = MAX_BG_MMOL * consts.MMOL_TO_MGDL;
@@ -9,7 +10,7 @@ const MAX_BG_MGDL = MAX_BG_MMOL * consts.MMOL_TO_MGDL;
 module.exports = function fitTreatmentsToBGCurve (ddata, env, ctx) {
 
   var settings = env.settings;
-  var rawbg = require('../plugins/rawbg')({
+  var rawbg = rawbgPlugin({
     settings: settings
     , language: ctx.language
   });

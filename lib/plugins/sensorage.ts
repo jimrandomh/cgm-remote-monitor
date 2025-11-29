@@ -1,20 +1,12 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var sage: any = {
-    name: 'sage'
-    , label: 'Sensor Age'
-    , pluginType: 'pill-minor'
-  };
-
-  sage.getPrefs = function getPrefs(sbx) {
+  function getPrefs(sbx) {
     return {
       info: sbx.extendedSettings.info || times.days(6).hours
       , warn: sbx.extendedSettings.warn || (times.days(7).hours - 4)
@@ -23,13 +15,13 @@ function init(ctx) {
     };
   };
 
-  sage.setProperties = function setProperties (sbx) {
+  function setProperties (sbx) {
     sbx.offerProperty('sage', function setProp ( ) {
       return sage.findLatestTimeChange(sbx);
     });
   };
 
-  sage.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx) {
 
     var info = sbx.properties.sage;
     var sensorInfo = info[info.min];
@@ -67,7 +59,7 @@ function init(ctx) {
     return (mostRecent && mostRecent.eventType) || 'Sensor Start';
   }
 
-  sage.findLatestTimeChange = function findLatestTimeChange(sbx) {
+  function findLatestTimeChange(sbx) {
 
     var returnValue: any = {
       'Sensor Start': {
@@ -170,7 +162,7 @@ function init(ctx) {
     return returnValue;
   };
 
-  sage.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx: PluginSbx) {
 
     var latest = sbx.properties.sage;
     var sensorInfo = latest[latest.min];
@@ -208,8 +200,19 @@ function init(ctx) {
     });
   };
 
+  var sage = {
+    name: 'sage'
+    , label: 'Sensor Age'
+    , pluginType: 'pill-minor'
+    , getPrefs
+    , setProperties
+    , checkNotifications
+    , findLatestTimeChange
+    , updateVisualisation
+  };
   return sage;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type SensoragePlugin = ReturnType<typeof init>;
+export default init;
 

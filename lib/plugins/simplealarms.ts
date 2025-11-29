@@ -1,18 +1,9 @@
-'use strict';
-
 var times = require('../times');
 
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
+  const levels = ctx.levels;
 
-  var simplealarms: any = {
-    name: 'simplealarms'
-    , label: 'Simple Alarms'
-    , pluginType: 'notification'
-  };
-  
-  var levels = ctx.levels;
-
-  simplealarms.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx: PluginSbx) {
 
     var lastSGVEntry = sbx.lastSGVEntry()
       , scaledSGV = sbx.scaleEntry(lastSGVEntry)
@@ -34,10 +25,10 @@ function init(ctx) {
         });
       }
     }
-  };
+  }
 
-  simplealarms.compareBGToTresholds = function compareBGToTresholds(scaledSGV, sbx) {
-    var result: any = { level: levels.INFO };
+  function compareBGToTresholds(scaledSGV, sbx: PluginSbx) {
+    const result: any = { level: levels.INFO };
 
     if (sbx.settings.alarmUrgentHigh && scaledSGV > sbx.scaleMgdl(sbx.settings.thresholds.bgHigh)) {
       result.level = levels.URGENT;
@@ -45,12 +36,12 @@ function init(ctx) {
       result.pushoverSound = 'persistent';
       result.eventName = 'high';
     } else
-      if (sbx.settings.alarmHigh && scaledSGV > sbx.scaleMgdl(sbx.settings.thresholds.bgTargetTop)) {
-        result.level = levels.WARN;
-        result.title = levels.toDisplay(levels.WARN) + ' HIGH';
-        result.pushoverSound = 'climb';
-        result.eventName = 'high';
-      }
+     if (sbx.settings.alarmHigh && scaledSGV > sbx.scaleMgdl(sbx.settings.thresholds.bgTargetTop)) {
+      result.level = levels.WARN;
+      result.title = levels.toDisplay(levels.WARN) + ' HIGH';
+      result.pushoverSound = 'climb';
+      result.eventName = 'high';
+    }
 
     if (sbx.settings.alarmUrgentLow && scaledSGV < sbx.scaleMgdl(sbx.settings.thresholds.bgLow)) {
       result.level = levels.URGENT;
@@ -65,10 +56,19 @@ function init(ctx) {
     }
 
     return result;
+  }
+
+  const simplealarms = {
+    name: 'simplealarms'
+    , label: 'Simple Alarms'
+    , pluginType: 'notification'
+    , checkNotifications
+    , compareBGToTresholds
   };
 
   return simplealarms;
 
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type SimpleAlarmsPlugin = ReturnType<typeof init>;
+export default init;

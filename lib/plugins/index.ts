@@ -5,7 +5,36 @@ import _filter from 'lodash/filter';
 import _get from 'lodash/get';
 import _isArray from 'lodash/isArray';
 import _map from 'lodash/map';
-import cannulaAge from './cannulaage';
+import bgnowPlugin from './bgnow';
+import rawbgPlugin from './rawbg';
+import directionPlugin from './direction';
+import timeagoPlugin from './timeago';
+import upbatPlugin from './upbat';
+import ar2Plugin from './ar2';
+import errorcodesPlugin from './errorcodes';
+import iobPlugin from './iob';
+import cobPlugin from './cob';
+import careportalPlugin from './careportal';
+import pumpPlugin from './pump';
+import openapsPlugin from './openaps';
+import xdripjsPlugin from './xdripjs';
+import loopPlugin from './loop';
+import overridePlugin from './override';
+import boluswizardpreviewPlugin from './boluswizardpreview';
+import sensoragePlugin from './sensorage';
+import insulinagePlugin from './insulinage';
+import batteryagePlugin from './batteryage';
+import treatmentnotifyPlugin from './treatmentnotify';
+import basalprofilePlugin from './basalprofile';
+import bolusPlugin from './bolus';
+import boluscalcPlugin from './boluscalc';
+import profilePlugin from './profile';
+import dbsizePlugin from './dbsize';
+import runtimestatePlugin from './runtimestate';
+import cannulaAgePlugin from './cannulaage';
+import simplealarmsPlugin from './simplealarms';
+import speechPlugin from './speech';
+import pluginbasePlugin from './pluginbase';
 
 function init (ctx: PluginCtx) {
 
@@ -18,58 +47,58 @@ function init (ctx: PluginCtx) {
     });
   }
   const clientDefaultPlugins: PluginModule[] = [
-    require('./bgnow')(ctx)
-    , require('./rawbg')(ctx)
-    , require('./direction')(ctx)
-    , require('./timeago')(ctx)
-    , require('./upbat')(ctx)
-    , require('./ar2')(ctx)
-    , require('./errorcodes')(ctx)
-    , require('./iob')(ctx)
-    , require('./cob')(ctx)
-    , require('./careportal')(ctx)
-    , require('./pump')(ctx)
-    , require('./openaps')(ctx)
-    , require('./xdripjs')(ctx)
-    , require('./loop')(ctx)
-    , require('./override')(ctx)
-    , require('./boluswizardpreview')(ctx)
-    , cannulaAge(ctx)
-    , require('./sensorage')(ctx)
-    , require('./insulinage')(ctx)
-    , require('./batteryage')(ctx)
-    , require('./basalprofile')(ctx)
-    , require('./bolus')(ctx) // fake plugin to hold extended settings
-    , require('./boluscalc')(ctx) // fake plugin to show/hide
-    , require('./profile')(ctx) // fake plugin to hold extended settings
-    , require('./speech')(ctx)
-    , require('./dbsize')(ctx)
+    bgnowPlugin(ctx)
+    , rawbgPlugin(ctx)
+    , directionPlugin(ctx)
+    , timeagoPlugin(ctx)
+    , upbatPlugin(ctx)
+    , ar2Plugin(ctx)
+    , errorcodesPlugin(ctx)
+    , iobPlugin(ctx)
+    , cobPlugin(ctx)
+    , careportalPlugin(ctx)
+    , pumpPlugin(ctx)
+    , openapsPlugin(ctx)
+    , xdripjsPlugin(ctx)
+    , loopPlugin(ctx)
+    , overridePlugin(ctx)
+    , boluswizardpreviewPlugin(ctx)
+    , cannulaAgePlugin(ctx)
+    , sensoragePlugin(ctx)
+    , insulinagePlugin(ctx)
+    , batteryagePlugin(ctx)
+    , basalprofilePlugin(ctx)
+    , bolusPlugin(ctx) // fake plugin to hold extended settings
+    , boluscalcPlugin(ctx) // fake plugin to show/hide
+    , profilePlugin(ctx) // fake plugin to hold extended settings
+    , speechPlugin(ctx)
+    , dbsizePlugin(ctx)
   ];
 
   const serverDefaultPlugins: PluginModule[] = [
-    require('./bgnow')(ctx)
-    , require('./rawbg')(ctx)
-    , require('./direction')(ctx)
-    , require('./upbat')(ctx)
-    , require('./ar2')(ctx)
-    , require('./simplealarms')(ctx)
-    , require('./errorcodes')(ctx)
-    , require('./iob')(ctx)
-    , require('./cob')(ctx)
-    , require('./pump')(ctx)
-    , require('./openaps')(ctx)
-    , require('./xdripjs')(ctx)
-    , require('./loop')(ctx)
-    , require('./boluswizardpreview')(ctx)
-    , cannulaAge(ctx)
-    , require('./sensorage')(ctx)
-    , require('./insulinage')(ctx)
-    , require('./batteryage')(ctx)
-    , require('./treatmentnotify')(ctx)
-    , require('./timeago')(ctx)
-    , require('./basalprofile')(ctx)
-    , require('./dbsize')(ctx)
-    , require('./runtimestate')(ctx)
+    bgnowPlugin(ctx)
+    , rawbgPlugin(ctx)
+    , directionPlugin(ctx)
+    , upbatPlugin(ctx)
+    , ar2Plugin(ctx)
+    , simplealarmsPlugin(ctx)
+    , errorcodesPlugin(ctx)
+    , iobPlugin(ctx)
+    , cobPlugin(ctx)
+    , pumpPlugin(ctx)
+    , openapsPlugin(ctx)
+    , xdripjsPlugin(ctx)
+    , loopPlugin(ctx)
+    , boluswizardpreviewPlugin(ctx)
+    , cannulaAgePlugin(ctx)
+    , sensoragePlugin(ctx)
+    , insulinagePlugin(ctx)
+    , batteryagePlugin(ctx)
+    , treatmentnotifyPlugin(ctx)
+    , timeagoPlugin(ctx)
+    , basalprofilePlugin(ctx)
+    , dbsizePlugin(ctx)
+    , runtimestatePlugin(ctx)
   ];
 
   function registerServerDefaults () {
@@ -221,7 +250,7 @@ function init (ctx: PluginCtx) {
   };
 
   const pluginsModule = {
-    base: require('./pluginbase')
+    base: pluginbasePlugin
     , registerServerDefaults
     , registerClientDefaults
     , register

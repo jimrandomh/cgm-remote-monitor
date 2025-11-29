@@ -4,10 +4,9 @@
 
 var _ = require('lodash'),
   should = require('should');
+import * as mmconnect from '../lib/plugins/mmconnect';
 
 describe('mmconnect', function () {
-  var mmconnect = require('../lib/plugins/mmconnect');
-
   var env = {
     extendedSettings: {
       mmconnect: {

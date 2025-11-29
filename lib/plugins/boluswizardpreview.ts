@@ -1,18 +1,10 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var times = require('../times');
 
-function init (ctx) {
+const init = ((ctx: PluginCtx) => {
 
   var translate = ctx.language.translate;
   var levels = ctx.levels;
-
-  var bwp: any = {
-    name: 'bwp'
-    , label: 'Bolus Wizard Preview'
-    , pluginType: 'pill-minor'
-  };
 
   function checkMissingInfo (sbx) {
     var errors = [];
@@ -33,14 +25,14 @@ function init (ctx) {
     return errors;
   }
 
-  bwp.setProperties = function setProperties(sbx) {
+  function setProperties(sbx) {
     sbx.offerProperty('bwp', function setBWP ( ) {
       return bwp.calc(sbx);
     });
   };
 
 
-  bwp.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx) {
 
     var prop = sbx.properties.bwp;
     if (prop === undefined) { return; }
@@ -72,7 +64,7 @@ function init (ctx) {
     }
   };
 
-  bwp.highSnoozedByIOB = function highSnoozedByIOB(prop, settings, sbx) {
+  function highSnoozedByIOB(prop, settings, sbx) {
     var ar2EventType = sbx.properties.ar2 && sbx.properties.ar2.eventType;
     var high = ar2EventType === 'high' || prop.scaledSGV >= sbx.scaleMgdl(sbx.settings.thresholds.bgTargetTop);
 
@@ -80,7 +72,7 @@ function init (ctx) {
   };
 
 
-  bwp.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx) {
 
     var prop = sbx.properties.bwp;
 
@@ -101,7 +93,7 @@ function init (ctx) {
     });
   };
 
-  bwp.calc = function calc (sbx) {
+  function calc (sbx) {
 
     var results: any = {
       effect: 0
@@ -286,9 +278,19 @@ function init (ctx) {
     }
   }
   
+  var bwp = {
+    name: 'bwp'
+    , label: 'Bolus Wizard Preview'
+    , pluginType: 'pill-minor'
+    , setProperties
+    , checkNotifications
+    , updateVisualisation
+    , calc
+    , highSnoozedByIOB
+  };
   return bwp;
 
-}
+}) satisfies PluginModuleInit;
 
-
-module.exports = init;
+export type BolusWizardPreviewPlugin = ReturnType<typeof init>;
+export default init;

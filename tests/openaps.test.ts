@@ -2,6 +2,7 @@
 
 const _ = require('lodash');
 const should = require('should');
+import openapsPlugin from '../lib/plugins/openaps';
 
 const helper = require('./inithelper')();
 
@@ -11,7 +12,7 @@ const language = top_ctx.language;
 const levels = top_ctx.levels;
 
 var env = require('../lib/server/env')();
-var openaps = require('../lib/plugins/openaps')(top_ctx);
+var openaps = openapsPlugin(top_ctx);
 var sandbox = require('../lib/sandbox')(top_ctx);
 
 var statuses = [{

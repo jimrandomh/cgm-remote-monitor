@@ -1,6 +1,4 @@
-'use strict';
-
-var engine = require('share2nightscout-bridge');
+import engine from 'share2nightscout-bridge';
 
 // Track the most recently seen record
 var mostRecentRecord;

@@ -1,16 +1,9 @@
-'use strict';
-
-var _ = require('lodash');
-var Pushover = require('pushover-notifications');
-var request = require('request');
+import _ from 'lodash';
+import Pushover from 'pushover-notifications';
+import request from 'request';
 var times = require('../times');
 
-function init (env, ctx) {
-  var pushover: any = {
-    PRIORITY_NORMAL: 0
-    , PRIORITY_EMERGENCY: 2
-  };
-
+const init = (env: any, ctx: PluginCtx) => {
   var pushoverAPI = setupPushover(env);
 
   function selectKeys (notify) {
@@ -27,7 +20,7 @@ function init (env, ctx) {
     return keys;
   }
 
-  pushover.send = function wrapSend (notify, callback) {
+  function wrapSend (notify, callback?) {
     var selectedKeys = selectKeys(notify);
 
     function prepareMessage() {
@@ -66,7 +59,7 @@ function init (env, ctx) {
 
   };
 
-  pushover.sendAPIRequest = function sendAPIRequest (msg, callback) {
+  function sendAPIRequest (msg, callback) {
     pushoverAPI.send(msg, function response (err, result) {
       if (err) {
         console.error('unable to send pushover notification', msg, err);
@@ -77,7 +70,7 @@ function init (env, ctx) {
     });
   };
 
-  pushover.cancelWithReceipt = function cancelWithReceipt (receipt, callback) {
+  function cancelWithReceipt (receipt, callback) {
     request
       .get('https://api.pushover.net/1/receipts/' + receipt + '/cancel.json?token=' + pushoverAPI.apiToken)
       .on('response', function (response) {
@@ -88,6 +81,14 @@ function init (env, ctx) {
       });
   };
 
+  const pushover = {
+    PRIORITY_NORMAL: 0
+    , PRIORITY_EMERGENCY: 2
+    , send: wrapSend
+    , sendAPIRequest: sendAPIRequest
+    , cancelWithReceipt: cancelWithReceipt
+  };
+
   if (pushoverAPI) {
     console.info('Pushover is ready to push');
     return pushover;
@@ -95,7 +96,7 @@ function init (env, ctx) {
     console.info('Pushover was NOT configured');
     return null;
   }
-}
+};
 
 function setupPushover (env) {
   var apiToken = env.extendedSettings && env.extendedSettings.pushover && env.extendedSettings.pushover.apiToken;
@@ -141,5 +142,5 @@ function setupPushover (env) {
   }
 }
 
-
-module.exports = init;
+export type PushoverPlugin = ReturnType<typeof init>;
+export default init;

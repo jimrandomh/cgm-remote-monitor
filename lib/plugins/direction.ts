@@ -1,14 +1,5 @@
-'use strict';
-
-function init() {
-
-  var direction: any = {
-    name: 'direction'
-    , label: 'BG direction'
-    , pluginType: 'bg-status'
-  };
-
-  direction.setProperties = function setProperties (sbx) {
+const init = ((_ctx?: PluginCtx) => {
+  function setProperties(sbx: PluginSbx) {
     sbx.offerProperty('direction', function setDirection ( ) {
       if (!sbx.isCurrent(sbx.lastSGVEntry())) {
         return undefined;
@@ -16,9 +7,9 @@ function init() {
         return direction.info(sbx.lastSGVEntry());
       }
     });
-  };
+  }
 
-  direction.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation(sbx: PluginSbx) {
     var prop = sbx.properties.direction;
 
     if (!prop || !prop.value) {
@@ -36,10 +27,10 @@ function init() {
         , directHTML: true
       });
     }
-  };
+  }
 
-  direction.info = function info(sgv) {
-    var result: any = { display: null };
+  function info(sgv) {
+    const result: any = { display: null };
 
     if (!sgv) { return result; }
 
@@ -48,9 +39,9 @@ function init() {
     result.entity = charToEntity(result.label);
 
     return result;
-  };
+  }
 
-  var dir2Char = {
+  const dir2Char = {
     NONE: '⇼'
     , TripleUp: '⤊'
     , DoubleUp: '⇈'
@@ -73,8 +64,17 @@ function init() {
     return dir2Char[direction] || '-';
   }
 
+  const direction = {
+    name: 'direction'
+    , label: 'BG direction'
+    , pluginType: 'bg-status'
+    , setProperties
+    , updateVisualisation
+    , info
+  };
+
   return direction;
+}) satisfies PluginModuleInit;
 
-}
-
-module.exports = init;
+export type DirectionPlugin = ReturnType<typeof init>;
+export default init;

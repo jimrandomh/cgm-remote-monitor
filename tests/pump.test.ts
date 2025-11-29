@@ -4,6 +4,7 @@ var _ = require('lodash');
 var should = require('should');
 const helper = require('./inithelper')();
 const moment = helper.ctx.moment;
+import pumpPlugin from '../lib/plugins/pump';
 
 var top_ctx = helper.getctx();
 top_ctx.settings = require('../lib/settings')();
@@ -14,7 +15,7 @@ const levels = top_ctx.levels;
 const language = top_ctx.language;
 
 var profile = require('../lib/profilefunctions')(null, top_ctx);
-var pump = require('../lib/plugins/pump')(top_ctx);
+var pump = pumpPlugin(top_ctx);
 var sandbox = require('../lib/sandbox')(top_ctx);
 
 var statuses = [{

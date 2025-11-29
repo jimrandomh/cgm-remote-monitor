@@ -1,19 +1,11 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
+const init = ((ctx: PluginCtx) => {
+  const moment = ctx.moment;
+  const translate = ctx.language.translate;
+  const levels = ctx.levels;
 
-function init(ctx) {
-  var moment = ctx.moment;
-  var translate = ctx.language.translate;
-  var levels = ctx.levels;
-
-  var iage: any = {
-    name: 'iage'
-    , label: 'Insulin Age'
-    , pluginType: 'pill-minor'
-  };
-
-  iage.getPrefs = function getPrefs(sbx) {
+  function getPrefs(sbx: PluginSbx) {
     // IAGE_INFO=44 IAGE_WARN=48 IAGE_URGENT=70
     return {
       info: sbx.extendedSettings.info || 44
@@ -21,15 +13,15 @@ function init(ctx) {
       , urgent: sbx.extendedSettings.urgent || 72
       , enableAlerts: sbx.extendedSettings.enableAlerts || false
     };
-  };
+  }
 
-  iage.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     sbx.offerProperty('iage', function setProp ( ) {
       return iage.findLatestTimeChange(sbx);
     });
-  };
+  }
 
-  iage.checkNotifications = function checkNotifications(sbx) {
+  function checkNotifications(sbx: PluginSbx) {
     var insulinInfo = sbx.properties.iage;
 
     if (insulinInfo.notification) {
@@ -44,7 +36,7 @@ function init(ctx) {
     }
   };
 
-  iage.findLatestTimeChange = function findLatestTimeChange(sbx) {
+  function findLatestTimeChange(sbx: PluginSbx) {
 
     var insulinInfo: any = {
       found: false
@@ -119,18 +111,18 @@ function init(ctx) {
     }
 
     return insulinInfo;
-  };
+  }
 
-  iage.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation (sbx: PluginSbx) {
 
-    var insulinInfo = sbx.properties.iage;
+    const insulinInfo = sbx.properties.iage;
 
-    var info = [{ label: translate('Changed'), value: new Date(insulinInfo.treatmentDate).toLocaleString() }];
+    const info = [{ label: translate('Changed'), value: new Date(insulinInfo.treatmentDate).toLocaleString() }];
     if (!_.isEmpty(insulinInfo.notes)) {
       info.push({label: translate('Notes:'), value: insulinInfo.notes});
     }
 
-    var statusClass = null;
+    let statusClass: string | null = null;
     if (insulinInfo.level === levels.URGENT) {
       statusClass = 'urgent';
     } else if (insulinInfo.level === levels.WARN) {
@@ -142,10 +134,22 @@ function init(ctx) {
       , info: info
       , pillClass: statusClass
     });
+  }
+
+  const iage = {
+    name: 'iage'
+    , label: 'Insulin Age'
+    , pluginType: 'pill-minor'
+    , getPrefs
+    , setProperties
+    , checkNotifications
+    , findLatestTimeChange
+    , updateVisualisation
   };
 
   return iage;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type InsulinAgePlugin = ReturnType<typeof init>;
+export default init;
 

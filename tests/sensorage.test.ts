@@ -1,15 +1,16 @@
 'use strict';
 
-var should = require('should');
+import should from 'should';
 var times = require('../lib/times');
 const helper = require('./inithelper')();
+import sensoragePlugin from '../lib/plugins/sensorage';
 
 describe('sage', function ( ) {
   var env = require('../lib/server/env')();
   var ctx = helper.getctx();
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
-  var sage = require('../lib/plugins/sensorage')(ctx);
+  var sage = sensoragePlugin(ctx);
   var sandbox = require('../lib/sandbox')();
 
   function prepareSandbox ( ) {

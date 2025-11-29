@@ -1,16 +1,12 @@
-'use strict';
+import _map from 'lodash/map';
+import _each from 'lodash/each';
 
-var _map = require('lodash/map');
-var _each = require('lodash/each');
-
-var TOOLTIP_WIDTH = 275;  //min-width + padding
+const TOOLTIP_WIDTH = 275;  //min-width + padding
 
 function init (majorPills, minorPills, statusPills, bgStatus, tooltip) {
 
-  var pluginBase: any = { };
-
-  pluginBase.forecastInfos = [];
-  pluginBase.forecastPoints = {};
+  const forecastInfos = [];
+  const forecastPoints = {};
 
   function findOrCreatePill (plugin) {
     var container = null;
@@ -51,7 +47,7 @@ function init (majorPills, minorPills, statusPills, bgStatus, tooltip) {
     return pill;
   }
 
-  pluginBase.updatePillText = function updatePillText (plugin, options) {
+  function updatePillText (plugin, options) {
 
     var pill = findOrCreatePill(plugin);
 
@@ -101,7 +97,7 @@ function init (majorPills, minorPills, statusPills, bgStatus, tooltip) {
     }
   };
 
-  pluginBase.addForecastPoints = function addForecastPoints (points, info) {
+  function addForecastPoints (points, info) {
     _each(points, function eachPoint (point) {
       point.type = 'forecast';
       point.info = info;
@@ -114,7 +110,13 @@ function init (majorPills, minorPills, statusPills, bgStatus, tooltip) {
     pluginBase.forecastPoints[info.type] = points;
   };
 
+  const pluginBase = {
+    forecastInfos,
+    forecastPoints,
+    updatePillText,
+    addForecastPoints
+  };
   return pluginBase;
 }
 
-module.exports = init;
+export default init;

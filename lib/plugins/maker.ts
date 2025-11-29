@@ -1,9 +1,6 @@
-'use strict';
-
-var _ = require('lodash');
-var async = require('async');
-var request = require('request');
-
+import _ from 'lodash';
+import async from 'async';
+import request from 'request';
 var times = require('../times');
 
 function init (env) {
@@ -14,11 +11,9 @@ function init (env) {
   var announcementKeys = (env.extendedSettings && env.extendedSettings.maker &&
     env.extendedSettings.maker.announcementKey && env.extendedSettings.maker.announcementKey.split(' ')) || keys;
 
-  var maker: any = { };
-
   var lastAllClear = 0;
 
-  maker.sendAllClear = function sendAllClear (notify, callback) {
+  function sendAllClear (notify, callback) {
     if (Date.now() - lastAllClear > times.mins(30).msecs) {
       lastAllClear = Date.now();
 
@@ -40,9 +35,9 @@ function init (env) {
     } else if (callback) {
       callback(null, {sent: false});
     }
-  };
+  }
 
-  maker.sendEvent = function sendEvent (event, callback) {
+  function sendEvent (event, callback) {
     if (!event || !event.name) {
       callback('No event name found');
     } else if (!event.level) {
@@ -57,10 +52,10 @@ function init (env) {
         }
       });
     }
-  };
+  }
 
   //exposed for testing
-  maker.valuesToQuery = function valuesToQuery (event) {
+  function valuesToQuery (event) {
     var query = '';
 
     for (var i = 1; i <= 3; i++) {
@@ -78,9 +73,9 @@ function init (env) {
     }
 
     return query;
-  };
+  }
 
-  maker.makeRequests = function makeRequests(event, callback) {
+  function makeRequests(event, callback) {
     function sendGeneric (callback) {
       maker.makeKeyRequests(event, 'ns-event', callback);
     }
@@ -95,17 +90,17 @@ function init (env) {
 
     //since maker events only filter on name, we are sending multiple events and different levels of granularity
     async.series([sendGeneric, sendByLevel, sendByLevelAndName], callback);
-  };
+  }
 
-  maker.makeKeyRequests = function makeKeyRequests(event, eventName, callback) {
+  function makeKeyRequests(event, eventName, callback) {
     var selectedKeys = event.isAnnouncement ? announcementKeys : keys;
 
     _.each(selectedKeys, function eachKey(key) {
       maker.makeKeyRequest(key, event, eventName, callback);
     });
-  };
+  }
 
-  maker.makeKeyRequest = function makeKeyRequest(key, event, eventName, callback) {
+  function makeKeyRequest(key, event, eventName, callback) {
     var url = 'https://maker.ifttt.com/trigger/' + eventName + '/with/key/' + key + maker.valuesToQuery(event);
     request
       .get(url)
@@ -116,6 +111,15 @@ function init (env) {
       .on('error', function (err) {
         callback(err);
       });
+  }
+
+  const maker = {
+    sendAllClear
+    , sendEvent
+    , valuesToQuery
+    , makeRequests
+    , makeKeyRequests
+    , makeKeyRequest
   };
 
   if (keys && keys.length > 0) {
@@ -126,4 +130,5 @@ function init (env) {
 
 }
 
-module.exports = init;
+export type MakerPlugin = ReturnType<typeof init>;
+export default init;

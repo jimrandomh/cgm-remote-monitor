@@ -1,49 +1,41 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
+const init = ((ctx: PluginCtx) => {
+  const moment = ctx.moment;
+  const translate = ctx.language.translate;
+  const levels = ctx.levels;
 
-function init(ctx) {
-    var moment = ctx.moment;
-    var translate = ctx.language.translate;
-    var levels = ctx.levels;
-    
-    var bage: any = {
-    name: 'bage'
-        , label: 'Pump Battery Age'
-        , pluginType: 'pill-minor'
-    };
-    
-    bage.getPrefs = function getPrefs(sbx) {
+    function getPrefs(sbx: PluginSbx) {
         return {
-        info: sbx.extendedSettings.info || 312
+            info: sbx.extendedSettings.info || 312
             , warn: sbx.extendedSettings.warn || 336
             , urgent: sbx.extendedSettings.urgent || 360
             , display: sbx.extendedSettings.display ? sbx.extendedSettings.display : 'days'
             , enableAlerts: sbx.extendedSettings.enableAlerts || false
         };
-    };
-    
-    bage.setProperties = function setProperties (sbx) {
+    }
+
+    function setProperties (sbx: PluginSbx) {
         sbx.offerProperty('bage', function setProp ( ) {
                           return bage.findLatestTimeChange(sbx);
                           });
-    };
-    
-    bage.checkNotifications = function checkNotifications(sbx) {
+    }
+
+    function checkNotifications(sbx: PluginSbx) {
         var batteryInfo = sbx.properties.bage;
         
         if (batteryInfo.notification) {
             var notification = _.extend({}, batteryInfo.notification, {
-                                        plugin: bage
-                                        , debug: {
-                                        age: batteryInfo.age
-                                        }
-                                        });
+                plugin: bage
+                , debug: {
+                    age: batteryInfo.age
+                }
+            });
             sbx.notifications.requestNotify(notification);
         }
-    };
-    
-    bage.findLatestTimeChange = function findLatestTimeChange(sbx) {
+    }
+
+    function findLatestTimeChange(sbx: PluginSbx) {
         
         var prefs = bage.getPrefs(sbx);
         
@@ -68,7 +60,7 @@ function init(ctx) {
                var days = a.diff(b,'days');
                var hours = a.diff(b,'hours') - days * 24;
                var age = a.diff(b,'hours');
-               
+
                if (!batteryInfo.found || (age >= 0 && age < batteryInfo.age)) {
                batteryInfo.found = true;
                batteryInfo.age = age;
@@ -77,10 +69,10 @@ function init(ctx) {
                batteryInfo.notes = treatment.notes;
                batteryInfo.minFractions = a.diff(b,'minutes') - age * 60;
                }
-               }
-               });
-        
-        
+            }
+            });
+
+
         batteryInfo.level = levels.NONE;
         
         var sound = 'incoming';
@@ -115,7 +107,7 @@ function init(ctx) {
         //allow for 20 minute period after a full hour during which we'll alert the user
         if (prefs.enableAlerts && sendNotification && batteryInfo.minFractions <= 20) {
             batteryInfo.notification = {
-            title: translate('Pump battery age %1 hours', { params: [batteryInfo.age] })
+                title: translate('Pump battery age %1 hours', { params: [batteryInfo.age] })
                 , message: message
                 , pushoverSound: sound
                 , level: batteryInfo.level
@@ -126,7 +118,7 @@ function init(ctx) {
         return batteryInfo;
     };
     
-    bage.updateVisualisation = function updateVisualisation (sbx) {
+    function updateVisualisation (sbx) {
         
         var batteryInfo = sbx.properties.bage;
         
@@ -135,7 +127,7 @@ function init(ctx) {
         if (!_.isEmpty(batteryInfo.notes)) {
             info.push({label: translate('Notes') + ':', value: batteryInfo.notes});
         }
-        
+
         var statusClass = null;
         if (batteryInfo.level === levels.URGENT) {
             statusClass = 'urgent';
@@ -144,13 +136,25 @@ function init(ctx) {
         }
         
         sbx.pluginBase.updatePillText(bage, {
-                                      value: batteryInfo.display
-                                      , label: translate('BAGE')
-                                      , info: info
-                                      , pillClass: statusClass
-                                      });
+            value: batteryInfo.display
+            , label: translate('BAGE')
+            , info: info
+            , pillClass: statusClass
+        });
+    }
+
+    const bage = {
+        name: 'bage'
+        , label: 'Pump Battery Age'
+        , pluginType: 'pill-minor'
+        , getPrefs
+        , setProperties
+        , checkNotifications
+        , findLatestTimeChange
+        , updateVisualisation
     };
     return bage;
-}
+}) satisfies PluginModuleInit;
 
-module.exports = init;
+export type BatteryAgePlugin = ReturnType<typeof init>;
+export default init;

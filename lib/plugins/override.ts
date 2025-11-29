@@ -1,14 +1,5 @@
-'use strict';
-
-function init() {
-  var override: any = {
-    name: 'override'
-    , label: 'Override'
-    , pluginType: 'pill-status'
-  };
-
-  override.isActive = function isActive(overrideStatus, sbx) {
-
+const init = ((_ctx: PluginCtx) => {
+  function isActive(overrideStatus, sbx: PluginSbx) {
     if (!overrideStatus) {
       return false;
     } else {
@@ -19,7 +10,7 @@ function init() {
 
   };
 
-  override.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation(sbx: PluginSbx) {
     var lastOverride = sbx.properties.loop.lastOverride;
     var info = [ ];
     var label = '';
@@ -56,12 +47,20 @@ function init() {
       , info: info
       , hide: !isActive
     });
+  }
 
+  const override = {
+    name: 'override'
+    , label: 'Override'
+    , pluginType: 'pill-status'
+    , isActive
+    , updateVisualisation
   };
 
   return override;
 
-}
+}) satisfies PluginModuleInit;
 
 
-module.exports = init;
+export type OverridePlugin = ReturnType<typeof init>;
+export default init;

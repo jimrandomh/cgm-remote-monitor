@@ -1,6 +1,7 @@
 'use strict';
 
 var _ = require('lodash');
+import timeagoPlugin from './plugins/timeago';
 
 var units = require('./units')();
 
@@ -8,7 +9,7 @@ function init(ctx) {
   var moment = ctx.moment;
   var settings = ctx.settings;
   var translate = ctx.language.translate;
-  var timeago = require('./plugins/timeago')(ctx);
+  var timeago = timeagoPlugin(ctx);
 
   var utils: any = { };
 
