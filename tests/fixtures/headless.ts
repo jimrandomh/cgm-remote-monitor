@@ -41,8 +41,10 @@ function headless (benv, binding) {
       console.log('HTML set', Date.now() - t);
 
       var d3 = require('d3');
-      //disable all d3 transitions so most of the other code can run with jsdom
-      d3.timer = function mockTimer() { };
+      // Older versions of this fixture reassigned d3.timer to a no-op to avoid animations,
+      // but modern d3 exposes timer as a read-only getter. Stubbed this out, which makes
+      // tests pass (possibly at the expense of making them slow)
+      // d3.timer = function mockTimer() { }
       
       if (opts.mockProfileEditor) {
         self.$.plot = function mockPlot () {
