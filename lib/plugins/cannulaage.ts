@@ -1,19 +1,11 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
-
-function init(ctx) {
+const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
   var levels = ctx.levels;
 
-  var cage: any = {
-    name: 'cage'
-    , label: 'Cannula Age'
-    , pluginType: 'pill-minor'
-  };
-
-  cage.getPrefs = function getPrefs (sbx) {
+  function getPrefs(sbx: PluginSbx) {
     // CAGE_INFO = 44 CAGE_WARN=48 CAGE_URGENT=70
     return {
       info: sbx.extendedSettings.info || 44
@@ -22,15 +14,15 @@ function init(ctx) {
       , display: sbx.extendedSettings.display ? sbx.extendedSettings.display : 'hours'
       , enableAlerts: sbx.extendedSettings.enableAlerts || false
     };
-  };
+  }
 
-  cage.setProperties = function setProperties (sbx) {
-    sbx.offerProperty('cage', function setProp ( ) {
+  function setProperties(sbx: PluginSbx) {
+    sbx.offerProperty('cage', function setProp () {
       return cage.findLatestTimeChange(sbx);
     });
-  };
+  }
 
-  cage.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications(sbx: PluginSbx) {
     var cannulaInfo = sbx.properties.cage;
 
     if (cannulaInfo.notification) {
@@ -42,13 +34,13 @@ function init(ctx) {
       });
       sbx.notifications.requestNotify(notification);
     }
-  };
+  }
 
-  cage.findLatestTimeChange = function findLatestTimeChange (sbx) {
+  function findLatestTimeChange(sbx: PluginSbx) {
 
-    var prefs = cage.getPrefs(sbx);
+    const prefs = getPrefs(sbx);
 
-    var cannulaInfo: any = {
+    const cannulaInfo: any = {
       found: false
       , age: 0
       , treatmentDate: null
@@ -124,9 +116,9 @@ function init(ctx) {
     }
 
     return cannulaInfo;
-  };
+  }
 
-  cage.updateVisualisation = function updateVisualisation (sbx) {
+  function updateVisualisation(sbx: PluginSbx) {
 
     var cannulaInfo = sbx.properties.cage;
 
@@ -136,7 +128,7 @@ function init(ctx) {
       info.push({label: translate('Notes') + ':', value: cannulaInfo.notes});
     }
 
-    var statusClass = null;
+    let statusClass: string | null = null;
     if (cannulaInfo.level === levels.URGENT) {
       statusClass = 'urgent';
     } else if (cannulaInfo.level === levels.WARN) {
@@ -149,9 +141,21 @@ function init(ctx) {
       , info: info
       , pillClass: statusClass
     });
+  }
+
+  const cage = {
+    name: 'cage'
+    , label: 'Cannula Age'
+    , pluginType: 'pill-minor'
+    , getPrefs
+    , setProperties
+    , checkNotifications
+    , findLatestTimeChange
+    , updateVisualisation
   };
   return cage;
-}
+}) satisfies PluginModuleInit
 
-module.exports = init;
+export type CannulaAgePlugin = ReturnType<typeof init>;
+export default init;
 

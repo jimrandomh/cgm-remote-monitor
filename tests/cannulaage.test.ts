@@ -1,4 +1,5 @@
 'use strict';
+import cannulaAge from '../lib/plugins/cannulaage';
 
 require('should');
 const helper = require('./inithelper')();
@@ -11,7 +12,7 @@ describe('cage', function ( ) {
   ctx.ddata = require('../lib/data/ddata')();
   ctx.notifications = require('../lib/notifications')(env, ctx);
   
-  var cage = require('../lib/plugins/cannulaage')(ctx);
+  var cage = cannulaAge(ctx);
   var sandbox = require('../lib/sandbox')(ctx);
   function prepareSandbox ( ) {
     var sbx = require('../lib/sandbox')().serverInit(env, ctx);

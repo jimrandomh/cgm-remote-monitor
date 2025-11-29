@@ -1,5 +1,6 @@
 'use strict';
 
+import cannulaAge from './cannulaage';
 var _find = require('lodash/find');
 var _each = require('lodash/each');
 var _filter = require('lodash/filter');
@@ -24,7 +25,7 @@ function init (ctx) {
 
   plugins.base = require('./pluginbase');
 
-  var clientDefaultPlugins = [
+  var clientDefaultPlugins: PluginModule[] = [
     require('./bgnow')(ctx)
     , require('./rawbg')(ctx)
     , require('./direction')(ctx)
@@ -41,7 +42,7 @@ function init (ctx) {
     , require('./loop')(ctx)
     , require('./override')(ctx)
     , require('./boluswizardpreview')(ctx)
-    , require('./cannulaage')(ctx)
+    , cannulaAge(ctx)
     , require('./sensorage')(ctx)
     , require('./insulinage')(ctx)
     , require('./batteryage')(ctx)
@@ -53,7 +54,7 @@ function init (ctx) {
     , require('./dbsize')(ctx)
   ];
 
-  var serverDefaultPlugins = [
+  var serverDefaultPlugins: PluginModule[] = [
     require('./bgnow')(ctx)
     , require('./rawbg')(ctx)
     , require('./direction')(ctx)
@@ -68,7 +69,7 @@ function init (ctx) {
     , require('./xdripjs')(ctx)
     , require('./loop')(ctx)
     , require('./boluswizardpreview')(ctx)
-    , require('./cannulaage')(ctx)
+    , cannulaAge(ctx)
     , require('./sensorage')(ctx)
     , require('./insulinage')(ctx)
     , require('./batteryage')(ctx)
