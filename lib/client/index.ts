@@ -15,6 +15,7 @@ var units = require('../units')();
 var levels = require('../levels');
 var times = require('../times');
 var receiveDData = require('./receiveddata');
+import pluginsInit from '../plugins/index';
 
 var brushing = false;
 
@@ -207,7 +208,7 @@ client.load = function load (serverSettings, callback) {
   client.translate = language.translate;
   client.language = language;
 
-  client.plugins = require('../plugins/')({
+  client.plugins = pluginsInit({
     settings: client.settings
     , extendedSettings: client.settings.extendedSettings
     , language: language

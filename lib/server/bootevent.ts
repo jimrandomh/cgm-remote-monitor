@@ -1,4 +1,6 @@
 'use strict';
+import pluginsInit from '../plugins';
+import alexaPlugin from '../plugins/alexa';
 
 const _ = require('lodash');
 const UPDATE_THROTTLE = 5000;
@@ -212,7 +214,7 @@ function boot (env, language) {
     ///////////////////////////////////////////////////
     // api and json object variables
     ///////////////////////////////////////////////////
-    ctx.plugins = require('../plugins')({
+    ctx.plugins = pluginsInit({
       settings: env.settings
       , language: ctx.language
       , levels: ctx.levels
@@ -245,7 +247,7 @@ function boot (env, language) {
     }
 
     if (env.settings.isEnabled('alexa')) {
-      ctx.alexa = require('../plugins/alexa')(env, ctx);
+      ctx.alexa = alexaPlugin(env, ctx);
     }
 
     if (env.settings.isEnabled('googlehome')) {

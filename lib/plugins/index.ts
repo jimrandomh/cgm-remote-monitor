@@ -1,31 +1,23 @@
-'use strict';
-
+import { callableObject } from "../moduleUtil";
+import _find from 'lodash/find';
+import _each from 'lodash/each';
+import _filter from 'lodash/filter';
+import _get from 'lodash/get';
+import _isArray from 'lodash/isArray';
+import _map from 'lodash/map';
 import cannulaAge from './cannulaage';
-var _find = require('lodash/find');
-var _each = require('lodash/each');
-var _filter = require('lodash/filter');
-var _get = require('lodash/get');
-var _isArray = require('lodash/isArray');
-var _map = require('lodash/map');
 
-function init (ctx) {
+function init (ctx: PluginCtx) {
 
-  var allPlugins = []
-    , enabledPlugins = [];
+  let allPlugins: any[] = []
+    , enabledPlugins: any[] = [];
 
-  function plugins (name?: string) {
-    if (name) {
-      return _find(allPlugins, {
-        name: name
-      });
-    } else {
-      return plugins;
-    }
+  function getByName (name: string) {
+    return _find(allPlugins, {
+      name: name
+    });
   }
-
-  plugins.base = require('./pluginbase');
-
-  var clientDefaultPlugins: PluginModule[] = [
+  const clientDefaultPlugins: PluginModule[] = [
     require('./bgnow')(ctx)
     , require('./rawbg')(ctx)
     , require('./direction')(ctx)
@@ -54,7 +46,7 @@ function init (ctx) {
     , require('./dbsize')(ctx)
   ];
 
-  var serverDefaultPlugins: PluginModule[] = [
+  const serverDefaultPlugins: PluginModule[] = [
     require('./bgnow')(ctx)
     , require('./rawbg')(ctx)
     , require('./direction')(ctx)
@@ -80,24 +72,24 @@ function init (ctx) {
     , require('./runtimestate')(ctx)
   ];
 
-  plugins.registerServerDefaults = function registerServerDefaults () {
+  function registerServerDefaults () {
     plugins.register(serverDefaultPlugins);
     return plugins;
   };
 
-  plugins.registerClientDefaults = function registerClientDefaults () {
+  function registerClientDefaults () {
     plugins.register(clientDefaultPlugins);
     return plugins;
   };
 
-  plugins.register = function register (all) {
+  function register (all) {
     _each(all, function eachPlugin (plugin) {
       allPlugins.push(plugin);
     });
 
     enabledPlugins = [];
 
-    var enable = _get(ctx, 'settings.enable');
+    const enable = _get(ctx, 'settings.enable');
 
     function isEnabled (plugin) {
       //TODO: unify client/server env/app
@@ -112,43 +104,43 @@ function init (ctx) {
     });
   };
 
-  plugins.isPluginEnabled = function isPluginEnabled (pluginName) {
-    var p = _find(enabledPlugins, 'name', pluginName);
+  function isPluginEnabled (pluginName) {
+    const p = _find(enabledPlugins, 'name', pluginName);
     return (p !== null);
   }
 
-  plugins.getPlugin = function getPlugin (pluginName) {
+  function getPlugin (pluginName) {
     return _find(enabledPlugins, 'name', pluginName);
   }
 
-  plugins.eachPlugin = function eachPlugin (f) {
+  function eachPlugin (f) {
     _each(allPlugins, f);
   };
 
-  plugins.eachEnabledPlugin = function eachEnabledPlugin (f) {
+  function eachEnabledPlugin (f) {
     _each(enabledPlugins, f);
   };
 
   //these plugins are either always on or have custom settings
-  plugins.specialPlugins = 'ar2 bgnow delta direction timeago upbat rawbg errorcodes profile bolus';
+  const specialPlugins = 'ar2 bgnow delta direction timeago upbat rawbg errorcodes profile bolus';
 
-  plugins.shownPlugins = function(sbx) {
+  function shownPlugins(sbx: PluginSbx) {
     return _filter(enabledPlugins, function filterPlugins (plugin) {
       return plugins.specialPlugins.indexOf(plugin.name) > -1 || (sbx && sbx.showPlugins && sbx.showPlugins.indexOf(plugin.name) > -1);
     });
   };
 
-  plugins.eachShownPlugins = function eachShownPlugins (sbx, f) {
+  function eachShownPlugins (sbx: PluginSbx, f) {
     _each(plugins.shownPlugins(sbx), f);
   };
 
-  plugins.hasShownType = function hasShownType (pluginType, sbx) {
+  function hasShownType (pluginType, sbx: PluginSbx) {
     return _find(plugins.shownPlugins(sbx), function findWithType (plugin) {
       return plugin.pluginType === pluginType;
     }) !== undefined;
   };
 
-  plugins.setProperties = function setProperties (sbx) {
+  function setProperties (sbx: PluginSbx) {
     plugins.eachEnabledPlugin(function eachPlugin (plugin) {
       if (plugin.setProperties) {
         try {
@@ -160,7 +152,7 @@ function init (ctx) {
     });
   };
 
-  plugins.checkNotifications = function checkNotifications (sbx) {
+  function checkNotifications (sbx: PluginSbx) {
     plugins.eachEnabledPlugin(function eachPlugin (plugin) {
       if (plugin.checkNotifications) {
         try {
@@ -172,7 +164,7 @@ function init (ctx) {
     });
   };
 
-  plugins.visualizeAlarm = function visualizeAlarm (sbx, alarm, alarmMessage) {
+  function visualizeAlarm (sbx: PluginSbx, alarm, alarmMessage) {
     plugins.eachShownPlugins(sbx, function eachPlugin (plugin) {
       if (plugin.visualizeAlarm) {
         try {
@@ -184,7 +176,7 @@ function init (ctx) {
     });
   };
 
-  plugins.updateVisualisations = function updateVisualisations (sbx) {
+  function updateVisualisations (sbx: PluginSbx) {
     plugins.eachShownPlugins(sbx, function eachPlugin (plugin) {
       if (plugin.updateVisualisation) {
         try {
@@ -196,11 +188,11 @@ function init (ctx) {
     });
   };
 
-  plugins.getAllEventTypes = function getAllEventTypes (sbx) {
-    var all = [];
+  function getAllEventTypes (sbx: PluginSbx) {
+    let all = [];
     plugins.eachEnabledPlugin(function eachPlugin (plugin) {
       if (plugin.getEventTypes) {
-        var eventTypes = plugin.getEventTypes(sbx.withExtendedSettings(plugin));
+        const eventTypes = plugin.getEventTypes(sbx.withExtendedSettings(plugin));
         if (_isArray(eventTypes)) {
           all = all.concat(eventTypes);
         }
@@ -210,14 +202,14 @@ function init (ctx) {
     return all;
   };
 
-  plugins.enabledPluginNames = function enabledPluginNames () {
+  function enabledPluginNames () {
     return _map(enabledPlugins, function mapped (plugin) {
       return plugin.name;
     }).join(' ');
   };
 
-  plugins.extendedClientSettings = function extendedClientSettings (allExtendedSettings) {
-    var clientSettings: any = {};
+  function extendedClientSettings (allExtendedSettings) {
+    const clientSettings: any = {};
     _each(clientDefaultPlugins, function eachClientPlugin (plugin) {
       clientSettings[plugin.name] = allExtendedSettings[plugin.name];
     });
@@ -228,8 +220,30 @@ function init (ctx) {
     return clientSettings;
   };
 
-  return plugins();
-
+  const pluginsModule = {
+    base: require('./pluginbase')
+    , registerServerDefaults
+    , registerClientDefaults
+    , register
+    , isPluginEnabled
+    , getPlugin
+    , eachPlugin
+    , eachEnabledPlugin
+    , specialPlugins
+    , shownPlugins
+    , eachShownPlugins
+    , hasShownType
+    , setProperties
+    , checkNotifications
+    , visualizeAlarm
+    , updateVisualisations
+    , getAllEventTypes
+    , enabledPluginNames
+    , extendedClientSettings
+  }
+  const plugins = callableObject(pluginsModule, getByName);
+  return plugins;
 }
 
-module.exports = init;
+export type Plugins = ReturnType<typeof init>;
+export default init;
