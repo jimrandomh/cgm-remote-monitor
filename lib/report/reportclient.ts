@@ -743,7 +743,7 @@ var init = function init () {
       $('#info > b').html('<b>' + translate('Loading profile range') + ' ...</b>');
 
       ($.when as any)(
-          loadProfilesRangeCore(dateFrom, dateTo, dayCount)
+          loadProfilesRangeCore(dateFrom, dateTo)
           , loadProfilesRangePrevious(dateFrom)
           , loadProfilesRangeNext(dateTo)
         )

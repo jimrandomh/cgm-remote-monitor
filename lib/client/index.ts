@@ -1,8 +1,10 @@
 'use strict';
 
 var _ = require('lodash');
-var $ = (global && global.$) || require('jquery');
-var d3 = (global && global.d3) || require('d3');
+var globalScope: any = typeof window !== 'undefined' ? window : global;
+var $: JQueryStatic = (globalScope && globalScope.$) || require('jquery');
+var d3 = (globalScope && globalScope.d3) || require('d3');
+var io = (globalScope && globalScope.io) || require('socket.io-client');
 var shiroTrie = require('shiro-trie');
 
 var Storages = require('js-storage');
@@ -17,8 +19,8 @@ var receiveDData = require('./receiveddata');
 var brushing = false;
 
 var browserSettings;
-var moment = window.moment;
-var timezones = moment.tz.names();
+var moment = (globalScope && globalScope.moment) || require('moment');
+var timezones = moment.tz ? moment.tz.names() : [];
 
 var client: any = {};
 
@@ -91,7 +93,12 @@ client.init = function init (callback) {
       client.settingsFailed = true;
 
       // detect browser language
-      var lang = Storages.localStorage.get('language') || (navigator.language || navigator.userLanguage).toLowerCase();
+      var navLang = 'en';
+      if (typeof navigator !== 'undefined') {
+        var navAny = navigator as Navigator & { userLanguage?: string };
+        navLang = (navAny.language || navAny.userLanguage || 'en').toLowerCase();
+      }
+      var lang = Storages.localStorage.get('language') || navLang;
       if (lang !== 'zh_cn' && lang !== 'zh-cn' && lang !== 'zh_tw' && lang !== 'zh-tw') {
         lang = lang.substring(0, 2);
       } else {
@@ -960,25 +967,25 @@ client.load = function load (serverSettings, callback) {
 
   (function watchVisibility () {
     // Set the name of the hidden property and the change event for visibility
-    var hidden, visibilityChange;
+    var hidden: string | undefined;
+    var visibilityChange: string | undefined;
     if (typeof document.hidden !== 'undefined') {
       hidden = 'hidden';
       visibilityChange = 'visibilitychange';
-    } else if (typeof document.mozHidden !== 'undefined') {
+    } else if (typeof (document as any).mozHidden !== 'undefined') {
       hidden = 'mozHidden';
       visibilityChange = 'mozvisibilitychange';
-    } else if (typeof document.msHidden !== 'undefined') {
+    } else if (typeof (document as any).msHidden !== 'undefined') {
       hidden = 'msHidden';
       visibilityChange = 'msvisibilitychange';
-    } else if (typeof document.webkitHidden !== 'undefined') {
+    } else if (typeof (document as any).webkitHidden !== 'undefined') {
       hidden = 'webkitHidden';
       visibilityChange = 'webkitvisibilitychange';
     }
 
     document.addEventListener(visibilityChange, function visibilityChanged () {
       var prevHidden = client.documentHidden;
-      /* eslint-disable-next-line security/detect-object-injection */ // verified false positive
-      client.documentHidden = document[hidden];
+      client.documentHidden = (document as any)[hidden];
 
       if (prevHidden && !client.documentHidden) {
         console.info('Document now visible, updating - ' + new Date());

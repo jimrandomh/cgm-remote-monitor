@@ -358,7 +358,7 @@ treatments.report = function report_treatments(datastorage, sorteddaystoshow, op
       );
     }
   });
-  $('#treatments-report').html(table);
+  $('#treatments-report').empty().append(table);
   $('.deleteTreatment').click(deleteTreatment);
   $('.editTreatment').click(editTreatment);
 };

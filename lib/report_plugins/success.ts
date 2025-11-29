@@ -65,13 +65,13 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
   if (firstDataPoint < 1390000000000) {
     firstDataPoint = 1390000000000;
   }
-  var quarters = Math.floor((Date.now() - firstDataPoint) / period);
+  var quarterCount = Math.floor((Date.now() - firstDataPoint) / period);
 
   var grid = $('#success-grid');
   grid.empty();
   var table = $('<table/>');
 
-  if (quarters === 0) {
+  if (quarterCount === 0) {
     // insufficent data
     grid.append('<p>' + translate('There is not sufficient data to run this report. Select more days.') + '</p>');
     return;
@@ -98,7 +98,7 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
     , upperQuartile: 0
     , average: 0
   };
-  quarters = dim(quarters).map(function(blank, n) {
+  var quarters = dim(quarterCount).map(function(_blank, n) {
     var starting = new Date(now - (n + 1) * period)
       , ending = new Date(now - n * period);
     return {
@@ -115,7 +115,7 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
       return record.sgv;
     });
     quarter.standardDeviation = ss.standard_deviation(bgValues);
-    quarter.average = bgValues.length > 0 ? (sum(bgValues) / bgValues.length) : 'N/A';
+    quarter.average = bgValues.length > 0 ? (sum(bgValues) / bgValues.length) : NaN;
     quarter.lowerQuartile = ss.quantile(bgValues, 0.25);
     quarter.upperQuartile = ss.quantile(bgValues, 0.75);
     quarter.numberLow = bgValues.filter(function(bg) {
@@ -195,7 +195,7 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
       }
       , {
         klass: lowComparison(quarter, averages, 'average')
-        , text: quarter.average.toFixed(1)
+        , text: isNaN(quarter.average) ? 'N/A' : quarter.average.toFixed(1)
       }
       , {
         klass: upperQuartileEvaluation(quarter, averages)

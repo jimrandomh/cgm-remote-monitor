@@ -912,17 +912,17 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
   if (daysToShow.length == 1) {
     // Disable and gray out timeShift if only a single day
     $("#rp_loopalyzertimeshift").prop('checked', false);
-    $("#rp_loopalyzertimeshift").attr("disabled", true);
-    $("#rp_loopalyzermincarbs").attr("disabled", true);
-    $("#rp_loopalyzert1").attr("disabled", true);
-    $("#rp_loopalyzert2").attr("disabled", true);
+    $("#rp_loopalyzertimeshift").prop("disabled", true);
+    $("#rp_loopalyzermincarbs").prop("disabled", true);
+    $("#rp_loopalyzert1").prop("disabled", true);
+    $("#rp_loopalyzert2").prop("disabled", true);
     $("#rp_loopalyzertimeshiftinput").css('color', 'gray');
   } else {
     // Enable and turn the timeShift black if multiple days
-    $("#rp_loopalyzertimeshift").removeAttr("disabled");
-    $("#rp_loopalyzermincarbs").removeAttr("disabled");
-    $("#rp_loopalyzert1").removeAttr("disabled");
-    $("#rp_loopalyzert2").removeAttr("disabled");
+    $("#rp_loopalyzertimeshift").prop("disabled", false);
+    $("#rp_loopalyzermincarbs").prop("disabled", false);
+    $("#rp_loopalyzert1").prop("disabled", false);
+    $("#rp_loopalyzert2").prop("disabled", false);
     $("#rp_loopalyzertimeshiftinput").css('color', 'black');
   }
   // Check if there is data in the profiles and render the profiles table if there is
@@ -959,9 +959,9 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
 
   // Check to see if we are doing timeShift or not
   if ($("#rp_loopalyzertimeshift").is(":checked") && daysToShow.length > 1) {
-    var mealMinCarbs = $("#rp_loopalyzermincarbs").val();
-    var t1 = $("#rp_loopalyzert1").val();
-    var t2 = $("#rp_loopalyzert2").val();
+    var mealMinCarbs = Number($("#rp_loopalyzermincarbs").val()) || 0;
+    var t1 = String($("#rp_loopalyzert1").val() || '');
+    var t2 = String($("#rp_loopalyzert2").val() || '');
 
     if (t2 > t1) {
       var h1 = t1.split(':')[0];
@@ -1122,7 +1122,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot($('#loopalyzer-basal'), chartBasalData, chartBasalOptions);
+  ($.plot as any)($('#loopalyzer-basal'), chartBasalData, chartBasalOptions);
 
   // Chart 2: Blood glucose
   markings = [];
@@ -1144,7 +1144,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , data: predictionsAvg
       , id: 'predictions'
       , color: predictionsColor
-      , points: { show: true, fill: true, radius: 0.75, fillColor: predictionsColor }
+      , points: ({ show: true, fill: true, radius: 0.75, fillColor: predictionsColor } as any)
       , lines: { show: false }
     });
   }
@@ -1163,7 +1163,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot($('#loopalyzer-bg'), chartBGData, chartBGOptions);
+  ($.plot as any)($('#loopalyzer-bg'), chartBGData, chartBGOptions);
 
   // Chart 3: Delta temp basals
   markings = [];
@@ -1192,7 +1192,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot($('#loopalyzer-tempbasal'), chartTempBasalData, chartTempBasalOptions);
+  ($.plot as any)($('#loopalyzer-tempbasal'), chartTempBasalData, chartTempBasalOptions);
 
   // Chart 4: IOB
   markings = [];
@@ -1228,7 +1228,7 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot('#loopalyzer-iob', chartIOBData, chartIOBOptions);
+  ($.plot as any)($('#loopalyzer-iob'), chartIOBData, chartIOBOptions);
 
   // Chart 5: COB
   markings = [];
@@ -1265,6 +1265,6 @@ loopalyzer.generateReport = function(datastorage, daysToShow, options) {
       , markings: markings
     }
   };
-  $.plot($('#loopalyzer-cob'), chartCOBData, chartCOBOptions);
+  ($.plot as any)($('#loopalyzer-cob'), chartCOBData, chartCOBOptions);
 
 };

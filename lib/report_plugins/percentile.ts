@@ -91,7 +91,7 @@ percentile.report = function report_percentile(datastorage, sorteddaystoshow, op
   var high = options.targetHigh;
   var low = options.targetLow;
   //dat50.forEach(function(x){console.log(x[0] + " - " + x[1])});
-  $.plot(
+  ($.plot as any)(
     $('#percentile-chart'), [{
       label: translate('Median'),
       data: dat50,

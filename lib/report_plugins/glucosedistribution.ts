@@ -469,7 +469,7 @@ glucosedistribution.report = function report_glucosedistribution (datastorage, s
   stabilitytable.appendTo(stability);
 
   setTimeout(function() {
-    $.plot(
+    ($.plot as any)(
       $('#glucosedistribution-overviewchart')
       , stats, {
         series: {

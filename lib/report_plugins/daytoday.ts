@@ -325,7 +325,7 @@ daytoday.report = function report_daytoday (datastorage, sorteddaystoshow, optio
 
       var treatmentsTimestamps = []; // Only timestamps for (carbs and bolus insulin) treatments will be captured in this array
       treatmentsTimestamps.push(dataRange[0]); // Create a fake timestamp at midnight so we can show predictions during night
-      for (var i in data.treatments) {
+      for (var i = 0; i < data.treatments.length; i++) {
         var treatment = data.treatments[i];
         if (undefined != treatment.carbs && null != treatment.carbs && treatment.carbs > 0) {
           if (treatment.timestamp)
@@ -343,18 +343,18 @@ daytoday.report = function report_daytoday (datastorage, sorteddaystoshow, optio
 
       var predictions = [];
       if (data && data.devicestatus) {
-        for (i = data.devicestatus.length - 1; i >= 0; i--) {
-          if (data.devicestatus[i].loop && data.devicestatus[i].loop.predicted) {
-            predictions.push(data.devicestatus[i].loop.predicted);
-          } else if (data.devicestatus[i].openaps && data.devicestatus[i].openaps.suggested && data.devicestatus[i].openaps.suggested.predBGs) {
+        for (var j = data.devicestatus.length - 1; j >= 0; j--) {
+          if (data.devicestatus[j].loop && data.devicestatus[j].loop.predicted) {
+            predictions.push(data.devicestatus[j].loop.predicted);
+          } else if (data.devicestatus[j].openaps && data.devicestatus[j].openaps.suggested && data.devicestatus[j].openaps.suggested.predBGs) {
             var entry: any = {};
-            entry.startDate = data.devicestatus[i].openaps.suggested.timestamp;
+            entry.startDate = data.devicestatus[j].openaps.suggested.timestamp;
             // For OpenAPS/AndroidAPS we fall back from COB if present, to UAM, then IOB
-            if (data.devicestatus[i].openaps.suggested.predBGs.COB) {
-              entry.values = data.devicestatus[i].openaps.suggested.predBGs.COB;
-            } else if (data.devicestatus[i].openaps.suggested.predBGs.UAM) {
-              entry.values = data.devicestatus[i].openaps.suggested.predBGs.UAM;
-            } else entry.values = data.devicestatus[i].openaps.suggested.predBGs.IOB;
+            if (data.devicestatus[j].openaps.suggested.predBGs.COB) {
+              entry.values = data.devicestatus[j].openaps.suggested.predBGs.COB;
+            } else if (data.devicestatus[j].openaps.suggested.predBGs.UAM) {
+              entry.values = data.devicestatus[j].openaps.suggested.predBGs.UAM;
+            } else entry.values = data.devicestatus[j].openaps.suggested.predBGs.IOB;
             predictions.push(entry);
           }
         }

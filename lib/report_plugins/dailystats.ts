@@ -136,7 +136,7 @@ dailystats.report = function report_dailystats (datastorage, sorteddaystoshow, o
         , data: Math.round(stats.highs * 1000 / daysRecords.length) / 10
       }
     ];
-    $.plot(
+    ($.plot as any)(
       $('#dailystat-chart-' + day.toString())
       , inrange, {
         series: {

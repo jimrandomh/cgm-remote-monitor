@@ -42,15 +42,21 @@ profiles.report = function report_profiles (datastorage) {
   for (var r = 0; r < profileRecords.length; r++) {
     databaseRecords.append('<option value="' + r + '">' + translate('Valid from:') + ' ' + new Date(profileRecords[r].startDate).toLocaleString() + '</option>');
   }
-  databaseRecords.unbind().bind('change', recordChange);
+  databaseRecords.off('change').on('change', function(event) {
+    recordChange(event);
+  });
 
   recordChange();
 
-  function recordChange (event?: Event) {
+  function recordChange (event?: JQuery.ChangeEvent) {
     if ($('#profiles-databaserecords option').length < 1)
       return;
-    var currentindex = databaseRecords.val();
-    var currentrecord = profileRecords[currentindex];
+    var currentIndexValue = databaseRecords.val();
+    var selectedIndex = Array.isArray(currentIndexValue) ? Number(currentIndexValue[0]) : Number(currentIndexValue);
+    if (isNaN(selectedIndex)) {
+      selectedIndex = 0;
+    }
+    var currentrecord = profileRecords[selectedIndex];
 
     var table = $('<table border="1">');
     var tr = $('<tr>');
