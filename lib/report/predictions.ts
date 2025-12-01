@@ -30,4 +30,4 @@ $(document).on('change', '#rp_optionspredicted', function() {
     predictions.reset();
 });
 
-module.exports = predictions;
+export default predictions;

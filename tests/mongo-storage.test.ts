@@ -1,10 +1,10 @@
-'use strict';
-
-var should = require('should');
-var assert = require('assert');
+import should from 'should';
+import assert from 'assert';
+import envModule from '../lib/server/env';
+import mongoStorage from '../lib/storage/mongo-storage';
 
 describe('mongo storage', function () {
-  var env = require('../lib/server/env')();
+  var env = envModule();
 
   before(function (done) {
     delete env.api_secret;
@@ -12,12 +12,12 @@ describe('mongo storage', function () {
   });
 
   it('The module should be OK.', function (done) {
-    should.exist(require('../lib/storage/mongo-storage'));
+    should.exist(mongoStorage);
     done();
   });
 
   it('After initializing the storage class it should re-use the open connection', function (done) {
-    var store = require('../lib/storage/mongo-storage');
+    var store = mongoStorage;
     store(env, function (err1, db1) {
       should.not.exist(err1);
 
@@ -35,7 +35,7 @@ describe('mongo storage', function () {
     should.not.exist(env.storageURI);
 
     (function () {
-      return require('../lib/storage/mongo-storage')(env, false, true);
+      return mongoStorage(env, false, true);
     }).should.throw('MongoDB connection string is missing. Please set MONGODB_URI environment variable');
 
     done();
@@ -46,7 +46,7 @@ describe('mongo storage', function () {
 
     (async function () {
       try {
-        let foo = await require('../lib/storage/mongo-storage')(env, false, true);
+        let foo = await mongoStorage(env, false, true);
         false.should.be.true();
       }
       catch (err) {

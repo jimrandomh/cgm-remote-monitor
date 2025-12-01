@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import async from 'async';
 import request from 'request';
-var times = require('../times');
+import times from '../times';
 
 function init (env) {
 

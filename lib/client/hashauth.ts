@@ -1,7 +1,5 @@
-'use strict';
-
-var crypto = require('crypto');
-var Storages = require('js-storage');
+import crypto from 'crypto';
+import Storages from 'js-storage';
 
 var hashauth: any = {
   initialized: false
@@ -263,4 +261,4 @@ hashauth.init = function init (client, $) {
   return hashauth;
 }
 
-module.exports = hashauth;
+export default hashauth;

@@ -1,6 +1,4 @@
-'use strict';
-
-function randomString (length, chars) {
+export function randomString (length, chars) {
   let mask = '';
   if (chars.indexOf('a') > -1) mask += 'abcdefghijklmnopqrstuvwxyz';
   if (chars.indexOf('A') > -1) mask += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -14,8 +12,3 @@ function randomString (length, chars) {
 
   return result;
 }
-
-
-module.exports = {
-  randomString
-};

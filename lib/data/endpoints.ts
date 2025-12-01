@@ -1,6 +1,5 @@
-'use strict';
-
-var moment = require('moment');
+import moment from 'moment';
+import express from 'express';
 
 function get_time_spec (spec) {
   return moment(spec).toDate();
@@ -50,9 +49,7 @@ function format_result (req, res, next) {
 function configure (app, ctx) {
   // default storage biased towards entries.
   // var entries = ctx.entries;
-  var express = require('express'),
-      api = express.Router( )
-    ;
+  var api = express.Router( );
 
   api.param('at', function (req, res, next, at) {
     req.at = get_time_spec(at);
@@ -72,4 +69,4 @@ function configure (app, ctx) {
 }
 
 // expose module
-module.exports = configure;
+export default configure;

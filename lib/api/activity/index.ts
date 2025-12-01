@@ -1,15 +1,13 @@
-'use strict';
-
-var _forEach = require('lodash/forEach');
-var _isNil = require('lodash/isNil');
-var _isArray = require('lodash/isArray');
+import _forEach from 'lodash/forEach';
+import _isNil from 'lodash/isNil';
+import _isArray from 'lodash/isArray';
 
 var consts = require('../../constants');
-var moment = require('moment');
+import moment from 'moment';
+import express from 'express';
 
 function configure(app, wares, ctx) {
-    var express = require('express')
-        , api = express.Router();
+    var api = express.Router();
 
     api.use(wares.compression());
     // text body types get handled as raw buffer stream
@@ -116,5 +114,5 @@ function configure(app, wares, ctx) {
     return api;
 }
 
-module.exports = configure;
+export default configure;
 

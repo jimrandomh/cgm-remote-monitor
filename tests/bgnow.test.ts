@@ -1,9 +1,12 @@
-'use strict';
-
-var should = require('should');
-var _ = require('lodash');
-const helper = require('./inithelper')();
+import should from 'should';
+import _ from 'lodash';
+import helperModule from './inithelper';
+const helper = helperModule();
 import bgnowPlugin from '../lib/plugins/bgnow';
+import sandboxModule from '../lib/sandbox';
+import levels from '../lib/levels';
+import languageModule from '../lib/language';
+const language = languageModule();
 
 var FIVE_MINS = 300000;
 var SIX_MINS = 360000;
@@ -13,7 +16,7 @@ describe('BG Now', function ( ) {
   const ctx = helper.ctx;
 
   var bgnow = bgnowPlugin(ctx);
-  var sandbox = require('../lib/sandbox')(ctx);
+  var sandbox = sandboxModule(ctx);
 
   var now = Date.now();
   var before = now - FIVE_MINS;
@@ -32,7 +35,7 @@ describe('BG Now', function ( ) {
       , language
       }
       , language
-      , levels: require('../lib/levels')
+      , levels: levels
     };
    
     var data = {sgvs: [{mills: before, mgdl: 100}, {mills: now, mgdl: 105}]};
@@ -67,7 +70,7 @@ describe('BG Now', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: language
       , moment: helper.ctx.moment
     };
 
@@ -90,7 +93,7 @@ describe('BG Now', function ( ) {
         units: 'mmol'
       }
       , pluginBase: {}
-      , language: require('../lib/language')()
+      , language: languageModule()
       , moment: helper.ctx.moment
     };
 
@@ -136,7 +139,7 @@ describe('BG Now', function ( ) {
         units: 'mmol'
       }
       , pluginBase: {}
-      , language: require('../lib/language')()
+      , language: languageModule()
       , moment: helper.ctx.moment
     };
 
@@ -183,7 +186,7 @@ describe('BG Now', function ( ) {
         units: 'mmol'
       }
       , pluginBase: {}
-      , language: require('../lib/language')()
+      , language: languageModule()
       , moment: helper.ctx.moment
     };
 

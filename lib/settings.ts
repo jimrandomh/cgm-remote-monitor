@@ -1,7 +1,5 @@
-'use strict';
-
-var _ = require('lodash');
-var constants = require('./constants.json');
+import _ from 'lodash';
+var constants = require('./constants');
 
 function init () {
 
@@ -415,4 +413,4 @@ function init () {
 
 }
 
-module.exports = init;
+export default init;

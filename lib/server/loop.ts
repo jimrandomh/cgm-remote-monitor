@@ -1,6 +1,6 @@
 //'use strict';
 
-const apn = require('@parse/node-apn');
+import apn from '@parse/node-apn';
 
 function init (env, ctx) {
 
@@ -165,4 +165,4 @@ function init (env, ctx) {
   return loop();
 }
 
-module.exports = init;
+export default init;

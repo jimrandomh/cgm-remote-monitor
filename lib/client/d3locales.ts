@@ -1,5 +1,3 @@
-'use strict';
-
 // https://github.com/mbostock/d3/wiki/Localization
 // https://github.com/mbostock/d3/wiki/Time-Formatting#format
 // some are in node_modules/d3/src/locale
@@ -245,4 +243,4 @@ d3locales.locale = function locale (language) {
   return d3locales[loc];
 };
 
-module.exports = d3locales;
+export default d3locales;

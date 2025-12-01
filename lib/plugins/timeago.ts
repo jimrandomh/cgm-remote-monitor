@@ -1,4 +1,4 @@
-var times = require('../times');
+import times from '../times';
 var lastChecked = new Date();
 var lastRecoveryTimeFromSuspend = new Date("1900-01-01");
 

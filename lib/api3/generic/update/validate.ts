@@ -1,8 +1,5 @@
-'use strict';
-
 const apiConst = require('../../const.json')
-  , opTools = require('../../shared/operationTools')
-  ;
+import * as opTools from '../../shared/operationTools'
 
 
 /**
@@ -45,4 +42,4 @@ function validate (opCtx, doc, storageDoc, options) {
   return opTools.validateCommon(doc, res, { isPatching });
 }
 
-module.exports = validate;
+export default validate;

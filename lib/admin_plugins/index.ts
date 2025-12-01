@@ -1,4 +1,11 @@
-'use strict';
+import _find from 'lodash/find';
+import _each from 'lodash/each';
+import subjectsPlugin from './subjects';
+import rolesPlugin from './roles';
+import cleanstatusdbPlugin from './cleanstatusdb';
+import cleantreatmentsdbPlugin from './cleantreatmentsdb';
+import cleanentriesdbPlugin from './cleanentriesdb';
+import futureitemsPlugin from './futureitems';
 
 declare global {
   type AdminPlugin = {
@@ -9,17 +16,14 @@ declare global {
   }
 }
 
-var _find = require('lodash/find');
-var _each = require('lodash/each');
-
 function init(ctx) {
-    var allPlugins = [
-        require('./subjects')(ctx)
-      , require('./roles')(ctx)
-      , require('./cleanstatusdb')(ctx)
-      , require('./cleantreatmentsdb')(ctx)
-      , require('./cleanentriesdb')(ctx)
-      , require('./futureitems')(ctx)
+    const allPlugins = [
+        subjectsPlugin(ctx)
+      , rolesPlugin(ctx)
+      , cleanstatusdbPlugin(ctx)
+      , cleantreatmentsdbPlugin(ctx)
+      , cleanentriesdbPlugin(ctx)
+      , futureitemsPlugin(ctx)
     ];
 
   function plugins(name?: string) {
@@ -95,4 +99,4 @@ function init(ctx) {
 
 }
 
-module.exports = init;
+export default init;

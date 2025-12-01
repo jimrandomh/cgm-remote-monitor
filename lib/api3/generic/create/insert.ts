@@ -1,12 +1,9 @@
-'use strict';
+import * as security from '../../security';
+import validate from './validate';
+import path from 'path';
+import * as opTools from '../../shared/operationTools';
 
 const apiConst = require('../../const.json')
-  , security = require('../../security')
-  , validate = require('./validate')
-  , path = require('path')
-  , opTools = require('../../shared/operationTools')
-  ;
-
 /**
  * Insert new document into the collection
  * @param {Object} opCtx
@@ -50,4 +47,4 @@ async function insert (opCtx, doc) {
 }
 
 
-module.exports = insert;
+export default insert;

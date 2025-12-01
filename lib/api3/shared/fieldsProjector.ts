@@ -1,12 +1,10 @@
-'use strict';
-
-const _each = require('lodash/each');
+import _each from 'lodash/each';
 
 /**
   * Decoder of 'fields' parameter providing storage projections
   * @param {string} fieldsString - fields parameter from user
   */
-function FieldsProjector (fieldsString) {
+export default function FieldsProjector (fieldsString) {
   
   const self = this
     , exclude = [];
@@ -78,5 +76,3 @@ function FieldsProjector (fieldsString) {
     }
   };
 }
-
-module.exports = FieldsProjector;

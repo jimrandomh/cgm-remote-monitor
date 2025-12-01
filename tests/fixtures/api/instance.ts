@@ -1,12 +1,15 @@
-'use strict';
-
-const fs = require('fs')
-  , path = require('path')
-  , language = require('../../../lib/language')()
-  , apiRoot = require('../../../lib/api/root')
-  , http = require('http')
-  , https = require('https')
-  ;
+import envModule from '../../../lib/server/env';
+import languageModule from '../../../lib/language';
+const language = languageModule()
+import fs from 'fs';
+import path from 'path';
+import apiRoot from '../../../lib/api/root';
+import http from 'http';
+import https from 'https';
+import middlewareModule from '../../../lib/middleware';
+import express from 'express';
+import bootEventModule from '../../../lib/server/bootevent';
+import ddataModule from '../../../lib/data/ddata';
 
 function configure () {
   const self: any = { };
@@ -22,7 +25,7 @@ function configure () {
     process.env.API_SECRET = apiSecret;
 
     process.env.HOSTNAME = 'localhost';
-    const env = require('../../../lib/server/env')();
+    const env = envModule();
 
     if (useHttps) {
       env.ssl = {
@@ -57,13 +60,13 @@ function configure () {
 
         instance.env = self.prepareEnv({ apiSecret, useHttps, authDefaultRoles, enable });
 
-        self.wares = require('../../../lib/middleware/')(instance.env);
-        instance.app = require('express')();
+        self.wares = middlewareModule(instance.env);
+        instance.app = express();
         instance.app.enable('api');
 
-        require('../../../lib/server/bootevent')(instance.env, language).boot(function booted (ctx) {
+        bootEventModule(instance.env, language).boot(function booted (ctx) {
           instance.ctx = ctx;
-          instance.ctx.ddata = require('../../../lib/data/ddata')();
+          instance.ctx.ddata = ddataModule();
           instance.ctx.apiRootApp = apiRoot(instance.env, ctx);
 
           instance.app.use('/api', instance.ctx.apiRootApp);
@@ -95,4 +98,5 @@ function configure () {
   return self;
 }
 
-module.exports = configure();
+const configuredInstance = configure();
+export default configuredInstance;

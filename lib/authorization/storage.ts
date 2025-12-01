@@ -1,11 +1,9 @@
-'use strict';
+import _ from 'lodash';
+import crypto from 'crypto';
+import shiroTrie from 'shiro-trie';
+import { ObjectID } from 'mongodb';
 
-var _ = require('lodash');
-var crypto = require('crypto');
-var shiroTrie = require('shiro-trie');
-var ObjectID = require('mongodb').ObjectID;
-
-var find_options = require('../server/query');
+import find_options from '../server/query';
 
 function init (env, ctx) {
   var storage: any = { };
@@ -260,4 +258,4 @@ function init (env, ctx) {
 
 }
 
-module.exports = init;
+export default init;

@@ -1,4 +1,5 @@
-const should = require('should');
+import should from 'should';
+
 const defaultValues = {
     insulin: true,
     carbs: true,

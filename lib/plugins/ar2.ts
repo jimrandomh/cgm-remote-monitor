@@ -1,5 +1,5 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
 
 var BG_REF = 140; //Central tendency
 var BG_MIN = 36; //Not 39, but why?

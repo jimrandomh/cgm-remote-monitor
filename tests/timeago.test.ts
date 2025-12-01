@@ -1,25 +1,31 @@
 import should from 'should';
-var levels = require('../lib/levels');
-var times = require('../lib/times');
+import levels from '../lib/levels';
+import times from '../lib/times';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import languageModule from '../lib/language';
+import settingsModule from '../lib/settings';
 import timeagoPlugin from '../lib/plugins/timeago';
+import envModule from '../lib/server/env';
+import sandboxModule from '../lib/sandbox';
 
 describe('timeago', function() {
   var ctx: any = {};
   ctx.levels = levels;
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
-  ctx.language = require('../lib/language')();
-  ctx.settings = require('../lib/settings')();
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
+  ctx.language = languageModule();
+  ctx.settings = settingsModule();
   ctx.settings.heartbeat = 0.5; // short heartbeat to speedup tests
 
   var timeago = timeagoPlugin(ctx);
 
-  var env = require('../lib/server/env')();
+  var env = envModule();
 
   function freshSBX () {
     //set extendedSettings right before calling withExtendedSettings, there's some strange test interference here
     env.extendedSettings = { timeago: { enableAlerts: true } };
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx).withExtendedSettings(timeago);
+    var sbx = sandboxModule().serverInit(env, ctx).withExtendedSettings(timeago);
     return sbx;
   }
 

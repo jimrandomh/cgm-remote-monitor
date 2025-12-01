@@ -1,9 +1,9 @@
-'use strict';
-
-var _ = require('lodash');
-
-var sandbox = require('../sandbox')();
-var units = require('../units')();
+import _ from 'lodash';
+import sandboxModule from '../sandbox';
+import unitsModule from '../units';
+import middlewareModule from '../middleware';
+var sandbox = sandboxModule();
+var units = unitsModule();
 
 var DIRECTIONS = {
   NONE: 0
@@ -169,7 +169,7 @@ function pebble (req, res) {
 }
 
 function configure (env, ctx) {
-  var wares = require('../middleware/')(env);
+  var wares = middlewareModule(env);
   function middle (req, res, next) {
     req.env = env;
     req.ctx = ctx;
@@ -186,4 +186,4 @@ function configure (env, ctx) {
 
 configure.pebble = pebble;
 
-module.exports = configure;
+export default configure;

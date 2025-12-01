@@ -1,19 +1,21 @@
-'use strict';
-
-const _ = require('lodash');
-const should = require('should');
+import _ from 'lodash';
+import should from 'should';
 import openapsPlugin from '../lib/plugins/openaps';
-
-const helper = require('./inithelper')();
+import helperModule from './inithelper';
+const helper = helperModule();
+import envModule from '../lib/server/env';
+import sandboxModule from '../lib/sandbox';
+import notificationsModule from '../lib/notifications';
+import languageModule from '../lib/language';
 
 var top_ctx = helper.getctx();
 top_ctx.language.set('en');
 const language = top_ctx.language;
 const levels = top_ctx.levels;
 
-var env = require('../lib/server/env')();
+var env = envModule();
 var openaps = openapsPlugin(top_ctx);
-var sandbox = require('../lib/sandbox')(top_ctx);
+var sandbox = sandboxModule(top_ctx);
 
 var statuses = [{
   created_at: '2015-12-05T19:05:00.000Z',
@@ -303,7 +305,7 @@ describe('openaps', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -312,7 +314,7 @@ describe('openaps', function ( ) {
 
     var notStatuses = _.cloneDeep(statuses);
     notStatuses[0].openaps.enacted.recieved = false;
-    var sbx = require('../lib/sandbox')().clientInit(ctx, now, {devicestatus: notStatuses});
+    var sbx = sandboxModule().clientInit(ctx, now, {devicestatus: notStatuses});
 
     sbx.offerProperty = function mockedOfferProperty (name, setter) {
       name.should.equal('openaps');
@@ -332,7 +334,7 @@ describe('openaps', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
     };
 
@@ -354,7 +356,7 @@ describe('openaps', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
    };
 
@@ -378,7 +380,7 @@ describe('openaps', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
     };
 

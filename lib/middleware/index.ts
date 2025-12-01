@@ -1,14 +1,18 @@
-'use strict';
+import sendJSONStatus from './send-json-status';
+import bodyParser from 'body-parser';
+import compression from 'compression';
+import obscureDeviceProvenance from './obscure-provenance';
+import expressExtensionToAccept from './express-extension-to-accept';
 
 var wares = {
-  sendJSONStatus : require('./send-json-status'),
-  bodyParser : require('body-parser'),
-  compression : require('compression'),
-  obscureDeviceProvenance: require('./obscure-provenance')
+  sendJSONStatus : sendJSONStatus,
+  bodyParser : bodyParser,
+  compression : compression,
+  obscureDeviceProvenance: obscureDeviceProvenance
 };
 
 function extensions (list) {
-  return require('./express-extension-to-accept')(list);
+  return expressExtensionToAccept(list);
 }
 
 function configure (env) {
@@ -33,4 +37,4 @@ function configure (env) {
 }
 
 configure.wares = wares;
-module.exports = configure;
+export default configure;

@@ -1,16 +1,14 @@
-'use strict';
-
-const _forEach = require('lodash/forEach');
-const _isNil = require('lodash/isNil');
-const _isArray = require('lodash/isArray');
-const _take = require('lodash/take');
+import _forEach from 'lodash/forEach';
+import _isNil from 'lodash/isNil';
+import _isArray from 'lodash/isArray';
+import _take from 'lodash/take';
 
 const constants = require('../../constants');
-const moment = require('moment');
+import moment from 'moment';
+import express from 'express';
 
 function configure (app, wares, ctx, env) {
-  var express = require('express')
-    , api = express.Router();
+  var api = express.Router();
 
   api.use(wares.compression());
 
@@ -212,4 +210,4 @@ function configure (app, wares, ctx, env) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

@@ -1,12 +1,10 @@
-'use strict';
-
-const request = require('supertest');
+import request from 'supertest';
+import instance from './fixtures/api3/instance';
 require('should');
 
 describe('Basic REST API3', function() {
   const self: any = this
     , testConst = require('./fixtures/api3/const.json')
-    , instance = require('./fixtures/api3/instance')
     ;
 
   this.timeout(15000);

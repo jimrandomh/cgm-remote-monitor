@@ -1,8 +1,6 @@
-'use strict';
-
-var _ = require('lodash');
-var times = require('../times');
-var d3locales = require('./d3locales');
+import _ from 'lodash';
+import times from '../times';
+import d3locales from './d3locales';
 var scrolling = false
   , scrollNow = 0
   , scrollBrushExtent = null
@@ -746,4 +744,4 @@ function init (client, d3, $) {
   return chart;
 }
 
-module.exports = init;
+export default init;

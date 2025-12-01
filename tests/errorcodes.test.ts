@@ -1,16 +1,21 @@
 import _ from 'lodash';
-var should = require('should');
-var levels = require('../lib/levels');
+import should from 'should';
 import errorcodesPlugin from '../lib/plugins/errorcodes';
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import languageModule from '../lib/language';
+import levels from '../lib/levels';
+import sandboxModule from '../lib/sandbox';
 
 describe('errorcodes', function ( ) {
 
   var now = Date.now();
-  var env = require('../lib/server/env')();
+  var env = envModule();
   var ctx: any = {};
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
-  ctx.language = require('../lib/language')();
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
+  ctx.language = languageModule();
   ctx.levels = levels;
 
   var errorcodes = errorcodesPlugin(ctx);
@@ -19,7 +24,7 @@ describe('errorcodes', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mgdl: 100, mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     errorcodes.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm('CGM Error Code'));
 
@@ -30,7 +35,7 @@ describe('errorcodes', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mgdl: 10, mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     errorcodes.checkNotifications(sbx);
     ctx.notifications.findHighestAlarm('CGM Error Code').level.should.equal(levels.URGENT);
 
@@ -41,7 +46,7 @@ describe('errorcodes', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mgdl: 9, mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     errorcodes.checkNotifications(sbx);
     var findHighestAlarm = ctx.notifications.findHighestAlarm('CGM Error Code');
     findHighestAlarm.level.should.equal(levels.URGENT);
@@ -54,7 +59,7 @@ describe('errorcodes', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mgdl: 5, mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     errorcodes.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm('CGM Error Code'));
     var info = _.first(ctx.notifications.findUnSnoozeable());
@@ -70,7 +75,7 @@ describe('errorcodes', function ( ) {
       ctx.notifications.initRequests();
       ctx.ddata.sgvs = [{mgdl: i, mills: now}];
 
-      var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+      var sbx = sandboxModule().serverInit(env, ctx);
       errorcodes.checkNotifications(sbx);
       should.not.exist(ctx.notifications.findHighestAlarm('CGM Error Code'));
       _.first(ctx.notifications.findUnSnoozeable()).level.should.be.lessThan(levels.WARN);

@@ -1,6 +1,4 @@
-'use strict';
-
-var browserSettings = require('./browser-settings');
+import browserSettings from './browser-settings';
 var client: any = {};
 var latestProperties: any = {};
 
@@ -211,4 +209,4 @@ client.init = function init () {
   setInterval(updateClock, 1000);
 };
 
-module.exports = client;
+export default client;

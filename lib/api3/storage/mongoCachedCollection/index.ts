@@ -1,6 +1,4 @@
-'use strict';
-
-const _ = require('lodash')
+import _ from 'lodash'
 
 /**
  * Storage implementation which wraps mongo baseStorage with caching
@@ -144,4 +142,4 @@ function MongoCachedCollection (ctx, env, colName, baseStorage) {
   }
 }
 
-module.exports = MongoCachedCollection;
+export default MongoCachedCollection;

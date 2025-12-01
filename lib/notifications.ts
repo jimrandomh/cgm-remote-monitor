@@ -1,6 +1,4 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var THIRTY_MINUTES = 30 * 60 * 1000;
 var DEFAULT_GROUPS = ['default'];
 
@@ -273,4 +271,4 @@ function init (env, ctx) {
   return notifications();
 }
 
-module.exports = init;
+export default init;

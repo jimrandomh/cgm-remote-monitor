@@ -1,4 +1,6 @@
-'use strict';
+import * as utils from './utils';
+import * as find from './find';
+import * as modify from './modify';
 
 /**
  * Storage implementation using mongoDB
@@ -8,11 +10,7 @@
  */
 function MongoCollection (ctx, env, colName) {
 
-  const self = this
-    , utils = require('./utils')
-    , find = require('./find')
-    , modify = require('./modify')
-    ;
+  const self = this;
 
   self.colName = colName;
 
@@ -87,4 +85,4 @@ function MongoCollection (ctx, env, colName) {
   }
 }
 
-module.exports = MongoCollection;
+export default MongoCollection;

@@ -1,30 +1,33 @@
 /* eslint require-atomic-updates: 0 */
-'use strict';
-
-const request = require('supertest');
-var language = require('../lib/language')();
+import request from 'supertest';
+import languageModule from '../lib/language';
+const language = languageModule();
+import jwt from 'jsonwebtoken';
+import api from '../lib/api';
+import envModule from '../lib/server/env';
+import middlewareModule from '../lib/middleware';
+import bootEventModule from '../lib/server/bootevent';
+import express from 'express';
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
 require('should');
-const jwt = require('jsonwebtoken');
 
 describe('Security of REST API V1', function() {
   const self: any = this
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject');
 
   this.timeout(30000);
 
   var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
 
   before(function(done) {
-    var api = require('../lib/api/');
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    self.env = require('../lib/server/env')();
+    self.env = envModule();
     self.env.settings.authDefaultRoles = 'denied';
-    this.wares = require('../lib/middleware/')(self.env);
-    self.app = require('express')();
+    this.wares = middlewareModule(self.env);
+    self.app = express();
     self.app.enable('api');
-    require('../lib/server/bootevent')(self.env, language).boot(async function booted (ctx) {
+    bootEventModule(self.env, language).boot(async function booted (ctx) {
       self.app.use('/api/v1', api(self.env, ctx));
       self.app.use('/api/v2/authorization', ctx.authorization.endpoints);
       let authResult = await authSubject(ctx.authorization.storage);

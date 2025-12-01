@@ -1,6 +1,16 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
+import utilsModule from '../utils';
+import daytodayPlugin from './daytoday';
+import weektoweekPlugin from './weektoweek';
+import dailystatsPlugin from './dailystats';
+import glucosedistributionPlugin from './glucosedistribution';
+import hourlystatsPlugin from './hourlystats';
+import percentilePlugin from './percentile';
+import successPlugin from './success';
+import calibrationsPlugin from './calibrations';
+import treatmentsPlugin from './treatments';
+import profilesPlugin from './profiles';
+import loopalyzerPlugin from './loopalyzer';
 
 function init(ctx) {
   var consts: any = {
@@ -10,17 +20,17 @@ function init(ctx) {
       , ORDER_NEWESTONTOP: 1
       }
     , allPlugins = [
-        require('./daytoday')(ctx)
-      , require('./weektoweek')(ctx)
-      , require('./dailystats')(ctx)
-      , require('./glucosedistribution')(ctx)
-      , require('./hourlystats')(ctx)
-      , require('./percentile')(ctx)
-      , require('./success')(ctx)
-      , require('./calibrations')(ctx)
-      , require('./treatments')(ctx)
-      , require('./profiles')(ctx)
-      , require('./loopalyzer')(ctx)
+        daytodayPlugin(ctx)
+      , weektoweekPlugin(ctx)
+      , dailystatsPlugin(ctx)
+      , glucosedistributionPlugin(ctx)
+      , hourlystatsPlugin(ctx)
+      , percentilePlugin(ctx)
+      , successPlugin(ctx)
+      , calibrationsPlugin(ctx)
+      , treatmentsPlugin(ctx)
+      , profilesPlugin(ctx)
+      , loopalyzerPlugin(ctx)
     ];
 
   consts.scaleYFromSettings = function scaleYFromSettings (client) {
@@ -41,7 +51,7 @@ function init(ctx) {
 
   plugins.consts = consts;
 
-  plugins.utils = require('./utils')({
+  plugins.utils = utilsModule({
     //TODO: refactor so all this happens after init somehow
     //  until then use some defaults so things don't blow up
     language: ctx.language
@@ -76,4 +86,4 @@ function init(ctx) {
 
 }
 
-module.exports = init;
+export default init;

@@ -1,5 +1,3 @@
-'use strict';
-
 var _ = window._;
 var moment = window.moment;
 
@@ -13,7 +11,7 @@ function init() {
   return treatments;
 }
 
-module.exports = init;
+export default init;
 
 treatments.html = function html(client) {
   var translate = client.translate;

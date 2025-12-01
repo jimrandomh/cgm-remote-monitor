@@ -1,7 +1,4 @@
-'use strict';
-
-const updateValidate = require('../update/validate')
-  ;
+import updateValidate from '../update/validate';
 
 
 /**
@@ -16,4 +13,4 @@ function validate (opCtx, doc, storageDoc) {
   return updateValidate(opCtx, doc, storageDoc, { isPatching: true });
 }
 
-module.exports = validate;
+export default validate;

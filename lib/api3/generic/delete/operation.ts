@@ -1,9 +1,7 @@
-'use strict';
+import * as security from '../../security';
+import * as opTools from '../../shared/operationTools';
 
 const apiConst = require('../../const.json')
-  , security = require('../../security')
-  , opTools = require('../../shared/operationTools')
-  ;
 
 /**
  * DELETE: Deletes a document from the collection
@@ -119,4 +117,4 @@ function deleteOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = deleteOperation;
+export default deleteOperation;

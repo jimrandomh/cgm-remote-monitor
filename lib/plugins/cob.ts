@@ -1,5 +1,5 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
 import iobPlugin from './iob';
 
 const init = ((ctx: PluginCtx) => {

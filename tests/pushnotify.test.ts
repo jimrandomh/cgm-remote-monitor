@@ -1,16 +1,17 @@
-'use strict';
-
-var should = require('should');
-var levels = require('../lib/levels');
+import should from 'should';
+import levels from '../lib/levels';
+import envModule from '../lib/server/env';
+import notificationsModule from '../lib/notifications';
+import pushnotifyModule from '../lib/server/pushnotify';
 
 describe('pushnotify', function ( ) {
 
   it('send a pushover alarm, but only 1 time', function (done) {
-    var env = require('../lib/server/env')();
+    var env = envModule();
     var ctx: any = {};
 
     ctx.levels = levels;
-    ctx.notifications = require('../lib/notifications')(env, ctx);
+    ctx.notifications = notificationsModule(env, ctx);
 
     var notify = {
       title: 'Warning, this is a test!'
@@ -30,7 +31,7 @@ describe('pushnotify', function ( ) {
         }
     };
 
-    ctx.pushnotify = require('../lib/server/pushnotify')(env, ctx);
+    ctx.pushnotify = pushnotifyModule(env, ctx);
 
     ctx.pushnotify.emitNotification(notify);
 
@@ -40,10 +41,10 @@ describe('pushnotify', function ( ) {
   });
 
   it('send a pushover notification, but only 1 time', function (done) {
-    var env = require('../lib/server/env')();
+    var env = envModule();
     var ctx: any = {};
     ctx.levels = levels;
-    ctx.notifications = require('../lib/notifications')(env, ctx);
+    ctx.notifications = notificationsModule(env, ctx);
 
     var notify = {
       title: 'Sent from a test'
@@ -62,7 +63,7 @@ describe('pushnotify', function ( ) {
         }
     };
 
-    ctx.pushnotify = require('../lib/server/pushnotify')(env, ctx);
+    ctx.pushnotify = pushnotifyModule(env, ctx);
 
     ctx.pushnotify.emitNotification(notify);
 
@@ -72,11 +73,11 @@ describe('pushnotify', function ( ) {
   });
 
   it('send a pushover alarm, and then cancel', function (done) {
-    var env = require('../lib/server/env')();
+    var env = envModule();
     var ctx: any = {};
     ctx.levels = levels;
 
-    ctx.notifications = require('../lib/notifications')(env, ctx);
+    ctx.notifications = notificationsModule(env, ctx);
 
     var notify = {
       title: 'Warning, this is a test!'
@@ -99,7 +100,7 @@ describe('pushnotify', function ( ) {
       }
     };
 
-    ctx.pushnotify = require('../lib/server/pushnotify')(env, ctx);
+    ctx.pushnotify = pushnotifyModule(env, ctx);
 
     //first send the warning
     ctx.pushnotify.emitNotification(notify);

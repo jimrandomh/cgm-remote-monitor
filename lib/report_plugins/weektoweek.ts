@@ -1,6 +1,4 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var moment = window.moment;
 var d3 = (global && global.d3) || require('d3');
 
@@ -323,4 +321,4 @@ function init (ctx) {
   return weektoweek;
 }
 
-module.exports = init;
+export default init;

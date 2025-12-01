@@ -1,10 +1,8 @@
-'use strict';
-
 var consts = require('../constants');
+import express from 'express';
 
 function configure (ctx) {
-  var express = require('express'),
-      api = express.Router( );
+  const api = express.Router( );
 
   api.get('/verifyauth', function(req, res) {
     ctx.authorization.resolveWithRequest(req, function resolved (err, result) {
@@ -34,4 +32,4 @@ function configure (ctx) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

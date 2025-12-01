@@ -1,14 +1,13 @@
-'use strict';
-
-var _ = require('lodash');
-var express = require('express');
+import _ from 'lodash';
+import express from 'express';
+import middlewareModule from './../middleware/index';
 
 var consts = require('./../constants');
 
 function init (env, authorization) {
   var endpoints = express( );
 
-  var wares = require('./../middleware/index')(env);
+  var wares = middlewareModule(env);
 
   endpoints.use(wares.sendJSONStatus);
   // text body types get handled as raw buffer stream
@@ -116,4 +115,4 @@ function init (env, authorization) {
   return endpoints;
 }
 
-module.exports = init;
+export default init;

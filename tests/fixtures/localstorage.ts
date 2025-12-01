@@ -1,5 +1,3 @@
-'use strict';
-
 var browserStorage = [];
 
 var localstorage = {
@@ -26,4 +24,4 @@ var localstorage = {
     }
 };
 
-module.exports = localstorage;
+export default localstorage;

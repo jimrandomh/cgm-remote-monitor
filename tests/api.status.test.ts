@@ -1,24 +1,26 @@
-'use strict';
-
-var request = require('supertest');
-var language = require('../lib/language')();
-
+import request from 'supertest';
+import languageModule from '../lib/language';
+const language = languageModule();
+import api from '../lib/api';
+import envModule from '../lib/server/env';
+import middlewareModule from '../lib/middleware';
+import express from 'express';
+import bootEventModule from '../lib/server/bootevent';
 require('should');
 
 describe('Status REST api', function ( ) {
-  var api = require('../lib/api/');
   before(function (done) {
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')( );
+    var env = envModule();
     env.settings.enable = ['careportal', 'rawbg'];
     env.settings.authDefaultRoles = 'readable';
     env.api_secret = 'this is my long pass phrase';
-    this.wares = require('../lib/middleware/')(env);
-    this.app = require('express')( );
+    this.wares = middlewareModule(env);
+    this.app = express();
     this.app.enable('api');
     var self = this;
-    require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
+    bootEventModule(env, language).boot(function booted (ctx) {
       self.app.use('/api', api(env, ctx));
       done();
     });

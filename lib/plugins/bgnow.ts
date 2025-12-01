@@ -1,5 +1,6 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
+import utilsModule from '../utils';
 
 var offset = times.mins(2.5).msecs;
 var bucketFields = ['index', 'fromMills', 'toMills'];
@@ -8,7 +9,7 @@ const init = ((ctx: PluginCtx) => {
 
   var moment = ctx.moment;
   var translate = ctx.language.translate;
-  var utils = require('../utils')(ctx);
+  var utils = utilsModule(ctx);
 
   function mostRecentBucket (buckets) {
     return _.find(buckets, function notEmpty(bucket) {

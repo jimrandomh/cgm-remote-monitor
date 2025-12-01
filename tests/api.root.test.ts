@@ -1,13 +1,10 @@
-'use strict';
-
-const request = require('supertest');
+import request from 'supertest';
+import semver from 'semver';
+import instance from './fixtures/api/instance';
 require('should');
 
 describe('Root REST API', function() {
-  const self: any = this
-    , instance = require('./fixtures/api/instance')
-    , semver = require('semver')
-    ;
+  const self: any = this;
 
   this.timeout(15000);
 

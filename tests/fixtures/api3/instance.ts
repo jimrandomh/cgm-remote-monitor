@@ -1,15 +1,18 @@
-'use strict';
-
-var fs = require('fs')
-  , language = require('../../../lib/language')()
-  , api = require('../../../lib/api3/')
-  , http = require('http')
-  , https = require('https')
-  , request = require('supertest')
-  , websocket = require('../../../lib/server/websocket')
-  , io = require('socket.io-client')
-  , CacheMonitor = require('./cacheMonitor')
-  ;
+import languageModule from '../../../lib/language';
+const language = languageModule();
+import fs from 'fs';
+import api from '../../../lib/api3/';
+import http from 'http';
+import https from 'https';
+import request from 'supertest';
+import websocket from '../../../lib/server/websocket';
+import io from 'socket.io-client';
+import CacheMonitor from './cacheMonitor';
+import envModule from '../../../lib/server/env';
+import middlewareModule from '../../../lib/middleware';
+import express from 'express';
+import bootEventModule from '../../../lib/server/bootevent';
+import ddataModule from '../../../lib/data/ddata';
 
 function configure () {
   const self: any = { };
@@ -25,7 +28,7 @@ function configure () {
     process.env.API_SECRET = apiSecret;
 
     process.env.HOSTNAME = 'localhost';
-    const env = require('../../../lib/server/env')();
+    const env = envModule();
 
     if (useHttps) {
       env.ssl = {
@@ -115,13 +118,13 @@ function configure () {
 
         instance.env = self.prepareEnv({ apiSecret, useHttps, authDefaultRoles, enable });
 
-        self.wares = require('../../../lib/middleware/')(instance.env);
-        instance.app = require('express')();
+        self.wares = middlewareModule(instance.env);
+        instance.app = express();
         instance.app.enable('api');
 
-        require('../../../lib/server/bootevent')(instance.env, language).boot(function booted (ctx) {
+        bootEventModule(instance.env, language).boot(function booted (ctx) {
           instance.ctx = ctx;
-          instance.ctx.ddata = require('../../../lib/data/ddata')();
+          instance.ctx.ddata = ddataModule();
           instance.ctx.apiApp = api(instance.env, ctx);
 
           if (disableSecurity) {
@@ -171,4 +174,5 @@ function configure () {
   return self;
 }
 
-module.exports = configure();
+const configuredInstance = configure();
+export default configuredInstance;

@@ -1,11 +1,9 @@
-'use strict';
-
-const _ = require('lodash');
+import _ from 'lodash';
 const consts = require('../constants');
+import express from 'express';
 
 function configure (ctx) {
-  const express = require('express')
-    , api = express.Router();
+  const api = express.Router();
 
   api.get('/adminnotifies', function(req, res) {
     ctx.authorization.resolveWithRequest(req, function resolved (err, result) {
@@ -32,4 +30,4 @@ function configure (ctx) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

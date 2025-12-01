@@ -1,4 +1,4 @@
-var times = require('../times');
+import times from '../times';
 var consts = require('../constants');
 import _ from 'lodash';
 

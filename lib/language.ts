@@ -1,8 +1,6 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
-
-function init (fs) {
+function init (fs?) {
 
   function language () {
     return language;
@@ -178,4 +176,4 @@ function init (fs) {
   return language();
 }
 
-module.exports = init;
+export default init;

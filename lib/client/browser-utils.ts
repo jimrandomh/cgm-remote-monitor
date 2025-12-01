@@ -1,5 +1,3 @@
-'use strict';
-
 var SMALL_SCREEN = 500;
 
 function init ($) {
@@ -154,4 +152,4 @@ function init ($) {
   };
 }
 
-module.exports = init;
+export default init;

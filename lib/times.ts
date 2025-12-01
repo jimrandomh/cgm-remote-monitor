@@ -1,5 +1,3 @@
-'use strict';
-
 var factories = {
   weeks: function weeks(value) {
     return {
@@ -54,4 +52,4 @@ var times = {
   , msecs: function (value) { return create('msecs')(value); }
 };
 
-module.exports = times;
+export default times;

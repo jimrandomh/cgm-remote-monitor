@@ -1,7 +1,5 @@
-'use strict';
-
-const createDOMPurify = require('dompurify');
-const { JSDOM } = require('jsdom');
+import createDOMPurify from 'dompurify';
+import { JSDOM } from 'jsdom';
 const window = new JSDOM('').window;
 const DOMPurify = createDOMPurify(window);
 
@@ -33,4 +31,4 @@ function init (env, ctx) {
 
 }
 
-module.exports = init;
+export default init;

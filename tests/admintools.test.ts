@@ -1,10 +1,10 @@
-'use strict';
-
 require('should');
-var _ = require('lodash');
-var benv = require('benv');
-var read = require('fs').readFileSync;
-var serverSettings = require('./fixtures/default-server-settings');
+import _ from 'lodash';
+import benv from 'benv';
+import { readFileSync as read } from 'fs';
+import serverSettings from './fixtures/default-server-settings';
+import localstorage from './fixtures/localstorage';
+import hashauth from '../lib/client/hashauth';
 
 var nowData = {
   sgvs: [
@@ -74,7 +74,7 @@ describe('admintools', function ( ) {
           
       self.$ = $;
       
-      self.localCookieStorage = self.localStorage = self.$.localStorage = require('./fixtures/localstorage');
+      self.localCookieStorage = self.localStorage = self.$.localStorage = localstorage;
 
       self.$.fn.tooltip = function mockTooltip ( ) { };
 
@@ -199,10 +199,8 @@ describe('admintools', function ( ) {
     done();
   });
 
-  it ('should produce some html', function (done) {
-    var client = require('../lib/client');
-
-    var hashauth = require('../lib/client/hashauth');
+  it ('should produce some html', async function (done) {
+    var client = await import('../lib/client');
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) {
       hashauth.authenticated = true;

@@ -1,4 +1,5 @@
-const storage = require('js-storage').localStorage;
+import * as jsStorage from 'js-storage';
+const storage = jsStorage.localStorage;
 const COOKIE_KEY = 'reportProperties';
 const defaultValues = {
     insulin: true,
@@ -18,7 +19,7 @@ const defaultValues = {
 };
 let cachedProps;
 
-const saveProps = function (props) {
+export const saveProps = function (props) {
     let propsToSave = {};
     for (const prop in props) {
         if (!Object.prototype.hasOwnProperty.call(defaultValues, prop))
@@ -28,10 +29,8 @@ const saveProps = function (props) {
     storage.set(COOKIE_KEY, propsToSave);
 };
 
-const getValue = function (p) {
+export const getValue = function (p) {
     if (!cachedProps)
         cachedProps = storage.get(COOKIE_KEY) || defaultValues;
     return cachedProps[p];
 };
-
-module.exports = {saveProps: saveProps, getValue: getValue};

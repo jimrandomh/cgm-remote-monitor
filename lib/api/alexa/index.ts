@@ -1,11 +1,9 @@
-'use strict';
-
-var _ = require('lodash');
-var moment = require('moment');
+import _ from 'lodash';
+import moment from 'moment';
+import express from 'express';
 
 function configure (app, wares, ctx, env) {
-  var express = require('express')
-    , api = express.Router( );
+  var api = express.Router( );
   var translate = ctx.language.translate;
 
   // invoke common middleware
@@ -106,4 +104,4 @@ function configure (app, wares, ctx, env) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

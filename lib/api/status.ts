@@ -1,10 +1,8 @@
-'use strict';
+import express from 'express';
+import forwarded from 'forwarded-for';
 
 function configure (app, wares, env, ctx) {
-  var express = require('express'),
-    forwarded = require('forwarded-for'),
-    api = express.Router( )
-    ;
+  const api = express.Router( );
 
   api.use(wares.sendJSONStatus);
   api.use(wares.extensions([
@@ -68,4 +66,4 @@ function configure (app, wares, env, ctx) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

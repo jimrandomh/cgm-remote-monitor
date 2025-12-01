@@ -1,11 +1,9 @@
-'use strict';
+import express from 'express';
 
 function configure () {
-  const express = require('express')
-    , api = express.Router( )
-    , apiConst = require('./const')
-    , api3Const = require('../api3/const')
-    ;
+  const api = express.Router( );
+  const apiConst = require('./const');
+  const api3Const = require('../api3/const');
 
   api.get('/versions', function getVersion (req, res) {
 
@@ -20,4 +18,4 @@ function configure () {
 
   return api;
 }
-module.exports = configure;
+export default configure;

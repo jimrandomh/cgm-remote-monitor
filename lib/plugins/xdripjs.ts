@@ -1,10 +1,11 @@
-var _ = require('lodash');
-var times = require('../times');
+import _ from 'lodash';
+import times from '../times';
+import utilsModule from '../utils';
 
 const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var levels = ctx.levels;
-  var utils = require('../utils')(ctx);
+  var utils = utilsModule(ctx);
   var firstPrefs = true;
   var lastStateNotification = null;
   var translate = ctx.language.translate;

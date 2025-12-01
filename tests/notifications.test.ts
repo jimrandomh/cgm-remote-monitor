@@ -1,7 +1,7 @@
-var should = require('should');
-var Stream = require('stream');
-
-var levels = require('../lib/levels');
+import should from 'should';
+import Stream from 'stream';
+import levels from '../lib/levels';
+import notificationsModule from '../lib/notifications';
 
 describe('notifications', function ( ) {
 
@@ -15,7 +15,7 @@ describe('notifications', function ( ) {
     , levels: levels
   };
 
-  var notifications = require('../lib/notifications')(env, ctx);
+  var notifications = notificationsModule(env, ctx);
 
   function examplePlugin () {}
 

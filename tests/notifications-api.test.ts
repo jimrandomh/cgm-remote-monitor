@@ -1,11 +1,13 @@
-'use strict';
-
-var request = require('supertest');
-var should = require('should');
-var Stream = require('stream');
-
-var levels = require('../lib/levels');
-var notificationsAPI = require('../lib/api/notifications-api');
+import request from 'supertest';
+import should from 'should';
+import Stream from 'stream';
+import levels from '../lib/levels';
+import notificationsAPI from '../lib/api/notifications-api';
+import envModule from '../lib/server/env';
+import middlewareModule from '../lib/middleware';
+import authorizationModule from '../lib/authorization';
+import notificationsModule from '../lib/notifications';
+import express from 'express';
 
 function examplePlugin () {}
 
@@ -16,7 +18,7 @@ describe('Notifications API', function ( ) {
     var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')( );
+    var env = envModule();
     env.enclave.isApiKey(known).should.equal(true);
     env.testMode = true;
 
@@ -33,9 +35,9 @@ describe('Notifications API', function ( ) {
       , levels: levels
     };
 
-    ctx.authorization = require('../lib/authorization')(env, ctx);
+    ctx.authorization = authorizationModule(env, ctx);
 
-    var notifications = require('../lib/notifications')(env, ctx);
+    var notifications = notificationsModule(env, ctx);
     ctx.notifications = notifications;
 
     //start fresh to we don't pick up other notifications
@@ -60,9 +62,9 @@ describe('Notifications API', function ( ) {
     notifications.findHighestAlarm().should.equal(exampleWarn);
     notifications.process();
 
-    var app = require('express')();
+    var app = express();
     app.enable('api');
-    var wares = require('../lib/middleware/')(env);
+    var wares = middlewareModule(env);
     app.use('/', notificationsAPI(app, wares, ctx));
 
     function makeRequest () {

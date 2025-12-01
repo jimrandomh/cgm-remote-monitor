@@ -1,11 +1,12 @@
-'use strict';
+import should from 'should';
+import _ from 'lodash';
+import benv from 'benv';
+import { readFileSync as read }from 'fs';
+import ddataModule from '../lib/data/ddata';
+var nowData = ddataModule();
+import hashauth from '../lib/client/hashauth';
+import headlessModule from './fixtures/headless';
 
-require('should');
-var _ = require('lodash');
-var benv = require('benv');
-var read = require('fs').readFileSync;
-
-var nowData = require('../lib/data/ddata')();
 nowData.sgvs.push({ mgdl: 100, mills: Date.now(), direction: 'Flat', type: 'sgv' });
 
 var exampleProfile = {
@@ -71,7 +72,7 @@ var someData = {
 
 describe('Profile editor', function ( ) {
   this.timeout(40000); //TODO: see why this test takes longer on Travis to complete
-  var headless = require('./fixtures/headless')(benv, this);
+  var headless = headlessModule(benv, this);
 
   before(function (done) {
     done( );
@@ -98,10 +99,9 @@ describe('Profile editor', function ( ) {
     done( );
   });
 
-  it ('should produce some html', function (done) {
-    var client = require('../lib/client');
+  it ('should produce some html', async function (done) {
+    var client = await import('../lib/client');
 
-    var hashauth = require('../lib/client/hashauth');
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) {
       hashauth.authenticated = true;

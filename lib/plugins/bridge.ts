@@ -3,7 +3,7 @@ import engine from 'share2nightscout-bridge';
 // Track the most recently seen record
 var mostRecentRecord;
 
-function init (env, bus) {
+export function init (env, bus) {
   if (env.extendedSettings.bridge && env.extendedSettings.bridge.userName && env.extendedSettings.bridge.password) {
     return create(env, bus);
   } else {
@@ -11,7 +11,7 @@ function init (env, bus) {
   }
 }
 
-function bridged (entries) {
+export function bridged (entries) {
   function payload (err, glucose) {
     if (err) {
       console.error('Bridge error: ', err);
@@ -34,7 +34,7 @@ function bridged (entries) {
   return payload;
 }
 
-function options (env): any {
+export function options (env): any {
   var config = {
     accountName: env.extendedSettings.bridge.userName
     , password: env.extendedSettings.bridge.password
@@ -63,7 +63,7 @@ function options (env): any {
   };
 }
 
-function create (env, bus) {
+export function create (env, bus) {
 
   var bridge: any = { };
 
@@ -135,4 +135,4 @@ function create (env, bus) {
 init.create = create;
 init.bridged = bridged;
 init.options = options;
-exports = module.exports = init;
+export default init;

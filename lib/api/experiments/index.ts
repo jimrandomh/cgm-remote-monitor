@@ -1,9 +1,7 @@
-'use strict';
+import express from 'express';
 
 function configure (app, wares, ctx) {
-  var express = require('express'),
-      api = express.Router( )
-  ;
+  var api = express.Router( );
 
   if (app.enabled('api')) {
     api.use(wares.sendJSONStatus);
@@ -16,4 +14,4 @@ function configure (app, wares, ctx) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

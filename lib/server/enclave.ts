@@ -1,9 +1,7 @@
-'use strict;'
-
-const path = require('path');
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
-const fs = require('fs');
+import path from 'path';
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import fs from 'fs';
 
 // this is a class for holding potentially sensitive data in the app
 // the class also implement functions to use the data, so the data is not shared outside the class
@@ -78,4 +76,4 @@ const init = function init () {
   return enclave;
 }
 
-module.exports = init;
+export default init;

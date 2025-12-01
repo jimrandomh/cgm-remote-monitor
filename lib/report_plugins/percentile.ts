@@ -1,4 +1,4 @@
-'use strict';
+import ss from 'simple-statistics';
 
 var percentile: any = {
   name: 'percentile'
@@ -10,7 +10,7 @@ function init() {
   return percentile;
 }
 
-module.exports = init;
+export default init;
 
 percentile.html = function html(client) {
   var translate = client.translate;
@@ -40,7 +40,6 @@ percentile.report = function report_percentile(datastorage, sorteddaystoshow, op
   var Nightscout = window.Nightscout;
   var client = Nightscout.client;
   var translate = client.translate;
-  var ss = require('simple-statistics');
 
   var minutewindow = 30; //minute-window should be a divisor of 60
 

@@ -1,17 +1,15 @@
-
-'use strict';
-
-var should = require('should');
+import should from 'should';
+import ddataModule from '../lib/data/ddata';
 
 
 describe('ddata', function ( ) {
-  // var sandbox = require('../lib/sandbox')();
-  // var env = require('../lib/server/env')();
+  // var sandbox = sandboxModule();
+  // var env = envModule();
   var ctx: any = {};
-  ctx.ddata = require('../lib/data/ddata')();
+  ctx.ddata = ddataModule();
 
   it('should be a module', function (done) {
-    var libddata = require('../lib/data/ddata');
+    var libddata = ddataModule;
     var ddata = libddata( );
     should.exist(ddata);
     should.exist(libddata);

@@ -1,8 +1,6 @@
-'use strict';
+import { ObjectID } from 'mongodb';
 
 function storage (env, ctx) {
-   var ObjectID = require('mongodb').ObjectID;
-
   function create (obj, fn) {
     obj.created_at = (new Date( )).toISOString( );
     api().insert(obj, function (err, doc) {
@@ -61,4 +59,4 @@ function storage (env, ctx) {
   return api;
 }
 
-module.exports = storage;
+export default storage;

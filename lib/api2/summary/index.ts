@@ -1,10 +1,9 @@
-'use strict';
+import _ from 'lodash';
+import basalProcessor from './basaldataprocessor';
+import express from 'express';
 
 function configure (env, ctx) {
-  const _ = require('lodash')
-    , basalProcessor = require('./basaldataprocessor')
-    , express = require('express')
-    , api = express.Router();
+  const api = express.Router();
 
   const defaultHours = 6;
 
@@ -132,4 +131,4 @@ function configure (env, ctx) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

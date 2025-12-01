@@ -1,8 +1,5 @@
-'use strict';
-
-const _ = require('lodash')
-  , request = require('supertest')
-  ;
+import _ from 'lodash';
+import request from 'supertest';
 require('should');
 
 function createRole (authStorage, name, permissions) {
@@ -135,4 +132,4 @@ async function authSubject (authStorage, tokensNeeded, app) {
   return {subject, accessToken, jwt};
 }
 
-module.exports = authSubject;
+export default authSubject;

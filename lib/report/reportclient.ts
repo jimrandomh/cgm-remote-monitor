@@ -1,6 +1,6 @@
+import * as reportStorage from './reportstorage';
 
 var init = function init () {
-  'use strict';
   //for the tests window isn't the global object
   var $ = window.$;
   var _ = window._;
@@ -250,7 +250,6 @@ var init = function init () {
       options.bgcheck = $('#rp_optionsbgcheck').is(':checked');
       options.othertreatments = $('#rp_optionsothertreatments').is(':checked');
       
-      const reportStorage = require('./reportstorage');
       reportStorage.saveProps(options);
       var matchesneeded = 0;
 
@@ -914,4 +913,4 @@ var init = function init () {
   });
 };
 
-module.exports = init;
+export default init;

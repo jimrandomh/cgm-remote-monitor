@@ -1,7 +1,5 @@
-'use strict';
-
-var _ = require('lodash');
-var times = require('../times');
+import _ from 'lodash';
+import times from '../times';
 var consts = require('../constants');
 
 var DEVICE_TYPE_FIELDS = ['uploader', 'pump', 'openaps', 'loop', 'xdripjs'];
@@ -309,4 +307,4 @@ function init () {
 
 }
 
-module.exports = init;
+export default init;

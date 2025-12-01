@@ -1,6 +1,6 @@
 /* jshint node: true */
 import _ from 'lodash';
-var connect = require('minimed-connect-to-nightscout');
+import connect from 'minimed-connect-to-nightscout';
 
 export function init (env, entries?, devicestatus?, bus?) {
   if (env.extendedSettings.mmconnect && env.extendedSettings.mmconnect.userName && env.extendedSettings.mmconnect.password) {

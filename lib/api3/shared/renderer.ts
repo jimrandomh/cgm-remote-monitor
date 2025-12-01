@@ -1,12 +1,10 @@
-'use strict';
+import mime from 'mime';
+import url from 'url';
+import * as opTools from './operationTools';
+import EasyXml from 'easyxml';
+import csvStringify from 'csv-stringify';
 
 const apiConst = require('../const.json')
-  , mime = require('mime')
-  , url = require('url')
-  , opTools = require('./operationTools')
-  , EasyXml = require('easyxml')
-  , csvStringify = require('csv-stringify')
-  ;
 
 
 /**
@@ -15,7 +13,7 @@ const apiConst = require('../const.json')
  * @param {Object} res
  * @param {Function} next
  */
-function extension2accept (req, res, next) {
+export function extension2accept (req, res, next) {
 
   const pathSplit = req.path.split('.');
 
@@ -51,7 +49,7 @@ function extension2accept (req, res, next) {
  * @param {Object} res
  * @param {any} data
  */
-function render (res, data) {
+export function render (res, data) {
   res.format({
     'json': () => renderJson(res, data),
     'csv': () => renderCsv(res, data),
@@ -104,9 +102,3 @@ function renderXml (res, data) {
   });
   res.send(serializer.render(data));
 }
-
-
-module.exports = {
-  extension2accept,
-  render
-};

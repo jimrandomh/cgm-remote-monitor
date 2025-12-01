@@ -1,7 +1,5 @@
-'use strict';
-
-var should = require('should');
-var levels = require('../lib/levels');
+import should from 'should';
+import levels from '../lib/levels';
 import pushoverPlugin from '../lib/plugins/pushover';
 
 var ctx = {

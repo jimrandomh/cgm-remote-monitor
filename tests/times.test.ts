@@ -1,10 +1,7 @@
-'use strict';
-
-require('should');
+import should from 'should';
+import times from '../lib/times';
 
 describe('times', function ( ) {
-  var times = require('../lib/times');
-
   it('hours to mins, secs, and msecs', function () {
     times.hour().mins.should.equal(60);
     times.hour().secs.should.equal(3600);

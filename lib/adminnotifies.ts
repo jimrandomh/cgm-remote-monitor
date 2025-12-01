@@ -1,6 +1,4 @@
-'use strict';
-
-const _ = require('lodash');
+import _ from 'lodash';
 
 function init (ctx) {
 
@@ -54,4 +52,4 @@ function init (ctx) {
   return adminnotifies;
 }
 
-module.exports = init;
+export default init;

@@ -1,6 +1,5 @@
-'use strict';
-
-var times = require('../times');
+import times from '../times';
+import ss from 'simple-statistics';
 
 var success: any = {
   name: 'success'
@@ -12,7 +11,7 @@ function init () {
   return success;
 }
 
-module.exports = init;
+export default init;
 
 success.html = function html (client) {
   var translate = client.translate;
@@ -49,8 +48,6 @@ success.report = function report_success (datastorage, sorteddaystoshow, options
   var Nightscout = window.Nightscout;
   var client = Nightscout.client;
   var translate = client.translate;
-
-  var ss = require('simple-statistics');
 
   var low = options.targetLow
     , high = options.targetHigh;

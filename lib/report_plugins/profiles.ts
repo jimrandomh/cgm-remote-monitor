@@ -1,5 +1,3 @@
-'use strict';
-
 var profiles: any = {
   name: 'profiles'
   , label: 'Profiles'
@@ -10,7 +8,7 @@ function init () {
   return profiles;
 }
 
-module.exports = init;
+export default init;
 
 profiles.html = function html (client) {
   var translate = client.translate;

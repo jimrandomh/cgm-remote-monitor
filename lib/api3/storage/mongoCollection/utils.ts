@@ -1,16 +1,14 @@
-'use strict';
+import _ from 'lodash'
+import { ObjectID } from 'mongodb'
 
-const _ = require('lodash')
-  , checkForHexRegExp = new RegExp("^[0-9a-fA-F]{24}$")
-  , ObjectID = require('mongodb').ObjectID
-;
+const checkForHexRegExp = new RegExp("^[0-9a-fA-F]{24}$")
 
 
 /**
  * Normalize document (make it mongoDB independent)
  * @param {Object} doc - document loaded from mongoDB
  */
-function normalizeDoc (doc) {
+export function normalizeDoc (doc) {
   if (!doc.identifier) {
     doc.identifier = doc._id.toString();
   }
@@ -25,7 +23,7 @@ function normalizeDoc (doc) {
  * @param {string} logicalOperator
  * @param {bool} onlyValid
  */
-function parseFilter (filterDef, logicalOperator, onlyValid) {
+export function parseFilter (filterDef, logicalOperator, onlyValid) {
   let filter: any = { };
   if (!filterDef)
     return filter;
@@ -106,7 +104,7 @@ function parseFilter (filterDef, logicalOperator, onlyValid) {
  * Create query filter for single document with identifier fallback
  * @param {string} identifier
  */
-function filterForOne (identifier) {
+export function filterForOne (identifier) {
 
   const filterOpts: any[] = [ { identifier } ];
 
@@ -127,7 +125,7 @@ function filterForOne (identifier) {
  * @param {Array} dedupFallbackFields - fields that all need to be matched to identify document via fallback deduplication
  * @returns {Object} - query filter for mongo or null in case of no identifying possibility
  */
-function identifyingFilter (identifier, doc, dedupFallbackFields) {
+export function identifyingFilter (identifier, doc, dedupFallbackFields) {
 
   const filterItems = [];
 
@@ -168,10 +166,3 @@ function identifyingFilter (identifier, doc, dedupFallbackFields) {
     return null; // we don't have any filtering rule to identify the document in the storage
 }
 
-
-module.exports = {
-  normalizeDoc,
-  parseFilter,
-  filterForOne,
-  identifyingFilter
-};

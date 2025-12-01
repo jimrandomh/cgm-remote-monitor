@@ -1,12 +1,13 @@
-'use strict';
-
-const _ = require('lodash');
-const jwt = require('jsonwebtoken');
-const shiroTrie = require('shiro-trie');
-
+import _ from 'lodash';
+import jwt from 'jsonwebtoken';
+import shiroTrie from 'shiro-trie';
+import { promisify } from 'util';
+import forwarded from 'forwarded-for';
+import ipdelaylistModule from './delaylist';
+import storageModule from './storage';
+import endpointsModule from './endpoints';
 const consts = require('./../constants');
-const sleep = require('util').promisify(setTimeout);
-const forwarded = require('forwarded-for');
+const sleep = promisify(setTimeout);
 
 function getRemoteIP (req) {
   const address = forwarded(req, req.headers);
@@ -15,13 +16,13 @@ function getRemoteIP (req) {
 
 function init (env, ctx) {
 
-  const ipdelaylist = require('./delaylist')(env, ctx);
+  const ipdelaylist = ipdelaylistModule(env, ctx);
   const addFailedRequest = ipdelaylist.addFailedRequest;
   const shouldDelayRequest = ipdelaylist.shouldDelayRequest;
   const requestSucceeded = ipdelaylist.requestSucceeded;
 
   var authorization: any = {};
-  var storage = authorization.storage = require('./storage')(env, ctx);
+  var storage = authorization.storage = storageModule(env, ctx);
   var defaultRoles = (env.settings.authDefaultRoles || '').split(/[, :]/);
 
   /**
@@ -312,9 +313,9 @@ function init (env, ctx) {
     return authorized;
   };
 
-  authorization.endpoints = require('./endpoints')(env, authorization);
+  authorization.endpoints = endpointsModule(env, authorization);
 
   return authorization;
 }
 
-module.exports = init;
+export default init;

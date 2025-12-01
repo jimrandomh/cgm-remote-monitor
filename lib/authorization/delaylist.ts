@@ -1,6 +1,4 @@
-'use strict';
-
-const _ = require('lodash');
+import _ from 'lodash';
 
 function init (env) {
 
@@ -55,4 +53,4 @@ function init (env) {
   return ipDelayList;
 }
 
-module.exports = init;
+export default init;

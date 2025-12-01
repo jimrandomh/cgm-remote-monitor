@@ -1,10 +1,8 @@
-'use strict';
+import _ from 'lodash';
+import crypto from 'crypto';
+import NodeCache from 'node-cache';
 
-const _ = require('lodash');
-const crypto = require('crypto');
-const NodeCache = require('node-cache');
-
-const times = require('../times');
+import times from '../times';
 
 function init (env, ctx) {
 
@@ -154,4 +152,4 @@ function init (env, ctx) {
   return pushnotify();
 }
 
-module.exports = init;
+export default init;

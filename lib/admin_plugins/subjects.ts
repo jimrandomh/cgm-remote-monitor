@@ -1,6 +1,4 @@
-'use strict';
-
-const _ = require('lodash');
+import _ from 'lodash';
 
 var subjects: AdminPlugin & {
   records?: any[];
@@ -14,7 +12,7 @@ function init () {
   return subjects;
 }
 
-module.exports = init;
+export default init;
 
 var $status = null;
 

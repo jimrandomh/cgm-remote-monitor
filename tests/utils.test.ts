@@ -1,8 +1,7 @@
-'use strict';
-
-require('should');
-
-const helper = require('./inithelper')();
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
+import utilsModule from '../lib/utils';
 
 describe('utils', function ( ) {
 
@@ -13,7 +12,7 @@ describe('utils', function ( ) {
     , alarmTimeagoWarnMins: 15
   };
 
-  var utils = require('../lib/utils')(ctx);
+  var utils = utilsModule(ctx);
 
   it('format numbers', function () {
     utils.toFixed(5.499999999).should.equal('5.50');

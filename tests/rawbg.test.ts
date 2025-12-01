@@ -1,13 +1,13 @@
-'use strict';
-
-require('should');
-const fs = require('fs');
+import should from 'should';
+import fs from 'fs';
 import rawbgPlugin from '../lib/plugins/rawbg';
+import languageModule from '../lib/language';
+import sandboxModule from '../lib/sandbox';
 
 describe('Raw BG', function ( ) {
   var ctx =  {
       settings: { units: 'mg/dl'}
-      , language: require('../lib/language')(fs)
+      , language: languageModule(fs)
       , pluginBase: {}
   };
   ctx.language.set('en');
@@ -22,7 +22,7 @@ describe('Raw BG', function ( ) {
 
 
   it('should calculate Raw BG', function (done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
 
     sbx.offerProperty = function mockedOfferProperty (name, setter) {
@@ -39,7 +39,7 @@ describe('Raw BG', function ( ) {
 
   it('should handle virtAsst requests', function (done) {
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
 
     rawbg.setProperties(sbx);

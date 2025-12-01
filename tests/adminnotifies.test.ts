@@ -1,8 +1,7 @@
 
-'use strict';
-
 require('should');
-var language = require('../lib/language')();
+import languageModule from '../lib/language';
+const language = languageModule();
 
 const ctx: any = {};
 
@@ -31,7 +30,8 @@ const mockClient: any = {};
 mockClient.translate = language.translate;
 mockClient.headers = function () {return {};}
 
-const adminnotifies = require('../lib/adminnotifies')(ctx);
+import adminnotifiesModule from '../lib/adminnotifies';
+const adminnotifies = adminnotifiesModule(ctx);
 
 var window: any = {};
 //global.window = window;

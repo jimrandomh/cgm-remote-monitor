@@ -1,15 +1,16 @@
-'use strict';
-
-require('should');
-var benv = require('benv');
-var read = require('fs').readFileSync;
-var serverSettings = require('./fixtures/default-server-settings');
+import should from 'should';
+import benv from 'benv';
+import { readFileSync as read } from 'fs';
+import serverSettings from './fixtures/default-server-settings';
+import headlessModule from './fixtures/headless';
+import hashauth from '../lib/client/hashauth';
+import localStorage from './fixtures/localstorage';
 
 describe('hashauth', function ( ) {
   this.timeout(50000); // TODO: see why this test takes longer on Travis to complete
 
   var self: any = this;
-  var headless = require('./fixtures/headless')(benv, this);
+  var headless = headlessModule(benv, this);
 
   before(function (done) {
     done( );
@@ -66,10 +67,9 @@ describe('hashauth', function ( ) {
   });
   */
 
-  it ('should make module unauthorized', function () {
-    var client = require('../lib/client');
-    var hashauth = require('../lib/client/hashauth');
-    
+  it ('should make module unauthorized', async function () {
+    const client = (await import('../lib/client')).default;
+
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) { 
       hashauth.authenticated = false;
@@ -84,9 +84,8 @@ describe('hashauth', function ( ) {
     testnull.should.equal(true);
   });
 
-  it ('should make module authorized', function () {
-    var client = require('../lib/client');
-    var hashauth = require('../lib/client/hashauth');
+  it ('should make module authorized', async function () {
+    const client = (await import('../lib/client')).default;
     
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) { 
@@ -100,10 +99,8 @@ describe('hashauth', function ( ) {
     hashauth.isAuthenticated().should.equal(true);
   });
 
-  it ('should store hash and the remove authentication', function () {
-    var client = require('../lib/client');
-    var hashauth = require('../lib/client/hashauth');
-    var localStorage = require('./fixtures/localstorage');   
+  it ('should store hash and the remove authentication', async function () {
+    const client = (await import('../lib/client')).default;
     
     localStorage.remove('apisecrethash');
     
@@ -126,10 +123,8 @@ describe('hashauth', function ( ) {
     hashauth.isAuthenticated().should.equal(false);
   });
 
-  it ('should not store hash', function () {
-    var client = require('../lib/client');
-    var hashauth = require('../lib/client/hashauth');
-    var localStorage = require('./fixtures/localstorage');   
+  it ('should not store hash', async function () {
+    const client = (await import('../lib/client')).default;
     
     localStorage.remove('apisecrethash');
 
@@ -149,10 +144,8 @@ describe('hashauth', function ( ) {
     hashauth.isAuthenticated().should.equal(true);
   });
 
-  it ('should report secret too short', function () {
-    var client = require('../lib/client');
-    var hashauth = require('../lib/client/hashauth');
-    var localStorage = require('./fixtures/localstorage');   
+  it ('should report secret too short', async function () {
+    const client = (await import('../lib/client')).default;
     
     localStorage.remove('apisecrethash');
 

@@ -1,7 +1,5 @@
-'use strict';
-
+import forwarded from 'forwarded-for';
 const apiConst = require('./const');
-const forwarded = require('forwarded-for');
 
 function getRemoteIP (req) {
   const address = forwarded(req, req.headers);
@@ -148,4 +146,4 @@ function StorageSocket (app, env, ctx) {
   }
 }
 
-module.exports = StorageSocket;
+export default StorageSocket;

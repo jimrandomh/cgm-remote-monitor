@@ -1,10 +1,8 @@
-'use strict';
-
-require('should');
+import should from 'should';
+import unitsModule from '../lib/units';
+const units = unitsModule();
 
 describe('units', function ( ) {
-  var units = require('../lib/units')();
-
   it('should convert 99 to 5.5', function () {
     units.mgdlToMMOL(99).should.equal('5.5');
   });

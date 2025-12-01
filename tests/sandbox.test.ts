@@ -1,7 +1,12 @@
-var should = require('should');
+import should from 'should';
+import sandboxModule from '../lib/sandbox';
+import languageModule from '../lib/language';
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
 
 describe('sandbox', function ( ) {
-  var sandbox = require('../lib/sandbox')();
+  var sandbox = sandboxModule();
 
   var now = Date.now();
 
@@ -17,7 +22,7 @@ describe('sandbox', function ( ) {
         }
       }
       , pluginBase: {}
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
     
     var data = {sgvs: [{mgdl: 100, mills: now}]};
@@ -32,11 +37,11 @@ describe('sandbox', function ( ) {
   });
 
   function createServerSandbox() {
-    var env = require('../lib/server/env')();
+    var env = envModule();
     var ctx: any = {};
-    ctx.ddata = require('../lib/data/ddata')();
-    ctx.notifications = require('../lib/notifications')(env, ctx);
-    ctx.language = require('../lib/language')();
+    ctx.ddata = ddataModule();
+    ctx.notifications = notificationsModule(env, ctx);
+    ctx.language = languageModule();
 
     return sandbox.serverInit(env, ctx);
   }

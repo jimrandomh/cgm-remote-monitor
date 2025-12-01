@@ -1,5 +1,3 @@
-'use strict';
-
 var moment;
 
 var cleanstatusdb: AdminPlugin = {
@@ -13,7 +11,7 @@ function init (ctx) {
   return cleanstatusdb;
 }
 
-module.exports = init;
+export default init;
 
 cleanstatusdb.actions = [
   {

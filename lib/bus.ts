@@ -1,5 +1,4 @@
-'use strict';
-var Stream = require('stream');
+import Stream from 'stream';
 
 function init (settings) {
   var beats = 0;
@@ -35,5 +34,5 @@ function init (settings) {
   busInterval = setInterval(repeat, interval);
   return stream;
 }
-module.exports = init;
+export default init;
 

@@ -1,4 +1,4 @@
-'use strict';
+import ss from 'simple-statistics';
 
 var dailystats: any = {
   name: 'dailystats'
@@ -10,7 +10,7 @@ function init () {
   return dailystats;
 }
 
-module.exports = init;
+export default init;
 
 dailystats.html = function html (client) {
   var translate = client.translate;
@@ -38,8 +38,6 @@ dailystats.report = function report_dailystats (datastorage, sorteddaystoshow, o
   var client = Nightscout.client;
   var translate = client.translate;
   var report_plugins = Nightscout.report_plugins;
-
-  var ss = require('simple-statistics');
 
   var todo = [];
   var report = $('#dailystats-report');

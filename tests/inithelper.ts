@@ -1,9 +1,10 @@
-
-const fs = require('fs');
-const moment = require('moment-timezone');
-const language = require('../lib/language')(fs);
-const settings = require('../lib/settings')();
-const levels = require('../lib/levels');
+import fs from 'fs';
+import moment from 'moment-timezone';
+import languageModule from '../lib/language';
+const language = languageModule(fs);
+import settingsModule from '../lib/settings';
+const settings = settingsModule();
+import levels from '../lib/levels';
 
 const helper: any = function helperFactory() {
 
@@ -21,4 +22,4 @@ const helper: any = function helperFactory() {
     return helper;
 }
 
-module.exports = helper;
+export default helper;

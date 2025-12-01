@@ -1,8 +1,6 @@
-'use strict';
+import should from 'should';
 
-require('should');
-
-var extensionsMiddleware = require('../lib/middleware/express-extension-to-accept');
+import extensionsMiddleware from '../lib/middleware/express-extension-to-accept';
 
 var acceptJsonRequests = extensionsMiddleware(['json']);
 

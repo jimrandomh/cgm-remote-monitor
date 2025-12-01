@@ -1,8 +1,6 @@
-'use strict';
-
-var _ = require('lodash');
-var times = require('../times');
-var Storages = require('js-storage');
+import _ from 'lodash';
+import times from '../times';
+import Storages from 'js-storage';
 
 function init (client, $) {
   var boluscalc: any = {};
@@ -798,4 +796,4 @@ function init (client, $) {
   return boluscalc;
 }
 
-module.exports = init;
+export default init;

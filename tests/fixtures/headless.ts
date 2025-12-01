@@ -1,6 +1,7 @@
-
-var read = require('fs').readFileSync;
-var _ = require('lodash');
+import { readFileSync as read } from 'fs';
+import _ from 'lodash';
+import defaultServerSettings from './default-server-settings';
+import d3 from 'd3';
 
 function headless (benv, binding) {
   var self = binding;
@@ -16,7 +17,7 @@ function headless (benv, binding) {
     console.log('Headless init');
 
     var htmlFile = opts.htmlFile || __dirname + '/../../views/index.html';
-    var serverSettings = opts.serverSettings || require('./default-server-settings');
+    var serverSettings = opts.serverSettings || defaultServerSettings;
     var someData = opts.mockAjax || { };
 
     console.log('Entering setup', Date.now() - t);
@@ -40,7 +41,6 @@ function headless (benv, binding) {
 
       console.log('HTML set', Date.now() - t);
 
-      var d3 = require('d3');
       // Older versions of this fixture reassigned d3.timer to a no-op to avoid animations,
       // but modern d3 exposes timer as a read-only getter. Stubbed this out, which makes
       // tests pass (possibly at the expense of making them slow)
@@ -185,4 +185,4 @@ function headless (benv, binding) {
   return root;
 }
 
-module.exports = headless;
+export default headless;

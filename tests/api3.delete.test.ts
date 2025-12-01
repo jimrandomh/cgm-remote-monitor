@@ -1,12 +1,10 @@
 /* eslint require-atomic-updates: 0 */
-'use strict';
-
-require('should');
+import should from 'should';
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
 
 describe('API3 UPDATE', function() {
   const self: any = this
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject')
     ;
 
   self.timeout(15000);

@@ -1,11 +1,10 @@
-'use strict';
-
-var _ = require('lodash');
-var should = require('should');
-var levels = require('../lib/levels');
+import _ from 'lodash';
+import should from 'should';
+import levels from '../lib/levels';
+import settingsModule from '../lib/settings';
 
 describe('settings', function ( ) {
-  var settings = require('../lib/settings')();
+  var settings = settingsModule();
 
   it('have defaults ready', function () {
     settings.timeFormat.should.equal(12);
@@ -117,7 +116,7 @@ describe('settings', function ( ) {
   });
 
   it('have default features', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function () {
       return undefined;
     });
@@ -129,7 +128,7 @@ describe('settings', function ( ) {
   });
 
   it('support disabling default features', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return name === 'DISABLE' ?
         fresh.DEFAULT_FEATURES.join(' ') + ' ar2' //need to add ar2 here since it will be auto enabled
@@ -144,7 +143,7 @@ describe('settings', function ( ) {
       ALARM_URGENT_LOW_MINS: '5 10 15'
     };
 
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return userSetting[name];
     });
@@ -163,7 +162,7 @@ describe('settings', function ( ) {
       , BG_LOW: '60'
     };
 
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return userThresholds[name];
     });
@@ -177,7 +176,7 @@ describe('settings', function ( ) {
   });
 
   it('default to predict if no thresholds are set', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function ( ) {
       return undefined;
     });
@@ -186,7 +185,7 @@ describe('settings', function ( ) {
   });
 
   it('ignore junk alarm types', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return name === 'ALARM_TYPES' ? 'beep bop' : undefined;
     });
@@ -195,7 +194,7 @@ describe('settings', function ( ) {
   });
 
   it('allow multiple alarm types to be set', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return name === 'ALARM_TYPES' ? 'predict simple' : undefined;
     });
@@ -211,7 +210,7 @@ describe('settings', function ( ) {
       , BG_LOW: '96'
     };
 
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.eachSettingAsEnv(function (name) {
       return screwedUp[name];
     });
@@ -225,14 +224,14 @@ describe('settings', function ( ) {
   });
 
   it('check if a feature isEnabled', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.enable = ['feature1'];
     fresh.isEnabled('feature1').should.equal(true);
     fresh.isEnabled('feature2').should.equal(false);
   });
 
   it('check if any listed feature isEnabled', function () {
-    var fresh = require('../lib/settings')();
+    var fresh = settingsModule();
     fresh.enable = ['feature1'];
     fresh.isEnabled(['unknown', 'feature1']).should.equal(true);
     fresh.isEnabled(['unknown', 'feature2']).should.equal(false);

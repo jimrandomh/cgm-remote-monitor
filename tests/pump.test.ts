@@ -1,22 +1,27 @@
-'use strict';
-
-var _ = require('lodash');
-var should = require('should');
-const helper = require('./inithelper')();
+import _ from 'lodash';
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
 const moment = helper.ctx.moment;
 import pumpPlugin from '../lib/plugins/pump';
+import settingsModule from '../lib/settings';
+import envModule from '../lib/server/env';
+const env = envModule();
+import profileFunctionsModule from '../lib/profilefunctions';
+import sandboxModule from '../lib/sandbox';
+import notificationsModule from '../lib/notifications';
+import languageModule from '../lib/language';
 
 var top_ctx = helper.getctx();
-top_ctx.settings = require('../lib/settings')();
+top_ctx.settings = settingsModule();
 top_ctx.language.set('en');
 
-var env = require('../lib/server/env')();
 const levels = top_ctx.levels;
 const language = top_ctx.language;
 
-var profile = require('../lib/profilefunctions')(null, top_ctx);
+var profile = profileFunctionsModule(null, top_ctx);
 var pump = pumpPlugin(top_ctx);
-var sandbox = require('../lib/sandbox')(top_ctx);
+var sandbox = sandboxModule(top_ctx);
 
 var statuses = [{
   created_at: '2015-12-05T17:35:00.000Z'
@@ -177,7 +182,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -202,7 +207,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -231,7 +236,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -261,7 +266,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -290,7 +295,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -328,8 +333,8 @@ describe('pump', function ( ) {
           done();
         }
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
-      , language: require('../lib/language')()
+      , notifications: notificationsModule(env, top_ctx)
+      , language: languageModule()
       , levels: levels
     };
 
@@ -363,7 +368,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };
@@ -388,7 +393,7 @@ describe('pump', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, top_ctx)
+      , notifications: notificationsModule(env, top_ctx)
       , language: language
       , levels: levels
     };

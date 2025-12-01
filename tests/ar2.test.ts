@@ -1,7 +1,10 @@
-'use strict';
-
-const should = require('should');
-const helper = require('./inithelper')();
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
+import envModule from '../lib/server/env';
 import ar2Plugin from '../lib/plugins/ar2';
 import bgnowPlugin from '../lib/plugins/bgnow';
 const FIVE_MINS = 300000;
@@ -10,19 +13,19 @@ const SIX_MINS = 360000;
 describe('ar2', function ( ) {
   var ctx = helper.getctx();
 
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
 
   var ar2 = ar2Plugin(ctx);
   var bgnow = bgnowPlugin(ctx);
 
-  var env = require('../lib/server/env')();
+  var env = envModule();
 
   var now = Date.now();
   var before = now - FIVE_MINS;
 
   function prepareSandbox(base?: any) {
-    var sbx = base || require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = base || sandboxModule().serverInit(env, ctx);
     bgnow.setProperties(sbx);
     ar2.setProperties(sbx);
     return sbx;
@@ -38,9 +41,9 @@ describe('ar2', function ( ) {
   it('should plot a line if coneFactor is 0', function () {
     ctx.ddata.sgvs = [{mgdl: 100, mills: before}, {mgdl: 105, mills: now}];
 
-    var env0 = require('../lib/server/env')();
+    var env0 = envModule();
     env0.extendedSettings = { ar2: { coneFactor: 0 } };
-    var sbx = require('../lib/sandbox')().serverInit(env0, ctx).withExtendedSettings(ar2);
+    var sbx = sandboxModule().serverInit(env0, ctx).withExtendedSettings(ar2);
     bgnow.setProperties(sbx);
     var cone = ar2.forecastCone(sbx);
     cone.length.should.equal(13);

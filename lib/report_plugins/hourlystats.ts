@@ -1,6 +1,5 @@
-'use strict';
-
-var times = require('../times');
+import times from '../times';
+import ss from 'simple-statistics';
 
 var hourlystats: any = {
   name: 'hourlystats'
@@ -12,7 +11,7 @@ function init () {
   return hourlystats;
 }
 
-module.exports = init;
+export default init;
 
 hourlystats.html = function html (client) {
   var translate = client.translate;
@@ -35,7 +34,6 @@ hourlystats.css =
 
 hourlystats.report = function report_hourlystats (datastorage, sorteddaystoshow, options) {
   //console.log(window);
-  var ss = require('simple-statistics');
   var Nightscout = window.Nightscout;
   var client = Nightscout.client;
   var translate = client.translate;

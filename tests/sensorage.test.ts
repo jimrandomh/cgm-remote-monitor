@@ -1,20 +1,24 @@
-'use strict';
-
 import should from 'should';
-var times = require('../lib/times');
-const helper = require('./inithelper')();
+import times from '../lib/times';
+import helperModule from './inithelper';
+const helper = helperModule();
 import sensoragePlugin from '../lib/plugins/sensorage';
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
+import languageModule from '../lib/language';
 
 describe('sage', function ( ) {
-  var env = require('../lib/server/env')();
+  var env = envModule();
   var ctx = helper.getctx();
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
   var sage = sensoragePlugin(ctx);
-  var sandbox = require('../lib/sandbox')();
+  var sandbox = sandboxModule();
 
   function prepareSandbox ( ) {
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     return sbx;
   }
 
@@ -43,7 +47,7 @@ describe('sage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -71,7 +75,7 @@ describe('sage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -99,7 +103,7 @@ describe('sage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -129,7 +133,7 @@ describe('sage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);

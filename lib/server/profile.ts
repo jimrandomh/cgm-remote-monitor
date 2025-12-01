@@ -1,10 +1,8 @@
-'use strict';
-
-var find_options = require('./query');
+import find_options from './query';
+ import { ObjectID } from 'mongodb';
 var consts = require('../constants');
 
 function storage (collection, ctx) {
-   var ObjectID = require('mongodb').ObjectID;
    var queryOptions: any = null;
 
   function create (obj, fn) {
@@ -99,4 +97,4 @@ function storage (collection, ctx) {
   return api;
 }
 
-module.exports = storage;
+export default storage;

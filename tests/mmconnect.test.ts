@@ -1,9 +1,7 @@
 /* jshint node: true */
 /* globals describe, it */
-'use strict';
-
-var _ = require('lodash'),
-  should = require('should');
+import _ from 'lodash';
+import should from 'should';
 import * as mmconnect from '../lib/plugins/mmconnect';
 
 describe('mmconnect', function () {

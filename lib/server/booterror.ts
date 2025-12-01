@@ -1,8 +1,7 @@
-'use strict';
-
-const express = require('express');
-const path = require('path');
-var _ = require('lodash');
+import express from 'express';
+import path from 'path';
+import _ from 'lodash';
+import ejs from 'ejs';
 
 function bootError(env, ctx) {
 
@@ -10,7 +9,7 @@ function bootError(env, ctx) {
   let locals = {};
 
   app.set('view engine', 'ejs');
-  app.engine('html', require('ejs').renderFile);
+  app.engine('html', ejs.renderFile);
   app.set("views", path.join(__dirname, "../../views/"));
 
   app.get('*', (req, res, next) => {
@@ -43,4 +42,4 @@ function bootError(env, ctx) {
   return app;
 }
 
-module.exports = bootError;
+export default bootError;

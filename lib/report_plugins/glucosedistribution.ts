@@ -1,6 +1,5 @@
-'use strict';
-
 var consts = require('../constants');
+import ss from 'simple-statistics';
 
 var glucosedistribution: any = {
   name: 'glucosedistribution'
@@ -12,7 +11,7 @@ function init () {
   return glucosedistribution;
 }
 
-module.exports = init;
+export default init;
 
 glucosedistribution.html = function html (client) {
   var translate = client.translate;
@@ -89,8 +88,6 @@ glucosedistribution.report = function report_glucosedistribution (datastorage, s
   var client = Nightscout.client;
   var translate = client.translate;
   var displayUnits = Nightscout.client.settings.units;
-
-  var ss = require('simple-statistics');
 
   var colors = ['#f88', '#8f8', '#ff8'];
   var tablecolors = {

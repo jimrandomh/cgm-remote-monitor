@@ -1,6 +1,6 @@
 
 var dir = __dirname;
-var fs = require('fs');
+import fs from 'fs';
 
 function text ( ) {
   return sync(dir + '/example.txt').toString( );
@@ -10,14 +10,14 @@ function json ( ) {
   return JSON.parse(sync(dir + '/example.json'));
 }
 
-function source (src) {
+export function source (src) {
   return source[src]( );
 }
 source.text = text;
 source.json = json;
 
-function sync (src) {
+export function sync (src) {
   return fs.readFileSync(src);
 }
-module.exports = source;
-module.exports.sync = sync;
+
+export default source;

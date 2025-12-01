@@ -1,10 +1,12 @@
-'use strict';
-
-const fs = require('fs');
-const language = require('../lib/language')(fs);
-const levels = require('../lib/levels');
-require('should');
+import fs from 'fs';
+import languageModule from '../lib/language';
+const language = languageModule(fs);
+import levels from '../lib/levels';
+import should from 'should';
 import dbsizePlugin from '../lib/plugins/dbsize';
+import sandboxModule from '../lib/sandbox';
+import notificationsModule from '../lib/notifications';
+import envModule from '../lib/server/env';
 
 var topctx = {
   levels: levels
@@ -16,10 +18,10 @@ describe('Database Size', function() {
   var dataWarn = { dbstats: { dataSize: 1024 * 1024 * 250, indexSize: 1024 * 1024 * 100, fileSize: 1024 * 1024 * 360 } };
   var dataUrgent = { dbstats: { dataSize: 1024 * 1024 * 300, indexSize: 1024 * 1024 * 150, fileSize: 1024 * 1024 * 496 } };
 
-  var env = require('../lib/server/env')();
+  var env = envModule();
 
   it('display database size in range', function(done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx = {
       settings: {}
       , language: language
@@ -44,7 +46,7 @@ describe('Database Size', function() {
   // ~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.
 
   it('display database size warning', function(done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx = {
       settings: {}
       , language: language
@@ -70,7 +72,7 @@ describe('Database Size', function() {
   // ~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.
 
   it('display database size urgent', function(done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx = {
       settings: {}
       , language: language
@@ -95,11 +97,11 @@ describe('Database Size', function() {
   // ~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.
 
   it('display database size warning notiffication', function(done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx = {
       settings: {}
       , language: language
-      , notifications: require('../lib/notifications')(env, topctx)
+      , notifications: notificationsModule(env, topctx)
       , levels: levels
     };
     ctx.notifications.initRequests();
@@ -122,11 +124,11 @@ describe('Database Size', function() {
   // ~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.
 
   it('display database size urgent notiffication', function(done) {
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx = {
       settings: {}
       , language: language
-      , notifications: require('../lib/notifications')(env, topctx)
+      , notifications: notificationsModule(env, topctx)
       , levels: levels
     };
     ctx.notifications.initRequests();
@@ -163,7 +165,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), dataUrgent);
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx);
@@ -195,7 +197,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), dataUrgent);
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx.withExtendedSettings(dbsize));
@@ -227,7 +229,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), dataInRange);
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx.withExtendedSettings(dbsize));
@@ -259,7 +261,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), dataInRange);
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx.withExtendedSettings(dbsize));
@@ -281,7 +283,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), {});
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx);
@@ -298,7 +300,7 @@ describe('Database Size', function() {
       , levels: levels
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), dataUrgent);
     var dbsize = dbsizePlugin(ctx);
     dbsize.setProperties(sbx);

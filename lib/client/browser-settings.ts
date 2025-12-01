@@ -1,17 +1,16 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
+import settingsModule from '../settings';
 
 // VERSION 1 - 0.9.0 - 2015-Nov-07 - initial version
 var STORAGE_VERSION = 1;
-var Storages = require('js-storage');
+import Storages from 'js-storage';
 
 function init (client, serverSettings, $) {
 
   serverSettings = serverSettings || { settings: {} };
 
   var storage = Storages.localStorage;
-  var settings = require('../settings')();
+  var settings = settingsModule();
 
   function updateBolusRender () {
     var bolusSettings = client.settings.extendedSettings.bolus || {};
@@ -363,4 +362,4 @@ type BrowserSettingsInit = typeof init & {
 
 const exportedInit = init as BrowserSettingsInit;
 
-module.exports = exportedInit;
+export default exportedInit;

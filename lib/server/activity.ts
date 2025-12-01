@@ -1,11 +1,7 @@
-'use strict';
-
-var find_options = require('./query');
-
+import find_options from './query';
+import { ObjectID } from 'mongodb';
 
 function storage (env, ctx) {
-   var ObjectID = require('mongodb').ObjectID;
-
   function create (obj, fn) {
     obj.created_at = (new Date( )).toISOString( );
     api().insert(obj, function (err, doc) {
@@ -78,7 +74,7 @@ function storage (env, ctx) {
   return api;
 }
 
-module.exports = storage;
+export default storage;
 
 storage.queryOpts = {
   dateField: 'created_at'

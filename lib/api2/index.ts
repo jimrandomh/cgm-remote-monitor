@@ -1,13 +1,10 @@
-'use strict';
+import express from 'express';
+import ddata from '../data/endpoints';
+import notificationsV2 from './notifications-v2';
+import summary from './summary';
 
 function create (env, ctx, apiv1) {
-  var express = require('express')
-    ,  app = express( )
-    ;
-
-    const ddata = require('../data/endpoints')(env, ctx);
-    const notificationsV2 = require('./notifications-v2')(app, ctx);
-    const summary = require('./summary')(env, ctx);
+  const app = express( );
 
     app.use('/', apiv1);
     app.use('/properties', ctx.properties);
@@ -19,4 +16,4 @@ function create (env, ctx, apiv1) {
   return app;
 }
 
-module.exports = create;
+export default create;

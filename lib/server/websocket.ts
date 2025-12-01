@@ -1,9 +1,8 @@
-'use strict';
-
-var times = require('../times');
-var calcData = require('../data/calcdelta');
-var ObjectID = require('mongodb').ObjectID;
-const forwarded = require('forwarded-for');
+import times from '../times';
+import calcData from '../data/calcdelta';
+import { ObjectID } from 'mongodb';
+import forwarded from 'forwarded-for';
+import socketIO from 'socket.io';
 
 function getRemoteIP (req) {
   const address = forwarded(req, req.headers);
@@ -600,4 +599,4 @@ function init (env, ctx, server) {
   return websocket();
 }
 
-module.exports = init;
+export default init;

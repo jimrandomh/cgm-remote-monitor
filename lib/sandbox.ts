@@ -1,8 +1,8 @@
-'use strict';
-
-var _ = require('lodash');
-var units = require('./units')();
-var times = require('./times');
+import _ from 'lodash';
+import unitsModule from './units';
+import times from './times';
+import profileFunctionsModule from './profilefunctions';
+const units = unitsModule();
 
 function init () {
   var sbx: any = {};
@@ -55,7 +55,7 @@ function init () {
     sbx.language = ctx.language;
     sbx.translate = ctx.language.translate;
 
-    var profile = require('./profilefunctions')(null, ctx);
+    var profile = profileFunctionsModule(null, ctx);
     //Plugins will expect the right profile based on time
     profile.loadData(_.cloneDeep(ctx.ddata.profiles));
     profile.updateTreatments(ctx.ddata.profileTreatments, ctx.ddata.tempbasalTreatments, ctx.ddata.combobolusTreatments);
@@ -296,4 +296,4 @@ function init () {
   return sbx;
 }
 
-module.exports = init;
+export default init;

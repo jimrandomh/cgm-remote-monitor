@@ -1,5 +1,4 @@
-'use strict';
-
+import languageModule from './language';
 var constants = require('./constants');
 
 var levels: any = {
@@ -11,7 +10,7 @@ var levels: any = {
   , NONE: constants.LEVEL_NONE
 };
 
-levels.language = require('./language')();
+levels.language = languageModule();
 levels.translate = levels.language.translate;
 
 var level2Display = {
@@ -49,4 +48,4 @@ levels.toStatusClass = function toStatusClass(level) {
 };
 
 
-module.exports = levels;
+export default levels;

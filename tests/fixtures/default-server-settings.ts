@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports = {
+const defaultServerSettings = {
   name: 'Nightscout'
   , version: '0.8.0'
   , apiEnabled: true
@@ -35,3 +33,4 @@ module.exports = {
   }
   , runtimeState: 'loaded'
 };
+export default defaultServerSettings;

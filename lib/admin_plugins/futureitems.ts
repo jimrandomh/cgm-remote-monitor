@@ -13,7 +13,7 @@ function init () {
   return futureitems;
 }
 
-module.exports = init;
+export default init;
 
 futureitems.actions = [
   {

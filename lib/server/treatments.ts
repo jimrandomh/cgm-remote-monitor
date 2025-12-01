@@ -1,12 +1,11 @@
-'use strict';
-
-var _ = require('lodash');
-var async = require('async');
-var moment = require('moment');
-var find_options = require('./query');
+import _ from 'lodash';
+import async from 'async';
+import moment from 'moment';
+import find_options from './query';
+import { ObjectID } from 'mongodb';
+import aggregateModule from './aggregate';
 
 function storage (env, ctx) {
-  var ObjectID = require('mongodb').ObjectID;
 
   function create (objOrArray, fn) {
 
@@ -190,7 +189,7 @@ function storage (env, ctx) {
 
   api.remove = remove;
   api.save = save;
-  api.aggregate = require('./aggregate')({ }, api);
+  api.aggregate = aggregateModule({ }, api);
 
   return api;
 }
@@ -288,4 +287,4 @@ storage.queryOpts = {
   , dateField: 'created_at'
 };
 
-module.exports = storage;
+export default storage;

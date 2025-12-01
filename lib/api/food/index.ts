@@ -1,10 +1,8 @@
-'use strict';
-
 var consts = require('../../constants');
+import express from 'express';
 
 function configure (app, wares, ctx) {
-    var express = require('express'),
-        api = express.Router( );
+    var api = express.Router( );
 
     // invoke common middleware
     api.use(wares.sendJSONStatus);
@@ -84,5 +82,5 @@ function configure (app, wares, ctx) {
     return api;
 }
 
-module.exports = configure;
+export default configure;
 

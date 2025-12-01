@@ -1,4 +1,3 @@
-'use strict';
 import pluginsInit from '../plugins';
 import alexaPlugin from '../plugins/alexa';
 import pushoverPlugin from '../plugins/pushover';
@@ -6,8 +5,38 @@ import makerPlugin from '../plugins/maker';
 import virtAssistBasePlugin from '../plugins/virtAsstBase';
 import googlehomePlugin from '../plugins/googlehome';
 import { init as mmConnectInit } from '../plugins/mmconnect';
-
+import momentTz from 'moment-timezone';
+import busModule from '../bus';
+import adminnotifiesModule from '../adminnotifies';
+import semver from 'semver';
+import url from 'url';
+import openapsStorageModule from '../storage/openaps-storage';
+import mongoStorageModule from '../storage/mongo-storage';
+import axiosModule from 'axios';
+import authorizationModule from '../authorization';
+import levels from '../levels';
+import middlewareModule from '../middleware';
+import pushnotifyModule from './pushnotify';
+import loopModule from './loop';
+import activityModule from './activity';
+import entriesModule from './entries';
+import treatmentsModule from './treatments';
+import devicestatusModule from './devicestatus';
+import profileModule from './profile';
+import foodModule from './food';
+import propertiesModule from '../api2/properties';
+import ddataModule from '../data/ddata';
+import cacheModule from './cache';
+import dataloaderModule from '../data/dataloader';
+import notificationsModule from '../notifications';
+import purifierModule from './purifier';
+import pebbleModule from './pebble';
+import sandboxModule from '../sandbox';
+import nightscoutConnect from 'nightscout-connect';
+import bridgeModule from '../plugins/bridge';
+import bootevent from 'bootevent'
 import _ from 'lodash';
+
 const UPDATE_THROTTLE = 5000;
 
 function boot (env, language) {
@@ -17,11 +46,11 @@ function boot (env, language) {
     console.log('Executing startBoot');
 
     ctx.bootErrors = [ ];
-    ctx.moment = require('moment-timezone');
+    ctx.moment = momentTz;
     ctx.runtimeState = 'booting';
     ctx.settings = env.settings;
-    ctx.bus = require('../bus')(env.settings, ctx);
-    ctx.adminnotifies = require('../adminnotifies')(ctx);
+    ctx.bus = busModule(env.settings, ctx);
+    ctx.adminnotifies = adminnotifiesModule(ctx);
     if (env.notifies) {
       for (var i = 0; i < env.notifies.length; i++) {
         ctx.adminnotifies.addNotify(env.notifies[i]);
@@ -40,7 +69,6 @@ function boot (env, language) {
 
     console.log('Executing checkNodeVersion');
 
-    var semver = require('semver');
     var nodeVersion = process.version;
 
     const isLTS = process.release.lts ? true : false;
@@ -79,7 +107,6 @@ function boot (env, language) {
     console.log('Executing augmentSettings');
 
     var configURL = env.IMPORT_CONFIG || null;
-    var url = require('url');
     var href = null;
 
     if (configURL) {
@@ -92,7 +119,7 @@ function boot (env, language) {
 
     if(configURL && href) {
       var axios_default = { headers: { 'Accept': 'application/json' } };
-      var axios = require('axios').create(axios_default);
+      var axios = axiosModule.create(axios_default);
       console.log('Getting settings from', href);
       return axios.get(href).then(function (resp) {
         var body = resp.data;
@@ -156,7 +183,7 @@ function boot (env, language) {
 
     try {
       if (_.startsWith(env.storageURI, 'openaps://')) {
-        require('../storage/openaps-storage')(env, function ready (err, store) {
+        openapsStorageModule(env, function ready (err, store) {
           if (err) {
             throw err;
           }
@@ -166,7 +193,7 @@ function boot (env, language) {
         });
       } else {
         //TODO assume mongo for now, when there are more storage options add a lookup
-        require('../storage/mongo-storage')(env, function ready(err, store) {
+        mongoStorageModule(env, function ready(err, store) {
           // FIXME, error is always null, if there is an error, the index.js will throw an exception
           if (err) {
             console.info('ERROR CONNECTING TO MONGO', err);
@@ -194,7 +221,7 @@ function boot (env, language) {
       return next();
     }
 
-    ctx.authorization = require('../authorization')(env, ctx);
+    ctx.authorization = authorizationModule(env, ctx);
     ctx.authorization.storage.ensureIndexes();
     ctx.authorization.storage.reload(function loaded (err) {
       if (err) {
@@ -213,7 +240,7 @@ function boot (env, language) {
       return next();
     }
 
-    ctx.levels = require('../levels');
+    ctx.levels = levels;
     ctx.levels.translate = ctx.language.translate;
 
     ///////////////////////////////////////////////////
@@ -226,26 +253,26 @@ function boot (env, language) {
       , moment: ctx.moment
     }).registerServerDefaults();
 
-    ctx.wares = require('../middleware/')(env);
+    ctx.wares = middlewareModule(env);
 
     ctx.pushover = pushoverPlugin(env, ctx);
     ctx.maker = makerPlugin(env);
-    ctx.pushnotify = require('./pushnotify')(env, ctx);
-    ctx.loop = require('./loop')(env, ctx);
+    ctx.pushnotify = pushnotifyModule(env, ctx);
+    ctx.loop = loopModule(env, ctx);
 
-    ctx.activity = require('./activity')(env, ctx);
-    ctx.entries = require('./entries')(env, ctx);
-    ctx.treatments = require('./treatments')(env, ctx);
-    ctx.devicestatus = require('./devicestatus')(env.devicestatus_collection, ctx);
-    ctx.profile = require('./profile')(env.profile_collection, ctx);
-    ctx.food = require('./food')(env, ctx);
-    ctx.pebble = require('./pebble')(env, ctx);
-    ctx.properties = require('../api2/properties')(env, ctx);
-    ctx.ddata = require('../data/ddata')();
-    ctx.cache = require('./cache')(env,ctx);
-    ctx.dataloader = require('../data/dataloader')(env, ctx);
-    ctx.notifications = require('../notifications')(env, ctx);
-    ctx.purifier = require('./purifier')(env,ctx);
+    ctx.activity = activityModule(env, ctx);
+    ctx.entries = entriesModule(env, ctx);
+    ctx.treatments = treatmentsModule(env, ctx);
+    ctx.devicestatus = devicestatusModule(env.devicestatus_collection, ctx);
+    ctx.profile = profileModule(env.profile_collection, ctx);
+    ctx.food = foodModule(env, ctx);
+    ctx.pebble = pebbleModule(env, ctx);
+    ctx.properties = propertiesModule(env, ctx);
+    ctx.ddata = ddataModule();
+    ctx.cache = cacheModule(env,ctx);
+    ctx.dataloader = dataloaderModule(env, ctx);
+    ctx.notifications = notificationsModule(env, ctx);
+    ctx.purifier = purifierModule(env,ctx);
 
     if (env.settings.isEnabled('alexa') || env.settings.isEnabled('googlehome')) {
       ctx.virtAsstBase = virtAssistBasePlugin(env, ctx);
@@ -307,7 +334,7 @@ function boot (env, language) {
 
     ctx.bus.on('data-loaded', function updatePlugins ( ) {
       console.info('data loaded: reloading sandbox data and updating plugins');
-      var sbx = require('../sandbox')().serverInit(env, ctx);
+      var sbx = sandboxModule().serverInit(env, ctx);
       ctx.plugins.setProperties(sbx);
       ctx.notifications.initRequests();
       ctx.plugins.checkNotifications(sbx);
@@ -327,7 +354,7 @@ function boot (env, language) {
 
   function setupConnect (ctx, next) {
     console.log('Executing setupConnect');
-    ctx.nightscoutConnect = require('nightscout-connect')(env, ctx)
+    ctx.nightscoutConnect = nightscoutConnect(env, ctx)
     // ctx.nightscoutConnect.
     return next( );
   }
@@ -340,7 +367,7 @@ function boot (env, language) {
       return next();
     }
 
-    ctx.bridge = require('../plugins/bridge')(env, ctx.bus);
+    ctx.bridge = bridgeModule(env, ctx.bus);
     if (ctx.bridge) {
       ctx.bridge.startEngine(ctx.entries);
       console.log("DEPRECATION WARNING", "PLEASE CONSIDER nightscout-connect instead.");
@@ -379,7 +406,7 @@ function boot (env, language) {
     next( );
   }
 
-  return require('bootevent')( )
+  return bootevent()
     .acquire(startBoot)
     .acquire(checkNodeVersion)
     .acquire(checkEnv)
@@ -396,4 +423,4 @@ function boot (env, language) {
     .acquire(finishBoot);
 }
 
-module.exports = boot;
+export default boot;

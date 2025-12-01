@@ -1,5 +1,3 @@
-'use strict';
-
 function init (client, $) {
 
   var notifies: any = {};
@@ -100,4 +98,4 @@ function init (client, $) {
 
 }
 
-module.exports = init;
+export default init;

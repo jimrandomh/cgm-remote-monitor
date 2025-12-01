@@ -1,5 +1,5 @@
-var fs = require('fs');
-var times = require('../lib/times');
+import fs from 'fs';
+import times from '../lib/times';
 
 var data = '';
 var END_TIME = Date.now();

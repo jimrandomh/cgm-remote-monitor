@@ -1,27 +1,31 @@
-'use strict';
-
-var _ = require('lodash');
-var request = require('supertest');
-var should = require('should');
-var language = require('../lib/language')();
+import _ from 'lodash';
+import request from 'supertest';
+import should from 'should';
+import languageModule from '../lib/language';
+const language = languageModule();
+import api from '../lib/api';
+import envModule from '../lib/server/env';
+import middlewareModule from '../lib/middleware';
+import express from 'express';
+import bootEventModule from '../lib/server/bootevent';
+import ddataModule from '../lib/data/ddata';
 
 describe('Devicestatus API', function ( ) {
   this.timeout(10000);
   var self: any = this;
   var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
 
-  var api = require('../lib/api/');
   beforeEach(function (done) {
     process.env.API_SECRET = 'this is my long pass phrase';
-    self.env = require('../lib/server/env')();
+    self.env = envModule();
     self.env.settings.authDefaultRoles = 'readable';
     self.env.settings.enable = ['careportal', 'api'];
-    this.wares = require('../lib/middleware/')(self.env);
-    self.app = require('express')();
+    this.wares = middlewareModule(self.env);
+    self.app = express();
     self.app.enable('api');
-    require('../lib/server/bootevent')(self.env, language).boot(function booted(ctx) {
+    bootEventModule(self.env, language).boot(function booted(ctx) {
       self.ctx = ctx;
-      self.ctx.ddata = require('../lib/data/ddata')();
+      self.ctx.ddata = ddataModule();
       self.app.use('/api', api(self.env, ctx));
       done();
     });

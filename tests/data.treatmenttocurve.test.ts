@@ -1,17 +1,17 @@
-'use strict';
-
-require('should');
-
-var fitTreatmentsToBGCurve = require('../lib/data/treatmenttocurve');
+import should from 'should';
+import fitTreatmentsToBGCurve from '../lib/data/treatmenttocurve';
+import ddataModule from '../lib/data/ddata';
+import settingsModule from '../lib/settings';
+import languageModule from '../lib/language';
 
 describe('Data', function ( ) {
 
   var now = Date.now();
   var before = now - (5 * 60 * 1000);
-  var settings = require('../lib/settings')();
+  var settings = settingsModule();
 
   it('update treatment display BGs', function() {
-    var ddata = require('../lib/data/ddata')();
+    var ddata = ddataModule();
     ddata.sgvs = [{mgdl: 90, mills: before},{mgdl: 100, mills: now}];
     ddata.treatments = [
       {_id: 'someid_1', mills: before, glucose: 100, units: 'mgdl'} //with glucose and units
@@ -24,7 +24,7 @@ describe('Data', function ( ) {
         settings: settings
       }
       , {
-        language: require('../lib/language')()
+        language: languageModule()
       }
     );
     ddata.treatments[0].mgdl.should.equal(100);

@@ -1,12 +1,16 @@
-'use strict';
-
-const request = require('supertest');
-const should = require('should');
-const language = require('../lib/language')();
-//const io = require('socket.io-client');
+import request from 'supertest';
+import should from 'should';
+import languageModule from '../lib/language';
+const language = languageModule();
+import bootEventModule from '../lib/server/bootevent';
+import apiModule from '../lib/api';
+import appModule from '../lib/server/app';
+import websocketModule from '../lib/server/websocket';
+import http from 'http';
+import envModule from '../lib/server/env';
+//import io from 'socket.io-client';
 
 describe('API_SECRET', function() {
-  var api;
   var scope: any = this;
   var websocket;
   var app;
@@ -30,9 +34,8 @@ describe('API_SECRET', function() {
   });
 
   function setup_app (env, fn) {
-    api = require('../lib/api/');
-    require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
-      ctx.app = api(env, ctx);
+    bootEventModule(env, language).boot(function booted (ctx) {
+      ctx.app = apiModule(env, ctx);
       scope.app = ctx.app;
       scope.entries = ctx.entries;
       fn(ctx);
@@ -40,16 +43,15 @@ describe('API_SECRET', function() {
   }
 
   function setup_big_app (env, fn) {
-    api = require('../lib/api/');
-    require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
-      ctx.app = api(env, ctx);
+    bootEventModule(env, language).boot(function booted (ctx) {
+      ctx.app = apiModule(env, ctx);
       scope.app = ctx.app;
       scope.entries = ctx.entries;
 
-      app = require('../lib/server/app')(env, ctx);
-      server = require('http').createServer(app);
+      app = appModule(env, ctx);
+      server = http.createServer(app);
       listener = server.listen(1337, 'localhost');
-      websocket = require('../lib/server/websocket')(env, ctx, server);
+      websocket = websocketModule(env, ctx, server);
 
       fn(ctx);
     });
@@ -60,7 +62,7 @@ describe('API_SECRET', function() {
 
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')();
+    var env = envModule();
 
     env.enclave.isApiKey(known).should.equal(true);
 
@@ -80,7 +82,7 @@ describe('API_SECRET', function() {
     var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')();
+    var env = envModule();
     env.enclave.isApiKey(known).should.equal(true);
     setup_app(env, function(ctx) {
       ctx.app.enabled('api').should.equal(true);
@@ -97,7 +99,7 @@ describe('API_SECRET', function() {
   it('should not work short', function() {
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'tooshort';
-    var env = require('../lib/server/env')();
+    var env = envModule();
     should.not.exist(env.api_secret);
     env.err[0].desc.should.startWith('API_SECRET should be at least');
   });
@@ -130,7 +132,7 @@ describe('API_SECRET', function() {
 
     var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')();
+    var env = envModule();
 
     setup_big_app(env, function(ctx) {
 

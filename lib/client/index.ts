@@ -1,31 +1,44 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var globalScope: any = typeof window !== 'undefined' ? window : global;
 var $: JQueryStatic = (globalScope && globalScope.$) || require('jquery');
 var d3 = (globalScope && globalScope.d3) || require('d3');
 var io = (globalScope && globalScope.io) || require('socket.io-client');
-var shiroTrie = require('shiro-trie');
+import shiroTrie from 'shiro-trie';
 
-var Storages = require('js-storage');
+import Storages from 'js-storage';
 
-var language = require('../language')();
-var sandbox = require('../sandbox')();
-var units = require('../units')();
-var levels = require('../levels');
-var times = require('../times');
-var receiveDData = require('./receiveddata');
+import languageModule from '../language';
+const language = languageModule();
+import sandboxModule from '../sandbox';
+const sandbox = sandboxModule();
+import unitsModule from '../units';
+const units = unitsModule();
+import levels from '../levels';
+import times from '../times';
+import receiveDData from './receiveddata';
 import pluginsInit from '../plugins/index';
+import browserSettings from './browser-settings';
+import browserUtilsModule from './browser-utils';
+import ddataModule from '../data/ddata';
+import ticks from './ticks';
+import addminnotifiesClientModule from './adminnotifiesclient';
+import utilsModule from '../utils';
+import busModule from '../bus';
+import notificationsModule from '../notifications';
+import rendererModule from './renderer';
+import careportalModule from './careportal';
+import boluscalcModule from './boluscalc';
+import profileFunctionsModule from '../profilefunctions';
+import chartModule from './chart';
 
 var brushing = false;
 
-var browserSettings;
 var moment = (globalScope && globalScope.moment) || require('moment');
 var timezones = moment.tz ? moment.tz.names() : [];
 
 var client: any = {};
 
-var hashauth = require('./hashauth');
+import hashauth from './hashauth';
 client.hashauth = hashauth.init(client, $);
 
 $('#loadingMessageText').html('Connecting to server');
@@ -51,7 +64,7 @@ client.crashed = function crashed () {
 
 client.init = function init (callback) {
 
-  client.browserUtils = require('./browser-utils')($);
+  client.browserUtils = browserUtilsModule($);
 
   var token = client.browserUtils.queryParms().token;
   var secret = client.hashauth.apisecrethash || Storages.localStorage.get('apisecrethash');
@@ -126,7 +139,6 @@ client.loadLanguage = function loadLanguage (serverSettings, callback) {
 
   $('#loadingMessageText').html('Loading language file');
 
-  browserSettings = require('./browser-settings');
   client.settings = browserSettings(client, serverSettings, $);
   console.log('language is', client.settings.language);
 
@@ -182,11 +194,11 @@ client.load = function load (serverSettings, callback) {
   client.now = Date.now();
   client.dataLastUpdated = 0;
   client.lastPluginUpdateTime = 0;
-  client.ddata = require('../data/ddata')();
+  client.ddata = ddataModule();
   client.defaultForecastTime = times.mins(30).msecs;
   client.forecastTime = client.now + client.defaultForecastTime;
   client.entries = [];
-  client.ticks = require('./ticks');
+  client.ticks = ticks;
 
   //containers
   var container = $('.container')
@@ -218,7 +230,7 @@ client.load = function load (serverSettings, callback) {
 
   browserSettings.loadPluginSettings(client);
 
-  client.utils = require('../utils')({
+  client.utils = utilsModule({
     settings: client.settings
     , language: language
     , moment: moment
@@ -232,7 +244,7 @@ client.load = function load (serverSettings, callback) {
 
   client.ctx = {
     data: {}
-    , bus: require('../bus')(client.settings, client.ctx)
+    , bus: busModule(client.settings, client.ctx)
     , settings: client.settings
     , pluginBase: client.plugins.base(majorPills, minorPills, statusPills, bgStatus, client.tooltip, Storages.localStorage)
     , moment: moment
@@ -243,15 +255,15 @@ client.load = function load (serverSettings, callback) {
   levels.translate = language.translate;
   client.ctx.levels = levels;
 
-  client.ctx.notifications = require('../notifications')(client.settings, client.ctx);
+  client.ctx.notifications = notificationsModule(client.settings, client.ctx);
 
   client.sbx = sandbox.clientInit(client.ctx, client.now);
-  client.renderer = require('./renderer')(client, d3, $);
+  client.renderer = rendererModule(client, d3, $);
 
   //After plugins are initialized with browser settings;
   browserSettings.loadAndWireForm();
 
-  client.adminnotifies = require('./adminnotifiesclient')(client, $);
+  client.adminnotifies = addminnotifiesClientModule(client, $);
 
   if (serverSettings && serverSettings.authorized) {
     client.authorized = serverSettings.authorized;
@@ -309,10 +321,10 @@ client.load = function load (serverSettings, callback) {
   client.formatTime = formatTime;
   client.dataUpdate = dataUpdate;
 
-  client.careportal = require('./careportal')(client, $);
-  client.boluscalc = require('./boluscalc')(client, $);
+  client.careportal = careportalModule(client, $);
+  client.boluscalc = boluscalcModule(client, $);
 
-  var profile = require('../profilefunctions')(null, client.ctx);
+  var profile = profileFunctionsModule(null, client.ctx);
 
   client.profilefunctions = profile;
 
@@ -1388,7 +1400,7 @@ client.load = function load (serverSettings, callback) {
 
     if (!isInitialData) {
       isInitialData = true;
-      chart = client.chart = require('./chart')(client, d3, $);
+      chart = client.chart = chartModule(client, d3, $);
       chart.update(true);
       brushed();
       chart.update(false);
@@ -1401,4 +1413,4 @@ client.load = function load (serverSettings, callback) {
   }
 };
 
-module.exports = client;
+export default client;

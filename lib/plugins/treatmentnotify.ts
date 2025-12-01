@@ -1,5 +1,5 @@
 import _ from 'lodash';
-const times = require('../times');
+import times from '../times';
 import crypto from 'crypto';
 import simpleAlarmsPlugin from './simplealarms';
 

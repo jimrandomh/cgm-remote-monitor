@@ -1,5 +1,3 @@
-'use strict';
-
 var consts = require('../constants');
 
 var moment = window.moment;
@@ -9,7 +7,7 @@ function init( ) {
   return utils;
 }
 
-module.exports = init;
+export default init;
 
 utils.localeDate = function localeDate(day) {
   var translate = window.Nightscout.client.translate;

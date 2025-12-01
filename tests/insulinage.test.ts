@@ -1,20 +1,24 @@
-'use strict';
-
-require('should');
-const helper = require('./inithelper')();
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
 const levels = helper.ctx.levels;
 import insulinagePlugin from '../lib/plugins/insulinage';
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
+import languageModule from '../lib/language';
 
 describe('insulinage', function ( ) {
-    var env = require('../lib/server/env')();
+    var env = envModule();
     var ctx = helper.getctx();
-    ctx.ddata = require('../lib/data/ddata')();
-    ctx.notifications = require('../lib/notifications')(env, ctx);
+    ctx.ddata = ddataModule();
+    ctx.notifications = notificationsModule(env, ctx);
 
     var iage = insulinagePlugin(ctx);
-    var sandbox = require('../lib/sandbox')(ctx);
+    var sandbox = sandboxModule(ctx);
     function prepareSandbox ( ) {
-        var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+        var sbx = sandboxModule().serverInit(env, ctx);
         sbx.offerProperty('iob', function () {
             return {iob: 0};
         });
@@ -39,7 +43,7 @@ describe('insulinage', function ( ) {
                     done();
                 }
             }
-            , language: require('../lib/language')()
+            , language: languageModule()
         };
 
         var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -66,7 +70,7 @@ describe('insulinage', function ( ) {
                     done();
                 }
             }
-            , language: require('../lib/language')()
+            , language: languageModule()
         };
 
         var sbx = sandbox.clientInit(ctx, Date.now(), data);

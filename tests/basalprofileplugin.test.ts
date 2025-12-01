@@ -1,20 +1,27 @@
-const should = require('should');
-const fs = require('fs');
-const language = require('../lib/language')(fs);
+import should from 'should';
+import fs from 'fs';
+import languageModule from '../lib/language';
+const language = languageModule(fs);
 
-const helper = require('./inithelper')();
+import helperModule from './inithelper';
+const helper = helperModule();
 import basalprofilePlugin from '../lib/plugins/basalprofile';
+import sandboxModule from '../lib/sandbox';
+const sandbox = sandboxModule();
+import envModule from '../lib/server/env';
+const env = envModule();
+import notificationsModule from '../lib/notifications';
+import ddataModule from '../lib/data/ddata';
+import profileFunctionsModule from '../lib/profilefunctions';
 
 describe('basalprofile', function ( ) {
 
-  var sandbox = require('../lib/sandbox')();
-  var env = require('../lib/server/env')();
   var ctx: any = {
     settings: {}
     , language: language
-    , ddata: require('../lib/data/ddata')()
+    , ddata: ddataModule()
   };
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.notifications = notificationsModule(env, ctx);
 
   var basal = basalprofilePlugin(ctx);
 
@@ -54,7 +61,7 @@ describe('basalprofile', function ( ) {
     ]
   };
 
-  var profile = require('../lib/profilefunctions')([profileData], helper.ctx);
+  var profile = profileFunctionsModule([profileData], helper.ctx);
 
   it('update basal profile pill', function (done) {
     var data: any = {};

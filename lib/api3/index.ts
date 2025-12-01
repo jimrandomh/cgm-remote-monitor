@@ -1,15 +1,15 @@
-'use strict';
-
-const express = require('express')
-  , bodyParser = require('body-parser')
-  , renderer = require('./shared/renderer')
-  , storageSocket = require('./storageSocket')
-  , alarmSocket = require('./alarmSocket')
-  , apiConst = require('./const.json')
-  , security = require('./security')
-  , genericSetup = require('./generic/setup')
-  , opTools = require('./shared/operationTools')
-  ;
+import express from 'express'
+import bodyParser from 'body-parser'
+import * as renderer from './shared/renderer'
+import storageSocket from './storageSocket'
+import alarmSocket from './alarmSocket'
+import * as security from './security'
+import genericSetup from './generic/setup'
+import * as opTools from './shared/operationTools'
+import statusModule from './specific/status';
+const apiConst = require('./const.json')
+import versionModule from './specific/version';
+import lastModifiedModule from './specific/lastModified';
 
 function configure (env, ctx) {
 
@@ -75,7 +75,7 @@ function configure (env, ctx) {
 
   self.setupApiRoutes = function setupApiRoutes () {
 
-    app.get('/version', require('./specific/version')(app, ctx, env));
+    app.get('/version', versionModule(app, ctx, env));
 
     if (app.get('env') === 'development' || app.get('ci')) { // for development and testing purposes only
       app.get('/test', async function test (req, res) {
@@ -91,9 +91,9 @@ function configure (env, ctx) {
       });
     }
 
-    app.get('/lastModified', require('./specific/lastModified')(app, ctx, env));
+    app.get('/lastModified', lastModifiedModule(app, ctx, env));
 
-    app.get('/status', require('./specific/status')(app, ctx, env));
+    app.get('/status', statusModule(app, ctx, env));
   };
 
 
@@ -115,4 +115,4 @@ function configure (env, ctx) {
   return app;
 }
 
-module.exports = configure;
+export default configure;

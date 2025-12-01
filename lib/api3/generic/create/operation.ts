@@ -1,13 +1,10 @@
-'use strict';
+import _ from 'lodash';
+import * as security from '../../security';
+import insert from './insert';
+import replace from '../update/replace';
+import * as opTools from '../../shared/operationTools';
 
-const _ = require('lodash')
-  , apiConst = require('../../const.json')
-  , security = require('../../security')
-  , insert = require('./insert')
-  , replace = require('../update/replace')
-  , opTools = require('../../shared/operationTools')
-  ;
-
+const apiConst = require('../../const.json')
 
 /**
  * CREATE: Inserts a new document into the collection
@@ -60,4 +57,4 @@ function createOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = createOperation;
+export default createOperation;

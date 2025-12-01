@@ -1,5 +1,5 @@
 import should from 'should';
-var levels = require('../lib/levels');
+import levels from '../lib/levels';
 import makerPlugin from '../lib/plugins/maker';
 
 describe('maker', function ( ) {

@@ -1,17 +1,20 @@
-'use strict';
-
-const _ = require('lodash');
-const should = require('should');
-const helper = require('./inithelper')();
+import _ from 'lodash';
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
 import loopPlugin from '../lib/plugins/loop';
+import envModule from '../lib/server/env';
+import sandboxModule from '../lib/sandbox';
+import notificationsModule from '../lib/notifications';
+import languageModule from '../lib/language';
 
 var ctx_top = helper.getctx();
 ctx_top.language.set('en');
 const language = ctx_top.language;
 
-var env = require('../lib/server/env')();
+var env = envModule();
 var loop = loopPlugin(ctx_top);
-var sandbox = require('../lib/sandbox')(ctx_top);
+var sandbox = sandboxModule(ctx_top);
 
 var statuses = [
   {
@@ -199,7 +202,7 @@ describe('loop', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, ctx_top)
+      , notifications: notificationsModule(env, ctx_top)
       , language: language
     };
 
@@ -207,7 +210,7 @@ describe('loop', function ( ) {
 
     var notStatuses = _.cloneDeep(statuses);
     notStatuses[0].loop.enacted.received = false;
-    var sbx = require('../lib/sandbox')().clientInit(ctx, now, {devicestatus: notStatuses});
+    var sbx = sandboxModule().clientInit(ctx, now, {devicestatus: notStatuses});
 
     sbx.offerProperty = function mockedOfferProperty (name, setter) {
       name.should.equal('loop');
@@ -226,7 +229,7 @@ describe('loop', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, ctx_top)
+      , notifications: notificationsModule(env, ctx_top)
       , language: language
     };
 
@@ -248,7 +251,7 @@ describe('loop', function ( ) {
       settings: {
         units: 'mg/dl'
       }
-      , notifications: require('../lib/notifications')(env, ctx_top)
+      , notifications: notificationsModule(env, ctx_top)
       , language: language
     };
 

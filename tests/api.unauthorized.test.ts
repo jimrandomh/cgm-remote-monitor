@@ -1,30 +1,33 @@
-'use strict';
-
-var request = require('supertest');
-var load = require('./fixtures/load');
-var should = require('should');
-var language = require('../lib/language')();
+import request from 'supertest';
+import load from './fixtures/load';
+import should from 'should';
+import languageModule from '../lib/language';
+const language = languageModule();
+import apiEntries from '../lib/api/entries';
+import serverEntries from '../lib/server/entries';
+import envModule from '../lib/server/env';
+import middlewareModule from '../lib/middleware';
+import express from 'express';
+import bootEventModule from '../lib/server/bootevent';
 
 describe('authed REST api', function ( ) {
-  var entries = require('../lib/api/entries/');
-
   this.timeout(20000);
 
   before(function (done) {
     var known = 'b723e97aa97846eb92d5264f084b2823f57c4aa1';
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')( );
+    var env = envModule();
     env.settings.authDefaultRoles = 'readable';
-    this.wares = require('../lib/middleware/')(env);
+    this.wares = middlewareModule(env);
     this.archive = null;
-    this.app = require('express')( );
+    this.app = express();
     this.app.enable('api');
     var self: any = this;
     self.known_key = known;
-    require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
-      self.app.use('/', entries(self.app, self.wares, ctx, env));
-      self.archive = require('../lib/server/entries')(env, ctx);
+    bootEventModule(env, language).boot(function booted (ctx) {
+      self.app.use('/', apiEntries(self.app, self.wares, ctx, env));
+      self.archive = serverEntries(env, ctx);
 
       var creating = load('json');
       // creating.push({type: 'sgv', sgv: 100, date: Date.now()});

@@ -1,15 +1,14 @@
-'use strict';
-
-const _last = require('lodash/last');
-const _isNil = require('lodash/isNil');
-const _first = require('lodash/first');
-const _includes = require('lodash/includes');
-const _ = require('lodash');
-const moment = require('moment');
+import _last from 'lodash/last';
+import _isNil from 'lodash/isNil';
+import _first from 'lodash/first';
+import _includes from 'lodash/includes';
+import _ from 'lodash';
+import moment from 'moment';
+import express from 'express';
 
 const consts = require('../../constants');
-const es = require('event-stream');
-const braces = require('braces');
+import es from 'event-stream';
+import braces from 'braces';
 const expand = braces.expand;
 
 const ID_PATTERN = /^[a-f\d]{24}$/;
@@ -35,8 +34,7 @@ function isId (value) {
 function configure (app, wares, ctx, env) {
   // default storage biased towards entries.
   const entries = ctx.entries;
-  const express = require('express')
-    , api = express.Router();
+  const api = express.Router();
 
   // invoke common middleware
   api.use(wares.sendJSONStatus);
@@ -817,4 +815,4 @@ function configure (app, wares, ctx, env) {
 }
 
 // expose module
-module.exports = configure;
+export default configure;

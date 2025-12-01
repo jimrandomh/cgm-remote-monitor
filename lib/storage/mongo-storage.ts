@@ -1,6 +1,4 @@
-'use strict';
-
-const MongoClient = require('mongodb').MongoClient;
+import { MongoClient } from 'mongodb';
 
 const mongo: any = {
   client: null,
@@ -94,4 +92,4 @@ function init(env, cb, forceNewConnection) {
   return maybe_connect(cb);
 }
 
-module.exports = init;
+export default init;

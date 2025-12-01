@@ -1,7 +1,5 @@
-'use strict';
-
-var _ = require('lodash');
-var times = require('../times');
+import _ from 'lodash';
+import times from '../times';
 var consts = require('../constants');
 
 var DEFAULT_FOCUS = times.hours(3).msecs
@@ -1279,4 +1277,4 @@ function init (client, d3) {
   return renderer;
 }
 
-module.exports = init;
+export default init;

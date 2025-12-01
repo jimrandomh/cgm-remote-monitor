@@ -1,6 +1,5 @@
-'use strict';
+import should from 'should';
 
-require('should');
 
 // This test is included just so we have an easy to template to intentionally cause
 // builds to fail

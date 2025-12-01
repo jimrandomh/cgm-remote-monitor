@@ -1,9 +1,7 @@
-'use strict';
-
-require('should');
+import should from 'should';
+import levels from '../lib/levels';
 
 describe('levels', function ( ) {
-  var levels = require('../lib/levels');
 
   it('have levels', function () {
     levels.URGENT.should.equal(2);

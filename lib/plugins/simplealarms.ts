@@ -1,4 +1,4 @@
-var times = require('../times');
+import times from '../times';
 
 const init = ((ctx: PluginCtx) => {
   const levels = ctx.levels;

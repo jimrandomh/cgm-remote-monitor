@@ -1,8 +1,6 @@
-'use strict';
+import _ from 'lodash';
 
-var _ = require('lodash');
-
-module.exports = function calcDelta (oldData, newData) {
+export default function calcDelta (oldData, newData) {
 
   var delta: any = {'delta': true};
   var changesFound = false;

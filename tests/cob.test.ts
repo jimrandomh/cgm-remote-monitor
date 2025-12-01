@@ -1,10 +1,10 @@
-'use strict';
-
 import _ from 'lodash';
-const helper = require('./inithelper')();
+import helperModule from './inithelper';
+const helper = helperModule();
 import cobPlugin from '../lib/plugins/cob';
-
-require('should');
+import profileFunctionsModule from '../lib/profilefunctions';
+import sandboxModule from '../lib/sandbox';
+import should from 'should';
 
 describe('COB', function ( ) {
   var ctx = helper.ctx;
@@ -18,7 +18,7 @@ describe('COB', function ( ) {
     , carbs_hr: 30
   };
 
-  var profile = require('../lib/profilefunctions')([profileData], ctx);
+  var profile = profileFunctionsModule([profileData], ctx);
 
   it('should calculate IOB, multiple treatments', function() {
 
@@ -90,7 +90,7 @@ describe('COB', function ( ) {
         }
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     cob.setProperties(sbx);
     cob.updateVisualisation(sbx);
@@ -106,7 +106,7 @@ describe('COB', function ( ) {
       , profile: profile
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     cob.setProperties(sbx);
 

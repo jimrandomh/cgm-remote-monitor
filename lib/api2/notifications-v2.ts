@@ -1,11 +1,8 @@
-'use strict';
-
 var consts = require('../constants');
+import express from 'express';
 
 function configure (app, ctx) {
-  var express = require('express')
-    , api = express.Router( )
-    ;
+  const api = express.Router( );
 
   api.use(ctx.wares.compression());
   api.use(ctx.wares.rawParser);
@@ -27,4 +24,4 @@ function configure (app, ctx) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

@@ -1,5 +1,3 @@
-'use strict';
-
 var init = function init () {
   //for the tests window isn't the global object
   var $ = window.$;
@@ -747,4 +745,4 @@ var init = function init () {
   });
 };
 
-module.exports = init;
+export default init;

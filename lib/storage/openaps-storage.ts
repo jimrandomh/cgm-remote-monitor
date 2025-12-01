@@ -1,9 +1,7 @@
-'use strict';
-
-var _ = require('lodash');
-var fs = require('fs');
-var crypto = require('crypto');
-var MongoMock = require('mongomock');
+import _ from 'lodash';
+import fs from 'fs';
+import crypto from 'crypto';
+import MongoMock from 'mongomock';
 
 var config = {
   collections: {}
@@ -192,4 +190,4 @@ function searchCache(moduleName, callback) {
   }
 }
 
-module.exports = init;
+export default init;

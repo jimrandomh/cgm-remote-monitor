@@ -1,13 +1,10 @@
-'use strict';
-
-const _ = require('lodash')
-  , dateTools = require('../../shared/dateTools')
-  , apiConst = require('../../const.json')
-  , security = require('../../security')
-  , insert = require('../create/insert')
-  , replace = require('./replace')
-  , opTools = require('../../shared/operationTools')
-  ;
+import _ from 'lodash'
+import * as dateTools from '../../shared/dateTools'
+import * as security from '../../security'
+import insert from '../create/insert'
+import replace from './replace'
+import * as opTools from '../../shared/operationTools'
+const apiConst = require('../../const.json')
 
 /**
   * UPDATE: Updates a document in the collection
@@ -83,4 +80,4 @@ function updateOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = updateOperation;
+export default updateOperation;

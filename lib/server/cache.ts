@@ -12,7 +12,7 @@
  * altogether.
  */
 
-const _ = require('lodash');
+import _ from 'lodash';
 const constants = require('../constants');
 
 function cache (env, ctx) {
@@ -108,4 +108,4 @@ function cache (env, ctx) {
   return data;
 }
 
-module.exports = cache;
+export default cache;

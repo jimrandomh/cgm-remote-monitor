@@ -1,10 +1,11 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
+import utilsModule from '../utils';
 
 const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
   var translate = ctx.language.translate;
-  var utils = require('../utils')(ctx);
+  var utils = utilsModule(ctx);
   
   const RECENCY_THRESHOLD = times.mins(30).msecs;
 

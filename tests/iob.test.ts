@@ -1,15 +1,16 @@
-'use strict';
-
 import _ from 'lodash';
 import should from 'should';
-const helper = require('./inithelper')();
+import helperModule from './inithelper';
+const helper = helperModule();
 import iobPlugin from '../lib/plugins/iob';
+import profileFunctionsModule from '../lib/profilefunctions';
+import settingsModule from '../lib/settings';
 
 describe('IOB', function() {
 
   let ctx = helper.ctx;
 
-  ctx.settings = require('../lib/settings')();
+  ctx.settings = settingsModule();
 
   var iob = iobPlugin(ctx);
 
@@ -57,7 +58,7 @@ describe('IOB', function() {
       dia: 3,
       sens: 0};
 
-     var profile = require('../lib/profilefunctions')([profileData], ctx);
+     var profile = profileFunctionsModule([profileData], ctx);
 
       var rightAfterBolus = iob.calcTotal(treatments, [], profile, time);
 
@@ -115,7 +116,7 @@ describe('IOB', function() {
       dia: 4,
       sens: 0};
 
-     var profile = require('../lib/profilefunctions')([profileData], ctx);
+     var profile = profileFunctionsModule([profileData], ctx);
 
       var rightAfterBolus = iob.calcTotal(treatments, [], profile, time);
 
@@ -141,7 +142,7 @@ describe('IOB', function() {
 
   describe('from devicestatus', function () {
     var time = Date.now();
-    var profile = require('../lib/profilefunctions')([{ dia: 3, sens: 0 }], ctx);
+    var profile = profileFunctionsModule([{ dia: 3, sens: 0 }], ctx);
     var treatments = [{
       mills: time - 1,
       insulin: '3.00'

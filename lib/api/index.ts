@@ -1,10 +1,21 @@
-'use strict';
+import _each from 'lodash/each';
+import express from 'express';
+import experiments from './experiments';
+import entries from './entries';
+import treatments from './treatments';
+import profile from './profile';
+import devicestatus from './devicestatus';
+import notificationsApi from './notifications-api';
+import activity from './activity';
+import verifyauth from './verifyauth';
+import adminnotifiesapi from './adminnotifiesapi';
+import food from './food';
+import status from './status';
+import alexa from './alexa';
+import googlehome from './googlehome';
 
 function create (env, ctx) {
-  var _each = require('lodash/each')
-    , express = require('express')
-    ,  app = express( )
-    ;
+  var app = express( );
 
   const wares = ctx.wares;
 
@@ -35,14 +46,14 @@ function create (env, ctx) {
  // Start setting up routes
   if (app.enabled('api')) {
     // experiments
-    app.use('/experiments', require('./experiments/')(app, wares, ctx));
+    app.use('/experiments', experiments(app, wares, ctx));
   }
 
 
   app.use(wares.extensions([
     'json', 'svg', 'csv', 'txt', 'png', 'html', 'tsv'
   ]));
-  var entriesRouter = require('./entries/')(app, wares, ctx, env);
+  var entriesRouter = entries(app, wares, ctx, env);
   // Entries and settings
   app.all('/entries*', entriesRouter);
   app.all('/echo/*', entriesRouter);
@@ -50,31 +61,31 @@ function create (env, ctx) {
   app.all('/slice/*', entriesRouter);
   app.all('/count/*', entriesRouter);
 
-  app.all('/treatments*', require('./treatments/')(app, wares, ctx, env));
-  app.all('/profile*', require('./profile/')(app, wares, ctx));
-  app.all('/devicestatus*', require('./devicestatus/')(app, wares, ctx, env));
-  app.all('/notifications*', require('./notifications-api')(app, wares, ctx));
+  app.all('/treatments*', treatments(app, wares, ctx, env));
+  app.all('/profile*', profile(app, wares, ctx));
+  app.all('/devicestatus*', devicestatus(app, wares, ctx, env));
+  app.all('/notifications*', notificationsApi(app, wares, ctx));
 
-  app.all('/activity*', require('./activity/')(app, wares, ctx));
+  app.all('/activity*', activity(app, wares, ctx));
 
-  app.use('/', wares.sendJSONStatus, require('./verifyauth')(ctx));
+  app.use('/', wares.sendJSONStatus, verifyauth(ctx));
 
-  app.use('/', wares.sendJSONStatus, require('./adminnotifiesapi')(ctx));
+  app.use('/', wares.sendJSONStatus, adminnotifiesapi(ctx));
   
-  app.all('/food*', require('./food/')(app, wares, ctx));
+  app.all('/food*', food(app, wares, ctx));
 
   // Status first
-  app.all('/status*', require('./status')(app, wares, env, ctx));
+  app.all('/status*', status(app, wares, env, ctx));
 
   if (ctx.alexa) {
-    app.all('/alexa*', require('./alexa/')(app, wares, ctx, env));
+    app.all('/alexa*', alexa(app, wares, ctx, env));
   }
 
   if (ctx.googleHome) {
-    app.all('/googlehome*', require('./googlehome/')(app, wares, ctx, env));
+    app.all('/googlehome*', googlehome(app, wares, ctx, env));
   }
 
   return app;
 }
 
-module.exports = create;
+export default create;

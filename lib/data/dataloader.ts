@@ -1,8 +1,6 @@
-'use strict';
-
-const _ = require('lodash');
-const async = require('async');
-const fitTreatmentsToBGCurve = require('./treatmenttocurve');
+import _ from 'lodash';
+import async from 'async';
+import fitTreatmentsToBGCurve from './treatmenttocurve';
 const constants = require('../constants');
 
 function uniqBasedOnMills(a) {
@@ -507,5 +505,5 @@ function loadDatabaseStats(ddata, ctx, callback) {
     });
 }
 
-module.exports = init;
+export default init;
 

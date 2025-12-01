@@ -1,9 +1,7 @@
-'use strict';
+import * as stringTools from '../../shared/stringTools';
+import * as opTools from '../../shared/operationTools';
 
 const  apiConst = require('../../const.json')
-  , stringTools = require('../../shared/stringTools')
-  , opTools = require('../../shared/operationTools')
-  ;
 
 
 /**
@@ -23,4 +21,4 @@ function validate (opCtx, doc) {
   return opTools.validateCommon(doc, res);
 }
 
-module.exports = validate;
+export default validate;

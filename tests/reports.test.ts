@@ -1,10 +1,9 @@
-'use strict';
-
-require('should');
-var _ = require('lodash');
-var benv = require('benv');
-var read = require('fs').readFileSync;
-var serverSettings = require('./fixtures/default-server-settings');
+import should from 'should';
+import _ from 'lodash';
+import benv from 'benv';
+import serverSettings from './fixtures/default-server-settings';
+import hashauth from '../lib/client/hashauth';
+import headlessModule from './fixtures/headless';
 
 var nowData = {
   sgvs: [
@@ -325,7 +324,7 @@ exampleProfile[0].startDate.setMilliseconds(0);
 
 describe('reports', function ( ) {
   var self = this;
-  var headless = require('./fixtures/headless')(benv, this);
+  var headless = headlessModule(benv, this);
   this.timeout(80000);
   
   before(function (done) {
@@ -358,7 +357,6 @@ describe('reports', function ( ) {
   it ('should produce some html', function (done) {
     var client = window.Nightscout.client;
 
-    var hashauth = require('../lib/client/hashauth');
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) {
       hashauth.authenticated = true;
@@ -440,7 +438,6 @@ describe('reports', function ( ) {
   it ('should produce week to week report', function (done) {
     var client = window.Nightscout.client;
 
-    var hashauth = require('../lib/client/hashauth');
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) {
       hashauth.authenticated = true;

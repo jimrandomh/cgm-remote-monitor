@@ -1,11 +1,9 @@
-'use strict';
-
-var _isEmpty = require('lodash/isEmpty');
-var _filter = require('lodash/filter');
-var _pick = require('lodash/pick');
-
-var express = require('express');
-var sandbox = require('../sandbox')();
+import _isEmpty from 'lodash/isEmpty';
+import _filter from 'lodash/filter';
+import _pick from 'lodash/pick';
+import express from 'express';
+import sandboxModule from '../sandbox';
+const sandbox = sandboxModule();
 
 function create (env, ctx) {
   var properties = express( );
@@ -57,4 +55,4 @@ function create (env, ctx) {
   return properties;
 }
 
-module.exports = create;
+export default create;

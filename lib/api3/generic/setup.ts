@@ -1,9 +1,6 @@
-'use strict';
-
-const _ = require('lodash')
-  , dateTools = require('../shared/dateTools')
-  , Collection = require('./collection')
-  ;
+import _ from 'lodash'
+import * as dateTools from '../shared/dateTools'
+import Collection from './collection'
 
 
 function fallbackDate (doc) {
@@ -100,4 +97,4 @@ function setupGenericCollections (ctx, env, app) {
 }
 
 
-module.exports = setupGenericCollections;
+export default setupGenericCollections;

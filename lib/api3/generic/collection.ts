@@ -1,20 +1,17 @@
-'use strict';
-
 const apiConst = require('../const.json')
-  , _ = require('lodash')
-  , dateTools = require('../shared/dateTools')
-  , opTools = require('../shared/operationTools')
-  , stringTools = require('../shared/stringTools')
-  , MongoCollectionStorage = require('../storage/mongoCollection')
-  , CachedCollectionStorage = require('../storage/mongoCachedCollection')
-  , searchOperation = require('./search/operation')
-  , createOperation = require('./create/operation')
-  , readOperation = require('./read/operation')
-  , updateOperation = require('./update/operation')
-  , patchOperation = require('./patch/operation')
-  , deleteOperation = require('./delete/operation')
-  , historyOperation = require('./history/operation')
-  ;
+import _ from 'lodash'
+import * as dateTools from '../shared/dateTools'
+import * as opTools from '../shared/operationTools'
+import * as stringTools from '../shared/stringTools'
+import MongoCollectionStorage from '../storage/mongoCollection'
+import CachedCollectionStorage from '../storage/mongoCachedCollection'
+import searchOperation from './search/operation'
+import createOperation from './create/operation'
+import readOperation from './read/operation'
+import updateOperation from './update/operation'
+import patchOperation from './patch/operation'
+import deleteOperation from './delete/operation'
+import historyOperation from './history/operation'
 
 /**
   * Generic collection (abstraction over each collection specifics)
@@ -194,4 +191,4 @@ function Collection ({ ctx, env, app, colName, storageColName, fallbackGetDate, 
   }
 }
 
-module.exports = Collection;
+export default Collection;

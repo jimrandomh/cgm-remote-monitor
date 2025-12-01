@@ -1,12 +1,10 @@
-'use strict';
+import express from 'express'
+import * as security from '../security'
+import * as opTools from '../shared/operationTools'
+const apiConst = require('../const.json')
 
 function configure (app, ctx, env) {
-  const express = require('express')
-    , api = express.Router( )
-    , apiConst = require('../const.json')
-    , security = require('../security')
-    , opTools = require('../shared/operationTools')
-  ;
+  const api = express.Router( )
 
   api.get('/lastModified', async function getLastModified (req, res) {
 
@@ -98,4 +96,4 @@ function configure (app, ctx, env) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

@@ -1,14 +1,10 @@
-'use strict';
-
+import * as security from '../../security'
+import * as opTools from '../../shared/operationTools'
+import * as renderer from '../../shared/renderer'
+import * as input from './input'
+import _each from 'lodash/each'
+import FieldsProjector from '../../shared/fieldsProjector'
 const apiConst = require('../../const.json')
-  , security = require('../../security')
-  , opTools = require('../../shared/operationTools')
-  , renderer = require('../../shared/renderer')
-  , input = require('./input')
-  , _each = require('lodash/each')
-  , FieldsProjector = require('../../shared/fieldsProjector')
-  ;
-
 
 /**
   * SEARCH: Search documents from the collection
@@ -75,4 +71,4 @@ function searchOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = searchOperation;
+export default searchOperation;

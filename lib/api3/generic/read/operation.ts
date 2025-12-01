@@ -1,12 +1,9 @@
-'use strict';
-
+import * as security from '../../security';
+import * as opTools from '../../shared/operationTools';
+import * as dateTools from '../../shared/dateTools';
+import * as renderer from '../../shared/renderer';
+import FieldsProjector from '../../shared/fieldsProjector';
 const apiConst = require('../../const.json')
-  , security = require('../../security')
-  , opTools = require('../../shared/operationTools')
-  , dateTools = require('../../shared/dateTools')
-  , renderer = require('../../shared/renderer')
-  , FieldsProjector = require('../../shared/fieldsProjector')
-  ;
 
 /**
   * READ: Retrieves a single document from the collection
@@ -74,4 +71,4 @@ function readOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = readOperation;
+export default readOperation;

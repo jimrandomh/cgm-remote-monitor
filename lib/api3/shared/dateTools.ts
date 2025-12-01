@@ -1,16 +1,14 @@
-'use strict';
+import moment from 'moment';
+import * as stringTools from './stringTools';
 
-const moment = require('moment')
-  , stringTools = require('./stringTools')
-  , apiConst = require('../const.json')
-  ;
+const apiConst = require('../const.json')
 
 
 /**
   * Floor date to whole seconds (cut off milliseconds)
   * @param {Date} date
   */
-function floorSeconds (date) {
+export function floorSeconds (date) {
   let ms = date.getTime();
   ms -= ms % 1000;
   return new Date(ms);
@@ -21,7 +19,7 @@ function floorSeconds (date) {
  * Parse date as moment object from value or array of values.
  * @param {any} value
  */
-function parseToMoment (value)
+export function parseToMoment (value)
 {
   if (!value)
     return null;
@@ -71,8 +69,3 @@ function parseToMoment (value)
   // no parsing option succeeded => failure
   return null;
 }
-
-module.exports = {
-  floorSeconds,
-  parseToMoment
-};

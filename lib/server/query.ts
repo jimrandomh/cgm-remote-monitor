@@ -1,8 +1,6 @@
-'use strict';
-
-const traverse = require('traverse');
-const ObjectID = require('mongodb').ObjectID;
-const moment = require('moment');
+import traverse from 'traverse';
+import { ObjectID } from 'mongodb';
+import moment from 'moment';
 
 const TWO_DAYS = 172800000;
 /**
@@ -215,5 +213,5 @@ create.parseRegEx = parseRegEx;
 create.default_options = default_options;
 
 // expose module as single high level function
-exports = module.exports = create;
+export default create;
 

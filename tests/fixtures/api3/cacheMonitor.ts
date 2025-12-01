@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * Cache monitoring mechanism for tracking and checking cache updates.
  * @param instance
@@ -76,4 +74,4 @@ function CacheMonitor (instance) {
 
 }
 
-module.exports = CacheMonitor;
+export default CacheMonitor;

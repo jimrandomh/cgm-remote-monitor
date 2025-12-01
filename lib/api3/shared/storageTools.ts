@@ -1,6 +1,4 @@
-'use strict';
-
-function getStorageVersion (app) {
+export function getStorageVersion (app) {
 
   return new Promise(function (resolve, reject) {
 
@@ -27,7 +25,7 @@ function getStorageVersion (app) {
 }
 
 
-function getVersionInfo(app) {
+export function getVersionInfo(app) {
 
   return new Promise(function (resolve, reject) {
 
@@ -55,9 +53,3 @@ function getVersionInfo(app) {
     }
   });
 }
-
-
-module.exports = {
-  getStorageVersion,
-  getVersionInfo
-};

@@ -1,13 +1,11 @@
-'use strict';
+import * as dateTools from '../../shared/dateTools';
+import * as renderer from '../../shared/renderer';
+import * as security from '../../security';
+import * as opTools from '../../shared/operationTools';
+import FieldsProjector from '../../shared/fieldsProjector';
+import _ from 'lodash';
 
-const dateTools = require('../../shared/dateTools')
-  , renderer = require('../../shared/renderer')
-  , apiConst = require('../../const.json')
-  , security = require('../../security')
-  , opTools = require('../../shared/operationTools')
-  , FieldsProjector = require('../../shared/fieldsProjector')
-  , _ = require('lodash')
-  ;
+const apiConst = require('../../const.json')
 
 /**
  * HISTORY: Retrieves incremental changes since timestamp
@@ -147,4 +145,4 @@ function historyOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = historyOperation;
+export default historyOperation;

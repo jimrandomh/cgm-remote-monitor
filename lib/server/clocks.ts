@@ -1,7 +1,5 @@
-'use strict';
-
-const express = require('express');
-const path = require('path');
+import express from 'express';
+import path from 'path';
 
 function clockviews() {
 
@@ -31,4 +29,4 @@ function clockviews() {
   return app;
 }
 
-module.exports = clockviews;
+export default clockviews;

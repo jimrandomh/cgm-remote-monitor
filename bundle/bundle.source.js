@@ -1,6 +1,14 @@
 import '../static/css/drawer.css';
 import '../static/css/dropdown.css';
 import '../static/css/sgv.css';
+import client from '../lib/client';
+import unitsModule from '../lib/units';
+import adminPluginsModule from '../lib/admin_plugins';
+import reportPlugins from '../lib/report_plugins';
+import predictions from '../lib/report/predictions';
+import reportclient from '../lib/report/reportclient';
+import profileeditor from '../lib/profile/profileeditor';
+import food from '../lib/food/food';
 
 $ = require("jquery");
 
@@ -29,16 +37,16 @@ var ctx = {
 };
 
 window.Nightscout = {
-    client: require('../lib/client'),
-    units: require('../lib/units')(),
-    admin_plugins: require('../lib/admin_plugins/')(ctx)
+    client: client,
+    units: unitsModule(),
+    admin_plugins: adminPluginsModule(ctx)
 };
 
-window.Nightscout.report_plugins_preinit = require('../lib/report_plugins/');
-window.Nightscout.predictions = require('../lib/report/predictions');
-window.Nightscout.reportclient = require('../lib/report/reportclient');
-window.Nightscout.profileclient = require('../lib/profile/profileeditor');
-window.Nightscout.foodclient = require('../lib/food/food');
+window.Nightscout.report_plugins_preinit = reportPlugins;
+window.Nightscout.predictions = predictions;
+window.Nightscout.reportclient = reportclient;
+window.Nightscout.profileclient = profileeditor;
+window.Nightscout.foodclient = food;
 
 console.info('Nightscout bundle ready');
 

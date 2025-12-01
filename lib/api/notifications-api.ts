@@ -1,12 +1,9 @@
-'use strict';
-
 var consts = require('../constants');
-var bodyParser = require('body-parser');
+import bodyParser from 'body-parser';
+import express from 'express';
 
 function configure (app, wares, ctx) {
-  var express = require('express')
-    , api = express.Router( )
-    ;
+  const api = express.Router( );
 
   app.use(bodyParser.urlencoded({extended : true}));
   app.use(bodyParser.json());
@@ -33,4 +30,4 @@ function configure (app, wares, ctx) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

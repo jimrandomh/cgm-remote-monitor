@@ -1,8 +1,7 @@
-'use strict';
-
-require('should');
+import should from 'should';
 import directionPlugin from '../lib/plugins/direction';
-
+import languageModule from '../lib/language';
+import sandboxModule from '../lib/sandbox';
 describe('BG direction', function ( ) {
 
   var now = Date.now();
@@ -11,11 +10,11 @@ describe('BG direction', function ( ) {
     var ctx = {
       settings: {}
       , pluginBase: pluginBase || {}
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     return sandbox.clientInit(ctx, Date.now(), data);
   }
 

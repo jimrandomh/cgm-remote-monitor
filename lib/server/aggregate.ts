@@ -1,4 +1,4 @@
-var find_options = require('./query');
+import find_options from './query';
 
 function create (conf, api) {
 
@@ -28,5 +28,5 @@ function create (conf, api) {
 
 }
 
-module.exports = create;
+export default create;
 

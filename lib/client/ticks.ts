@@ -1,5 +1,3 @@
-'use strict';
-
 function prepare (client, opts) {
   opts = checkOptions(client, opts);
 
@@ -78,4 +76,4 @@ function prepareLinear (client) {
   }
 }
 
-module.exports = prepare;
+export default prepare;

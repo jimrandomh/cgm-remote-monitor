@@ -1,10 +1,8 @@
-'use strict';
-
-var _ = require('lodash');
-var parse_duration = require('parse-duration'); // https://www.npmjs.com/package/parse-duration
-var times = require('../times');
+import _ from 'lodash';
+import parse_duration from 'parse-duration'; // https://www.npmjs.com/package/parse-duration
+import times from '../times';
+import Storages from 'js-storage';
 var consts = require('../constants');
-var Storages = require('js-storage');
 
 function init (client, $) {
   var careportal: any = {};
@@ -569,4 +567,4 @@ function init (client, $) {
   return careportal;
 }
 
-module.exports = init;
+export default init;

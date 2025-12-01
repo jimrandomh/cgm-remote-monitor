@@ -1,29 +1,31 @@
-'use strict';
-
-const fs = require('fs');
-const request = require('supertest');
-const language = require('../lib/language')(fs);
-
-const bodyParser = require('body-parser');
+import fs from 'fs';
+import request from 'supertest';
+import languageModule from '../lib/language';
+const language = languageModule(fs);
+import apiRoot from '../lib/api/root';
+import api from '../lib/api';
+import envModule from '../lib/server/env';
+import bodyParser from 'body-parser';
+import middlewareModule from '../lib/middleware';
+import express from 'express';
+import bootEventModule from '../lib/server/bootevent';
 
 require('should');
 
 describe('Alexa REST api', function ( ) {
   this.timeout(10000);
-  const apiRoot = require('../lib/api/root');
-  const api = require('../lib/api/');
   before(function (done) {
     delete process.env.API_SECRET;
     process.env.API_SECRET = 'this is my long pass phrase';
-    var env = require('../lib/server/env')( );
+    var env = envModule( );
     env.settings.enable = ['alexa'];
     env.settings.authDefaultRoles = 'readable';
     env.api_secret = 'this is my long pass phrase';
-    this.wares = require('../lib/middleware/')(env);
-    this.app = require('express')( );
+    this.wares = middlewareModule(env);
+    this.app = express( );
     this.app.enable('api');
     var self = this;
-    require('../lib/server/bootevent')(env, language).boot(function booted (ctx) {
+    bootEventModule(env, language).boot(function booted (ctx) {
       self.app.use('/api', bodyParser({
         limit: 1048576 * 50
       }), apiRoot(env, ctx));

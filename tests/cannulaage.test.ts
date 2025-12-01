@@ -1,21 +1,25 @@
-'use strict';
 import cannulaAge from '../lib/plugins/cannulaage';
-
-require('should');
-const helper = require('./inithelper')();
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
+import languageModule from '../lib/language';
+import should from 'should';
+import helperModule from './inithelper';
+const helper = helperModule();
 const levels = helper.ctx.levels;
 
 describe('cage', function ( ) {
-  var env = require('../lib/server/env')();
+  var env = envModule();
   var ctx = helper.getctx();
 
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
   
   var cage = cannulaAge(ctx);
-  var sandbox = require('../lib/sandbox')(ctx);
+  var sandbox = sandboxModule(ctx);
   function prepareSandbox ( ) {
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     sbx.offerProperty('iob', function () {
       return {iob: 0};
     });
@@ -40,7 +44,7 @@ describe('cage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
 
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
@@ -67,7 +71,7 @@ describe('cage', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')()
+      , language: languageModule()
     };
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     cage.setProperties(sbx);

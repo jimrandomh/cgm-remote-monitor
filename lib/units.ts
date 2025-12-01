@@ -1,5 +1,3 @@
-'use strict';
-
 var consts = require('./constants');
 
 function mgdlToMMOL(mgdl) {
@@ -17,4 +15,4 @@ function configure() {
   };
 }
 
-module.exports = configure;
+export default configure;

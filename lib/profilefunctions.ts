@@ -1,8 +1,6 @@
-'use strict';
-
-var _ = require('lodash');
-var c = require('memory-cache');
-var times = require('./times');
+import _ from 'lodash';
+import c from 'memory-cache';
+import times from './times';
 
 var cacheTTL = 5000;
 var prevBasalTreatment = null;
@@ -414,4 +412,4 @@ var moment = ctx.moment;
   return profile;
 }
 
-module.exports = init;
+export default init;

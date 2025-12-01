@@ -1,17 +1,15 @@
 /* eslint require-atomic-updates: 0 */
-'use strict';
-
-require('should');
+import should from 'should';
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
+import * as opTools from '../lib/api3/shared/operationTools';
+import * as _ from 'lodash';
+import * as xml2js from 'xml2js';
+import csvParse from 'csv-parse/lib/sync';
 
 describe('API3 output renderers', function() {
   const self: any = this
     , testConst = require('./fixtures/api3/const.json')
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject')
-    , opTools = require('../lib/api3/shared/operationTools')
-    , _ = require('lodash')
-    , xml2js = require('xml2js')
-    , csvParse = require('csv-parse/lib/sync')
     ;
 
   self.historyFrom = (new Date()).getTime() - 1000; // starting timestamp for HISTORY operations

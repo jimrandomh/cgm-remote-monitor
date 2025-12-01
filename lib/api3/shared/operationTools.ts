@@ -1,13 +1,10 @@
-'use strict';
+import * as stringTools from './stringTools';
+import * as uuid from 'uuid';
+const uuidNamespace = [...Buffer.from("NightscoutRocks!", "ascii")] // official namespace for NS :-)
 
 const apiConst = require('../const.json')
-  , stringTools = require('./stringTools')
-  , uuid = require('uuid')
-  , uuidNamespace = [...Buffer.from("NightscoutRocks!", "ascii")] // official namespace for NS :-)
-  ;
 
-
-function sendJSON ({ res, result, status, fields }) {
+export function sendJSON ({ res, result, status, fields }) {
 
   const json = {
     status: status || apiConst.HTTP.OK,
@@ -26,7 +23,7 @@ function sendJSON ({ res, result, status, fields }) {
 }
 
 
-function sendJSONStatus (res, status, title, description?: string, warning?: string) {
+export function sendJSONStatus (res, status, title, description?: string, warning?: string) {
 
   const json: any = {
     status: status
@@ -53,7 +50,7 @@ function sendJSONStatus (res, status, title, description?: string, warning?: str
  * @param {Object} options
  * @returns {any} - string with error message if validation fails, true in case of success
  */
-function validateCommon (doc, res, options) {
+export function validateCommon (doc, res, options) {
 
   const { isPatching } = options || {};
 
@@ -94,7 +91,7 @@ function validateCommon (doc, res, options) {
  * @param {Object} doc
  * @returns string
  */
-function calculateIdentifier (doc) {
+export function calculateIdentifier (doc) {
   if (!doc)
     return undefined;
 
@@ -111,7 +108,7 @@ function calculateIdentifier (doc) {
  * Validate identifier in the document
  * @param {Object} doc
  */
-function resolveIdentifier (doc) {
+export function resolveIdentifier (doc) {
 
   let identifier = calculateIdentifier(doc);
   if (doc.identifier) {
@@ -124,12 +121,3 @@ function resolveIdentifier (doc) {
     doc.identifier = identifier;
   }
 }
-
-
-module.exports = {
-  sendJSON,
-  sendJSONStatus,
-  validateCommon,
-  calculateIdentifier,
-  resolveIdentifier
-};

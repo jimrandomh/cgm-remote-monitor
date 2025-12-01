@@ -1,10 +1,10 @@
-'use strict';
+import _ from 'lodash';
+import express from 'express';
 
-var consts = require('../../constants');
+const consts = require('../../constants');
 
 function configure (app, wares, ctx) {
-    var express = require('express'),
-        api = express.Router( );
+    var api = express.Router( );
 
     // invoke common middleware
     api.use(wares.sendJSONStatus);
@@ -105,5 +105,5 @@ function configure (app, wares, ctx) {
     return api;
 }
 
-module.exports = configure;
+export default configure;
 

@@ -1,16 +1,12 @@
 /* eslint require-atomic-updates: 0 */
-'use strict';
-
-const request = require('supertest')
-  , apiConst = require('../lib/api3/const.json')
-  ;
-require('should');
+import request from 'supertest';
+const apiConst = require('../lib/api3/const.json');
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
+import should from 'should';
 
 describe('Security of REST API3', function() {
-  const self: any = this
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject')
-    ;
+  const self: any = this;
 
   this.timeout(30000);
 

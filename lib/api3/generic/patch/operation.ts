@@ -1,13 +1,10 @@
-'use strict';
-
-const _ = require('lodash')
-  , apiConst = require('../../const.json')
-  , security = require('../../security')
-  , validate = require('./validate')
-  , opTools = require('../../shared/operationTools')
-  , dateTools = require('../../shared/dateTools')
-  , FieldsProjector = require('../../shared/fieldsProjector')
-  ;
+import _ from 'lodash';
+import * as security from '../../security';
+import validate from './validate';
+import * as opTools from '../../shared/operationTools';
+import * as dateTools from '../../shared/dateTools';
+import FieldsProjector from '../../shared/fieldsProjector';
+const apiConst = require('../../const.json')
 
 /**
   * PATCH: Partially updates document in the collection
@@ -117,4 +114,4 @@ function patchOperation (ctx, env, app, col) {
   };
 }
 
-module.exports = patchOperation;
+export default patchOperation;

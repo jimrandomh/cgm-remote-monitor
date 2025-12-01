@@ -1,7 +1,4 @@
-'use strict';
-
-const utils = require('./utils')
-  ;
+import * as utils from './utils'
 
 /**
  * Insert single document
@@ -9,7 +6,7 @@ const utils = require('./utils')
  * @param {Object} doc
  * @param {Object} options
  */
-function insertOne (col, doc, options) {
+export function insertOne (col, doc, options) {
 
   return new Promise(function (resolve, reject) {
 
@@ -36,7 +33,7 @@ function insertOne (col, doc, options) {
  * @param {string} identifier
  * @param {Object} doc
  */
-function replaceOne (col, identifier, doc) {
+export function replaceOne (col, identifier, doc) {
 
   return new Promise(function (resolve, reject) {
 
@@ -59,7 +56,7 @@ function replaceOne (col, identifier, doc) {
  * @param {string} identifier
  * @param {object} setFields
  */
-function updateOne (col, identifier, setFields) {
+export function updateOne (col, identifier, setFields) {
 
   return new Promise(function (resolve, reject) {
 
@@ -81,7 +78,7 @@ function updateOne (col, identifier, setFields) {
  * @param {Object} col
  * @param {string} identifier
  */
-function deleteOne (col, identifier) {
+export function deleteOne (col, identifier) {
 
   return new Promise(function (resolve, reject) {
 
@@ -101,7 +98,7 @@ function deleteOne (col, identifier) {
 /**
  * Permanently remove many documents matching any of filtering criteria
  */
-function deleteManyOr (col, filterDef) {
+export function deleteManyOr (col, filterDef) {
 
   return new Promise(function (resolve, reject) {
 
@@ -117,11 +114,3 @@ function deleteManyOr (col, filterDef) {
   });
 }
 
-
-module.exports = {
-  insertOne,
-  replaceOne,
-  updateOne,
-  deleteOne,
-  deleteManyOr
-};

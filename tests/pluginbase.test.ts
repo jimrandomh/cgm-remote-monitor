@@ -1,11 +1,12 @@
-require('should');
-var benv = require('benv');
+import should from 'should';
+import benv from 'benv';
 import pluginbaseInit from '../lib/plugins/pluginbase';
+import headlessModule from './fixtures/headless';
 
 describe('pluginbase', function ( ) {
   this.timeout(50000); // TODO: see why this test takes longer on Travis to complete
 
-  var headless = require('./fixtures/headless')(benv, this);
+  var headless = headlessModule(benv, this);
 
   before(function (done) {
     done( );

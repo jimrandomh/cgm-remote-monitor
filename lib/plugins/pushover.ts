@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import Pushover from 'pushover-notifications';
 import request from 'request';
-var times = require('../times');
+import times from '../times';
 
 const init = (env: any, ctx: PluginCtx) => {
   var pushoverAPI = setupPushover(env);

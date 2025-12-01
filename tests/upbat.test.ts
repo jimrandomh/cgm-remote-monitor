@@ -1,10 +1,10 @@
-'use strict';
-
-require('should');
+import should from 'should';
 import fs from 'fs';
 import upbatPlugin from '../lib/plugins/upbat';
-
-var levels = require('../lib/levels');
+import sandboxModule from '../lib/sandbox';
+import levels from '../lib/levels';
+import languageModule from '../lib/language';
+const language = languageModule(fs);
 
 describe('Uploader Battery', function ( ) {
   var data = {devicestatus: [{mills: Date.now(), uploader: {battery: 20}}]};
@@ -12,11 +12,11 @@ describe('Uploader Battery', function ( ) {
   it('display uploader battery status', function (done) {
     var ctx = {
       settings: {}
-      , language: require('../lib/language')(fs)
+      , language: language
       , levels: levels
     };
     ctx.language.set('en');
-    var sandbox = require('../lib/sandbox')(ctx);
+    var sandbox = sandboxModule(ctx);
     
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
 
@@ -46,12 +46,12 @@ describe('Uploader Battery', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')(fs)
+      , language: languageModule(fs)
       , levels: levels
     };
     ctx.language.set('en');
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     var upbat = upbatPlugin(ctx);
     upbat.setProperties(sbx);
@@ -68,12 +68,12 @@ describe('Uploader Battery', function ( ) {
           done();
         }
       }
-      , language: require('../lib/language')(fs)
+      , language: languageModule(fs)
       , levels: levels
     };
     ctx.language.set('en');
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), {});
     var upbat = upbatPlugin(ctx);
     upbat.setProperties(sbx);
@@ -88,12 +88,12 @@ describe('Uploader Battery', function ( ) {
           options.hide.should.equal(true);
           done();
         }
-      }, language: require('../lib/language')(fs)
+      }, language: languageModule(fs)
       , levels: levels
     };
     ctx.language.set('en');
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), {devicestatus: [{uploader: {battery: -1}}]});
     var upbat = upbatPlugin(ctx);
     upbat.setProperties(sbx);
@@ -104,12 +104,12 @@ describe('Uploader Battery', function ( ) {
 
     var ctx = {
       settings: {}
-      , language: require('../lib/language')(fs)
+      , language: languageModule(fs)
       , levels: levels
     };
     ctx.language.set('en');
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     var upbat = upbatPlugin(ctx);
     upbat.setProperties(sbx);

@@ -1,5 +1,5 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
 
 const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;

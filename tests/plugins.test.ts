@@ -1,7 +1,6 @@
-'use strict';
-
 import should from 'should';
 import pluginsInit from '../lib/plugins';
+import languageModule from '../lib/language';
 
 describe('Plugins', function ( ) {
 
@@ -9,7 +8,7 @@ describe('Plugins', function ( ) {
   it('should find client plugins, but not server only plugins', function (done) {
     var plugins = pluginsInit({
       settings: { }
-      , language: require('../lib/language')()
+      , language: languageModule()
     }).registerClientDefaults();
 
     plugins('bgnow').name.should.equal('bgnow');
@@ -24,7 +23,7 @@ describe('Plugins', function ( ) {
   it('should find sever plugins, but not client only plugins', function (done) {
     var plugins = pluginsInit({
       settings: { }
-      , language: require('../lib/language')()
+      , language: languageModule()
     }).registerServerDefaults();
 
     plugins('rawbg').name.should.equal('rawbg');

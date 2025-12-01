@@ -1,15 +1,13 @@
 /* eslint require-atomic-updates: 0 */
 /* global should */
-'use strict';
-
-require('should');
+import should from 'should';
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
+import * as opTools from '../lib/api3/shared/operationTools';
 
 describe('API3 SEARCH', function() {
   const self: any = this
     , testConst = require('./fixtures/api3/const.json')
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject')
-    , opTools = require('../lib/api3/shared/operationTools')
     ;
 
   self.docs = testConst.SAMPLE_ENTRIES;

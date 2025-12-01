@@ -1,9 +1,8 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 var moment = window.moment;
-var times = require('../times');
+import times from '../times';
 var d3 = (global && global.d3) || require('d3');
+import * as reportStorage from '../report/reportstorage';
 
 var daytoday: any = {
   name: 'daytoday'
@@ -15,10 +14,9 @@ function init () {
   return daytoday;
 }
 
-module.exports = init;
+export default init;
 
 daytoday.html = function html (client) {
-  const reportStorage = require('../report/reportstorage');
   var translate = client.translate;
   var ret =
     '<h2>' + translate('Day to day') + '</h2>' +

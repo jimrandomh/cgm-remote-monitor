@@ -1,4 +1,3 @@
-'use strict';
 
 // Craft a JSON friendly status (or error) message.
 function sendJSONStatus(res, status, title, description, warning) {
@@ -22,4 +21,4 @@ function configure ( ) {
   return middleware;
 }
 
-module.exports = configure;
+export default configure;

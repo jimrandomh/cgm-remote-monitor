@@ -1,9 +1,8 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 import timeagoPlugin from './plugins/timeago';
 
-var units = require('./units')();
+import unitsModule from './units';
+const units = unitsModule();
 
 function init(ctx) {
   var moment = ctx.moment;
@@ -84,4 +83,4 @@ function init(ctx) {
   return utils;
 }
 
-module.exports = init;
+export default init;

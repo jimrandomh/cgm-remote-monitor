@@ -1,9 +1,8 @@
-'use strict';
-
-var es = require('event-stream');
-var find_options = require('./query');
-var ObjectID = require('mongodb').ObjectID;
-var moment = require('moment');
+import es from 'event-stream';
+import find_options from './query';
+import { ObjectID } from 'mongodb';
+import moment from 'moment';
+import aggregateModule from './aggregate';
 
 /**********\
  * Entries
@@ -163,7 +162,7 @@ function storage (env, ctx) {
   api.persist = persist;
   api.query_for = query_for;
   api.getEntry = getEntry;
-  api.aggregate = require('./aggregate')({}, api);
+  api.aggregate = aggregateModule({}, api);
   api.indexedFields = [
     'date'
     , 'type'
@@ -191,4 +190,4 @@ storage.queryOpts = {
 
 // expose module
 storage.storage = storage;
-module.exports = storage;
+export default storage;

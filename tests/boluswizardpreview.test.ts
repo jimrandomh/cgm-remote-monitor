@@ -1,19 +1,27 @@
-var should = require('should');
-var Stream = require('stream');
-const helper = require('./inithelper')();
+import should from 'should';
+import Stream from 'stream';
+import helperModule from './inithelper';
+const helper = helperModule();
 import boluswizardpreviewPlugin from '../lib/plugins/boluswizardpreview';
 import ar2Plugin from '../lib/plugins/ar2';
 import iobPlugin from '../lib/plugins/iob';
 import bgnowPlugin from '../lib/plugins/bgnow';
+import sandboxModule from '../lib/sandbox';
+const sandbox = sandboxModule();
+import envModule from '../lib/server/env';
+const env = envModule();
+import notificationsModule from '../lib/notifications';
+import ddataModule from '../lib/data/ddata';
+import profileFunctionsModule from '../lib/profilefunctions';
+import languageModule from '../lib/language';
 
 describe('boluswizardpreview', function ( ) {
-  var env = require('../lib/server/env')();
   env.testMode = true;
 
   var ctx = helper.getctx();
 
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
 
   var boluswizardpreview = boluswizardpreviewPlugin(ctx);
   var ar2 = ar2Plugin(ctx);
@@ -21,7 +29,7 @@ describe('boluswizardpreview', function ( ) {
   var bgnow = bgnowPlugin(ctx);
 
   function prepareSandbox ( ) {
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandbox.serverInit(env, ctx);
     bgnow.setProperties(sbx);
     ar2.setProperties(sbx);
     iob.setProperties(sbx);
@@ -133,7 +141,7 @@ describe('boluswizardpreview', function ( ) {
       , basal: 1
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx: any = {
       settings: {
         units: 'mmol'
@@ -142,12 +150,12 @@ describe('boluswizardpreview', function ( ) {
       , moment: helper.ctx.moment
     };
     
-    ctx.language = require('../lib/language')();
+    ctx.language = languageModule();
     
     var data: any = {sgvs: [{mills: before, mgdl: 100}, {mills: now, mgdl: 100}]};
     data.treatments = [{mills: now, insulin: '1.0'}];
     data.devicestatus = [];
-    data.profile = require('../lib/profilefunctions')([profileData], ctx);
+    data.profile = profileFunctionsModule([profileData], ctx);
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     sbx.properties.iob = iob.calcTotal(data.treatments, data.devicestatus, data.profile, now);
 
@@ -177,7 +185,7 @@ describe('boluswizardpreview', function ( ) {
       , basal: 0.125
     };
 
-    var sandbox = require('../lib/sandbox')();
+    var sandbox = sandboxModule();
     var ctx: any = {
       settings: {
         units: 'mmol'
@@ -186,12 +194,12 @@ describe('boluswizardpreview', function ( ) {
       , moment: helper.ctx.moment
     };
     
-    ctx.language = require('../lib/language')();
+    ctx.language = languageModule();
 
     var data: any = {sgvs: [{mills: before, mgdl: 175}, {mills: now, mgdl: 153}]};
     data.treatments = [{mills: now, insulin: '0.45'}];
     data.devicestatus = [];
-    data.profile = require('../lib/profilefunctions')([profileData], ctx);
+    data.profile = profileFunctionsModule([profileData], ctx);
     var sbx = sandbox.clientInit(ctx, Date.now(), data);
     sbx.properties.iob = iob.calcTotal(data.treatments, data.devicestatus, data.profile, now);
 
@@ -290,8 +298,8 @@ describe('boluswizardpreview', function ( ) {
       , moment: helper.ctx.moment
     };
     
-    ctx.language = require('../lib/language')();
-    var loadedProfile = require('../lib/profilefunctions')(null, ctx);
+    ctx.language = languageModule();
+    var loadedProfile = profileFunctionsModule(null, ctx);
     loadedProfile.loadData([profile]);
 
     var data = {
@@ -301,7 +309,7 @@ describe('boluswizardpreview', function ( ) {
       , profile: loadedProfile
     };
 
-    var sbx = require('../lib/sandbox')().clientInit(ctx, Date.now(), data);
+    var sbx = sandboxModule().clientInit(ctx, Date.now(), data);
 
     iob.setProperties(sbx);
     boluswizardpreview.setProperties(sbx);

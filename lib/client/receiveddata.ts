@@ -1,6 +1,4 @@
-'use strict';
-
-var _ = require('lodash');
+import _ from 'lodash';
 
 var TWO_DAYS = 172800000;
 
@@ -169,4 +167,4 @@ function receiveDData (received, ddata, settings) {
 receiveDData.mergeDataUpdate = mergeDataUpdate;
 receiveDData.mergeTreatmentUpdate = mergeTreatmentUpdate;
 
-module.exports = receiveDData;
+export default receiveDData;

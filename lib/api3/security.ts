@@ -1,11 +1,8 @@
-'use strict';
-
+import _ from 'lodash'
+import shiroTrie from 'shiro-trie'
+import * as opTools from './shared/operationTools'
+import forwarded from 'forwarded-for'
 const apiConst = require('./const.json')
-  , _ = require('lodash')
-  , shiroTrie = require('shiro-trie')
-  , opTools = require('./shared/operationTools')
-  , forwarded = require('forwarded-for')
-  ;
 
 
 function getRemoteIP (req) {
@@ -14,7 +11,7 @@ function getRemoteIP (req) {
 }
 
 
-function authenticate (opCtx) {
+export function authenticate (opCtx) {
   return new Promise(function promise (resolve, reject) {
 
     let { app, ctx, req, res } = opCtx;
@@ -56,7 +53,7 @@ function authenticate (opCtx) {
  * @param {any} auth
  * @param {any} permission
  */
-function checkPermission (auth, permission) {
+export function checkPermission (auth, permission) {
 
   if (auth) {
     const found = _.find(auth.shiros, function checkEach (shiro) {
@@ -71,7 +68,7 @@ function checkPermission (auth, permission) {
 
 
 
-function demandPermission (opCtx, permission) {
+export function demandPermission (opCtx, permission) {
   return new Promise(function promise (resolve, reject) {
     const { auth, res } = opCtx;
 
@@ -84,9 +81,3 @@ function demandPermission (opCtx, permission) {
   });
 }
 
-
-module.exports = {
-  authenticate,
-  checkPermission,
-  demandPermission
-};

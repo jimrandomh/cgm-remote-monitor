@@ -137,4 +137,4 @@ dataProcessor.processTempBasals = function processTempBasals (profile, tempBasal
   return o3;
 }
 
-module.exports = dataProcessor;
+export default dataProcessor;

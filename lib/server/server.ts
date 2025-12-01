@@ -26,9 +26,14 @@
 // DB Connection setup and utils
 ///////////////////////////////////////////////////
 
-const fs = require('fs');
-const env = require('./env')( );
-const language = require('../language')();
+import fs from 'fs';
+import envModule from './env';
+const env = envModule();
+import languageModule from '../language';
+import appModule from './app';
+import booteventModule from './bootevent';
+import websocketModule from './websocket';
+const language = languageModule();
 const translate = language.set(env.settings.language).translate;
 language.loadLocalization(fs);
 
@@ -47,11 +52,11 @@ function create (app) {
   return transport.createServer(app);
 }
 
-require('./bootevent')(env, language).boot(function booted (ctx) {
+booteventModule(env, language).boot(function booted (ctx) {
 
     console.log('Boot event processing completed');
     
-    var app = require('./app')(env, ctx);
+    var app = appModule(env, ctx);
     var server = create(app).listen(PORT, HOSTNAME);
     console.log(translate('Listening on port'), PORT, HOSTNAME);
 
@@ -68,7 +73,7 @@ require('./bootevent')(env, language).boot(function booted (ctx) {
     ///////////////////////////////////////////////////
     // setup socket io for data and message transmission
     ///////////////////////////////////////////////////
-    var websocket = require('./websocket')(env, ctx, server);
+    var websocket = websocketModule(env, ctx, server);
 
     //after startup if there are no alarms send all clear
     let sendStartupAllClearTimer = setTimeout(function sendStartupAllClear () {

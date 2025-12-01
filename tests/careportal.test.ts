@@ -1,7 +1,7 @@
-'use strict';
-
-require('should');
-var benv = require('benv');
+import should from 'should';
+import benv from 'benv';
+import headlessModule from './fixtures/headless';
+import hashauth from '../lib/client/hashauth';
 
 var nowData = {
   sgvs: [
@@ -17,7 +17,7 @@ function sleep(ms) {
 describe('careportal', function ( ) {
   this.timeout(60000); // TODO: see why this test takes longer on Travis to complete
 
-  var headless = require('./fixtures/headless')(benv, this);
+  var headless = headlessModule(benv, this);
 
   before(function (done) {
 
@@ -44,7 +44,6 @@ describe('careportal', function ( ) {
 
 	  var client = window.Nightscout.client;
 	
-    var hashauth = require('../lib/client/hashauth');
     hashauth.init(client,$);
     hashauth.verifyAuthentication = function mockVerifyAuthentication(next) { 
       hashauth.authenticated = true;

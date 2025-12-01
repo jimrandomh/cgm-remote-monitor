@@ -1,14 +1,12 @@
-'use strict';
-
 const consts = require('../../constants');
-const moment = require('moment');
-const { query } = require('express');
-const _take = require('lodash/take');
-const _ = require('lodash');
+import moment from 'moment';
+import { query } from 'express';
+import _take from 'lodash/take';
+import _ from 'lodash';
+import express from 'express';
 
 function configure (app, wares, ctx, env) {
-  var express = require('express')
-    , api = express.Router();
+  var api = express.Router();
 
   // invoke common middleware
   api.use(wares.sendJSONStatus);
@@ -137,4 +135,4 @@ function configure (app, wares, ctx, env) {
   return api;
 }
 
-module.exports = configure;
+export default configure;

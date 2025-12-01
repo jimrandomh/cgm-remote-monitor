@@ -1,6 +1,6 @@
-var _ = require('lodash');
+import _ from 'lodash';
 
-module.exports = function create_device_obscurity (env) {
+export default function create_device_obscurity (env) {
   function obscure_device (req, res, next) {
     if (res.entries && env.settings.obscureDeviceProvenance) {
       var entries = _.cloneDeep(res.entries);

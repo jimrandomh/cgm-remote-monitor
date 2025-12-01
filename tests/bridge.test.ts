@@ -1,10 +1,7 @@
-'use strict';
-
-var should = require('should');
+import should from 'should';
+import * as bridge from '../lib/plugins/bridge';
 
 describe('bridge', function ( ) {
-  var bridge = require('../lib/plugins/bridge');
-
   var env = {
     extendedSettings: {
       bridge: {
@@ -16,7 +13,7 @@ describe('bridge', function ( ) {
   };
 
   it('be creatable', function () {
-    var configed = bridge(env);
+    var configed = bridge.init(env);
     should.exist(configed);
     should.exist(configed.startEngine);
     should.exist(configed.startEngine.call);

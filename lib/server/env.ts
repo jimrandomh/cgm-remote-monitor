@@ -1,22 +1,20 @@
-'use strict';
+import _each from 'lodash/each';
+import _trim from 'lodash/trim';
+import _forIn from 'lodash/forIn';
+import _startsWith from 'lodash/startsWith';
+import _camelCase from 'lodash/camelCase';
+import enclave from './enclave';
+import settingsModule from '../settings';
+import mongoParser from 'mongo-url-parser';
 
-const _each = require('lodash/each');
-const _trim = require('lodash/trim');
-const _forIn = require('lodash/forIn');
-const _startsWith = require('lodash/startsWith');
-const _camelCase = require('lodash/camelCase');
-const enclave = require('./enclave');
+import stringEntropy from 'fast-password-entropy'
 
-const mongoParser = require('mongo-url-parser');
-
-const stringEntropy = require('fast-password-entropy')
-
-const fs = require('fs');
-const crypto = require('crypto');
+import fs from 'fs';
+import crypto from 'crypto';
 const consts = require('../constants');
 
 const env: any = {
-  settings: require('../settings')()
+  settings: settingsModule()
 };
 
 var shadowEnv;
@@ -161,7 +159,7 @@ function updateSettings () {
   }
 }
 
-function readENV (varName: string, defaultValue?: any): any {
+function readENV (varName: string, defaultValue?: string): string|null {
   //for some reason Azure uses this prefix, maybe there is a good reason
   var value = shadowEnv['CUSTOMCONNSTR_' + varName] ||
     shadowEnv['CUSTOMCONNSTR_' + varName.toLowerCase()] ||
@@ -219,4 +217,4 @@ function findExtendedSettings (envs) {
   return extended;
 }
 
-module.exports = config;
+export default config;

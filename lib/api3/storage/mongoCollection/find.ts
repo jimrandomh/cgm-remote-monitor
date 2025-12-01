@@ -1,8 +1,5 @@
-'use strict';
-
-const utils = require('./utils')
-  , _ = require('lodash')
-  ;
+import * as utils from './utils'
+import _ from 'lodash'
 
 
 /**
@@ -12,7 +9,7 @@ const utils = require('./utils')
  * @param {Object} projection
  * @param {Object} options
  */
-function findOne (col, identifier, projection, options) {
+export function findOne (col, identifier, projection, options) {
 
   return new Promise(function (resolve, reject) {
 
@@ -43,7 +40,7 @@ function findOne (col, identifier, projection, options) {
  * @param {Object} projection
  * @param {Object} options
  */
-function findOneFilter (col, filter, projection, options) {
+export function findOneFilter (col, filter, projection, options) {
 
   return new Promise(function (resolve, reject) {
 
@@ -68,7 +65,7 @@ function findOneFilter (col, filter, projection, options) {
 /**
  * Find many documents matching the filtering criteria
  */
-function findMany (col, args) {
+export function findMany (col, args) {
   const logicalOperator = args.logicalOperator || 'and';
   return new Promise(function (resolve, reject) {
 
@@ -93,9 +90,3 @@ function findMany (col, args) {
   });
 }
 
-
-module.exports = {
-  findOne,
-  findOneFilter,
-  findMany
-};

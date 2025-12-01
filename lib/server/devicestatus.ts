@@ -1,7 +1,6 @@
-'use strict';
-
-var moment = require('moment');
-var find_options = require('./query');
+import moment from 'moment';
+import find_options from './query';
+import aggregateModule from './aggregate';
 
 function storage (collection, ctx) {
 
@@ -123,7 +122,7 @@ function storage (collection, ctx) {
   api.query_for = query_for;
   api.last = last;
   api.remove = remove;
-  api.aggregate = require('./aggregate')({}, api);
+  api.aggregate = aggregateModule({}, api);
   api.indexedFields = [
     'created_at'
 
@@ -139,4 +138,4 @@ storage.queryOpts = {
   dateField: 'created_at'
 };
 
-module.exports = storage;
+export default storage;

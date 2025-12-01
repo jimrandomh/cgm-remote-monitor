@@ -1,14 +1,26 @@
-'use strict';
-
-const _get = require('lodash/get');
-const express = require('express');
-const compression = require('compression');
-const bodyParser = require('body-parser');
-const randomToken = require('random-token');
-
-const path = require('path');
-const fs = require('fs');
-const ejs = require('ejs');
+import _get from 'lodash/get';
+import express from 'express';
+import compression from 'compression';
+import bodyParser from 'body-parser';
+import randomToken from 'random-token';
+import path from 'path';
+import fs from 'fs';
+import ejs from 'ejs';
+import bootErrorViewModule from './booterror';
+import apiRootModule from '../api/root';
+import apiModule from '../api';
+import api2Module from '../api2';
+import api3Module from '../api3';
+import clocksModule from './clocks';
+import webpackHotMiddlewareModule from 'webpack-hot-middleware';
+import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
+import webpack from 'webpack';
+import webpackDevMiddleware from 'webpack-dev-middleware';
+import minify from 'express-minify';
+import myCssmin from 'cssmin';
+// Handle errors with express's errorhandler, to display more readable error messages.
+import errorhandler from 'errorhandler';
 
 function resolvePath(filePath) {
 
@@ -81,7 +93,6 @@ function create (env, ctx) {
 
 
       console.info('Enabled SECURE_HSTS_HEADER (HTTP Strict Transport Security)');
-      const helmet = require('helmet');
       var includeSubDomainsValue = env.secureHstsHeaderIncludeSubdomains;
       var preloadValue = env.secureHstsHeaderPreload;
       app.use(helmet({
@@ -113,7 +124,7 @@ function create (env, ctx) {
   }
 
   app.set('view engine', 'ejs');
-  app.engine('html', require('ejs').renderFile);
+  app.engine('html', ejs.renderFile);
   app.set("views", resolvePath('/views'));
 
   let cacheBuster = process.env.NODE_ENV == 'development' ? 'developmentMode': randomToken(16);
@@ -156,7 +167,7 @@ function create (env, ctx) {
   }));
 
   if (ctx.bootErrors && ctx.bootErrors.length > 0) {
-    const bootErrorView = require('./booterror')(env, ctx);
+    const bootErrorView = bootErrorViewModule(env, ctx);
     bootErrorView.setLocals(app.locals);
     app.get('*', bootErrorView);
     return app;
@@ -182,10 +193,10 @@ function create (env, ctx) {
   ///////////////////////////////////////////////////
   // api and json object variables
   ///////////////////////////////////////////////////
-  const apiRoot = require('../api/root')(env, ctx);
-  var api = require('../api/')(env, ctx);
-  var api2 = require('../api2/')(env,ctx, api);
-  var api3 = require('../api3/')(env, ctx);
+  const apiRoot = apiRootModule(env, ctx);
+  var api = apiModule(env, ctx);
+  var api2 = api2Module(env,ctx, api);
+  var api3 = api3Module(env, ctx);
 
   app.use(compression({
     filter: function shouldCompress (req, res) {
@@ -238,7 +249,7 @@ function create (env, ctx) {
     });
   });
 
-  const clockviews = require('./clocks')(env, ctx);
+  const clockviews = clocksModule(env, ctx);
   clockviews.setLocals(app.locals);
 
   app.use("/clock", clockviews);
@@ -268,7 +279,6 @@ function create (env, ctx) {
 
   // API docs
 
-  const swaggerUi = require('swagger-ui-express');
   const swaggerUseSchema = schema => (...args) => swaggerUi.setup(schema)(...args);
   const swaggerDocument = require('./swagger.json');
   const swaggerDocumentApiV3 = require('../api3/swagger.json');
@@ -293,9 +303,8 @@ function create (env, ctx) {
     app.locals.mode = 'development';
     app.locals.bundle = '/devbundle';
 
-    const webpack = require('webpack');
     const webpack_conf = require('../../webpack/webpack.config');
-    const middleware = require('webpack-dev-middleware');
+    const middleware = webpackDevMiddleware;
     const compiler = webpack(webpack_conf);
 
     app.use(
@@ -305,7 +314,7 @@ function create (env, ctx) {
       })
     );
 
-    app.use(require("webpack-hot-middleware")(compiler, {
+    app.use(webpackHotMiddlewareModule(compiler, {
       heartbeat: 1000
     }));
   }
@@ -322,9 +331,6 @@ function create (env, ctx) {
 
     console.log('Production environment detected, enabling Minify');
 
-    var minify = require('express-minify');
-    var myCssmin = require('cssmin');
-
     app.use(minify({
       js_match: /\.js/
       , css_match: /\.css/
@@ -340,11 +346,9 @@ function create (env, ctx) {
 
   }
 
-  // Handle errors with express's errorhandler, to display more readable error messages.
-  var errorhandler = require('errorhandler');
   //if (process.env.NODE_ENV === 'development') {
   app.use(errorhandler());
   //}
   return app;
 }
-module.exports = create;
+export default create;

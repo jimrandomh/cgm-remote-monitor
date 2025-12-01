@@ -1,12 +1,13 @@
 import _ from 'lodash';
-var times = require('../times');
+import times from '../times';
+import utilsModule from '../utils';
 
 // var ALL_STATUS_FIELDS = ['status-symbol', 'status-label', 'iob', 'freq', 'rssi']; Unused variable
 
 const init = ((ctx: PluginCtx) => {
   var moment = ctx.moment;
 
-  var utils = require('../utils')(ctx);
+  var utils = utilsModule(ctx);
   var translate = ctx.language.translate;
   var levels = ctx.levels;  
 

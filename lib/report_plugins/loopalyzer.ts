@@ -1,5 +1,3 @@
-'use strict';
-
 //var _ = require('lodash');
 var moment = window.moment;
 //var times = require('../times');
@@ -15,7 +13,7 @@ function init () {
   return loopalyzer;
 }
 
-module.exports = init;
+export default init;
 
 var laDebug = false; // If we should print console.logs
 var laVersion = '2019-02-02 v6';

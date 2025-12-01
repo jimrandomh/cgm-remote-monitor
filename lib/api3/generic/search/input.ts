@@ -1,10 +1,7 @@
-'use strict';
-
+import * as dateTools from '../../shared/dateTools';
+import * as stringTools from '../../shared/stringTools';
+import * as opTools from '../../shared/operationTools';
 const apiConst = require('../../const.json')
-  , dateTools = require('../../shared/dateTools')
-  , stringTools = require('../../shared/stringTools')
-  , opTools = require('../../shared/operationTools')
-  ;
 
 const filterRegex = /(.*)\$([a-zA-Z]+)/;
 
@@ -49,7 +46,7 @@ function parseValue(param, value) {
 /**
  * Parse filtering criteria from query string
  */
-function parseFilter (req, res) {
+export function parseFilter (req, res) {
   const filter = []
     , reservedParams = ['token', 'sort', 'sort$desc', 'limit', 'skip', 'fields', 'now']
     , operators = ['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin', 're']
@@ -86,7 +83,7 @@ function parseFilter (req, res) {
 /**
  * Parse sorting from query string
  */
-function parseSort (req, res) {
+export function parseSort (req, res) {
   let sort: any = {}
     , sortDirection = 1;
 
@@ -116,7 +113,7 @@ function parseSort (req, res) {
 /**
  * Parse skip (offset) from query string
  */
-function parseSkip (req, res) {
+export function parseSkip (req, res) {
   let skip = 0;
 
   if (req.query.skip) {
@@ -131,10 +128,3 @@ function parseSkip (req, res) {
 
   return skip;
 }
-
-
-module.exports = {
-  parseFilter,
-  parseSort,
-  parseSkip
-};

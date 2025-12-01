@@ -1,12 +1,10 @@
-'use strict';
+import express from 'express';
+const api = express.Router( )
+import * as storageTools from '../shared/storageTools';
+import * as opTools from '../shared/operationTools';
 
 function configure (app) {
-  const express = require('express')
-    , api = express.Router( )
-    , apiConst = require('../const.json')
-    , storageTools = require('../shared/storageTools')
-    , opTools = require('../shared/operationTools')
-    ;
+  const apiConst = require('../const.json')
 
   api.get('/version', async function getVersion (req, res) {
 
@@ -25,4 +23,4 @@ function configure (app) {
 
   return api;
 }
-module.exports = configure;
+export default configure;

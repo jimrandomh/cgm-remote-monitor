@@ -1,15 +1,13 @@
 /* eslint require-atomic-updates: 0 */
 /* global should */
-'use strict';
-
-require('should');
+import should from 'should';
+import instance from './fixtures/api3/instance';
+import authSubject from './fixtures/api3/authSubject';
+import * as utils from './fixtures/api3/utils';
 
 describe('API3 UPDATE', function() {
   const self: any = this
     , testConst = require('./fixtures/api3/const.json')
-    , instance = require('./fixtures/api3/instance')
-    , authSubject = require('./fixtures/api3/authSubject')
-    , utils = require('./fixtures/api3/utils')
     ;
 
   self.validDoc = {

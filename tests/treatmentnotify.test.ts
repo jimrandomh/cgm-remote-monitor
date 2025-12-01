@@ -1,16 +1,21 @@
-var _ = require('lodash');
-var should = require('should');
-var levels = require('../lib/levels');
+import _ from 'lodash';
+import should from 'should';
+import levels from '../lib/levels';
 import treatmentnotifyPlugin from '../lib/plugins/treatmentnotify';
+import envModule from '../lib/server/env';
+import ddataModule from '../lib/data/ddata';
+import languageModule from '../lib/language';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
 
 describe('treatmentnotify', function ( ) {
 
-  var env = require('../lib/server/env')();
+  var env = envModule();
   var ctx: any = {};
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
   ctx.levels = levels;
-  ctx.language = require('../lib/language')().set('en');
+  ctx.language = languageModule().set('en');
 
   var treatmentnotify = treatmentnotifyPlugin(ctx);
 
@@ -21,7 +26,7 @@ describe('treatmentnotify', function ( ) {
     ctx.ddata.sgvs = [{mills: now, mgdl: 100}];
     ctx.ddata.treatments = [{eventType: 'BG Check', glucose: '100', mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     treatmentnotify.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm());
     should.exist(ctx.notifications.snoozedBy({level: levels.URGENT}));
@@ -36,7 +41,7 @@ describe('treatmentnotify', function ( ) {
     ctx.ddata.sgvs = [{mills: now, mgdl: 100}];
     ctx.ddata.treatments = [{mills: now - (15 * 60 * 1000)}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     treatmentnotify.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm());
     should.exist(ctx.notifications.snoozedBy({level: levels.URGENT}));
@@ -51,7 +56,7 @@ describe('treatmentnotify', function ( ) {
     ctx.ddata.sgvs = [{mills: now, mgdl: 100}];
     ctx.ddata.mbgs = [{mgdl: '100', mills: now}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     treatmentnotify.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm());
     should.exist(ctx.notifications.snoozedBy({level: levels.URGENT}));
@@ -66,7 +71,7 @@ describe('treatmentnotify', function ( ) {
     ctx.ddata.sgvs = [{mills: now, mgdl: 100}];
     ctx.ddata.mbgs = [{mgdl: '100', mills: now - (15 * 60 * 1000)}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     treatmentnotify.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm());
     should.exist(ctx.notifications.snoozedBy({level: levels.URGENT}));
@@ -80,7 +85,7 @@ describe('treatmentnotify', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.treatments = [{mills: now, mgdl: 40, eventType: 'Announcement', isAnnouncement: true, notes: 'This not an alarm'}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
 
     var fakeSnooze = {
       level: levels.URGENT
@@ -110,7 +115,7 @@ describe('treatmentnotify', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.treatments = [{mills: now, mgdl: 100, eventType: 'Announcement', isAnnouncement: true, notes: 'This not an alarm'}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
 
     treatmentnotify.checkNotifications(sbx);
 

@@ -1,5 +1,5 @@
-'use strict';
-var translate = require('../language')().translate;
+import languageModule from '../language';
+const translate = languageModule().translate;
 var d3 = (global && global.d3) || require('d3');
 
 var calibrations: any = {
@@ -12,7 +12,7 @@ function init () {
   return calibrations;
 }
 
-module.exports = init;
+export default init;
 
 calibrations.html = function html (client) {
   var translate = client.translate;

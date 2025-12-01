@@ -1,7 +1,7 @@
-var mime = require('mime')
-var url = require('url')
+import mime from 'mime'
+import url from 'url'
 
-module.exports = function (formats) {
+export default function (formats) {
   if (!Array.isArray(formats))
     throw new TypeError('Formats must be an array.')
 

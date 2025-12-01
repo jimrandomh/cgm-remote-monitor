@@ -1,20 +1,25 @@
-var should = require('should');
-var levels = require('../lib/levels');
+import should from 'should';
+import levels from '../lib/levels';
 import simplealarmsPlugin from '../lib/plugins/simplealarms';
 import bgnowPlugin from '../lib/plugins/bgnow';
+import envModule from '../lib/server/env';
+import languageModule from '../lib/language';
+import ddataModule from '../lib/data/ddata';
+import notificationsModule from '../lib/notifications';
+import sandboxModule from '../lib/sandbox';
 
 describe('simplealarms', function ( ) {
-  var env = require('../lib/server/env')();
+  var env = envModule();
   var ctx: any = {
     settings: {}
-    , language: require('../lib/language')()
+    , language: languageModule()
     , levels: levels
   };
 
   var simplealarms = simplealarmsPlugin(ctx);
 
-  ctx.ddata = require('../lib/data/ddata')();
-  ctx.notifications = require('../lib/notifications')(env, ctx);
+  ctx.ddata = ddataModule();
+  ctx.notifications = notificationsModule(env, ctx);
   var bgnow = bgnowPlugin(ctx);
 
   var now = Date.now();
@@ -25,7 +30,7 @@ describe('simplealarms', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mills: now, mgdl: 100}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     simplealarms.checkNotifications(sbx);
     should.not.exist(ctx.notifications.findHighestAlarm());
 
@@ -36,7 +41,7 @@ describe('simplealarms', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mills: before, mgdl: 171}, {mills: now, mgdl: 181}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     bgnow.setProperties(sbx);
     simplealarms.checkNotifications(sbx);
     var highest = ctx.notifications.findHighestAlarm();
@@ -49,7 +54,7 @@ describe('simplealarms', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mills: now, mgdl: 400}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     simplealarms.checkNotifications(sbx);
     ctx.notifications.findHighestAlarm().level.should.equal(levels.URGENT);
 
@@ -60,7 +65,7 @@ describe('simplealarms', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mills: now, mgdl: 70}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     simplealarms.checkNotifications(sbx);
     ctx.notifications.findHighestAlarm().level.should.equal(levels.WARN);
 
@@ -71,7 +76,7 @@ describe('simplealarms', function ( ) {
     ctx.notifications.initRequests();
     ctx.ddata.sgvs = [{mills: now, mgdl: 40}];
 
-    var sbx = require('../lib/sandbox')().serverInit(env, ctx);
+    var sbx = sandboxModule().serverInit(env, ctx);
     simplealarms.checkNotifications(sbx);
     ctx.notifications.findHighestAlarm().level.should.equal(levels.URGENT);
 

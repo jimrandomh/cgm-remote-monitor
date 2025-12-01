@@ -1,12 +1,8 @@
-'use strict';
-
-require('should');
-
-var moment = require('moment');
+import should from 'should';
+import moment from 'moment';
+import query from '../lib/server/query';
 
 describe('query', function ( ) {
-  var query = require('../lib/server/query');
-
   it('should provide default options', function ( ) {
     var opts = query();
 

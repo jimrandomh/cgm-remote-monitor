@@ -1,9 +1,6 @@
-'use strict';
-
-require('should');
-let _ = require('lodash');
-
-let renderer = require('../lib/client/renderer');
+import should from 'should';
+import _ from 'lodash';
+import renderer from '../lib/client/renderer';
 
 describe('renderer', () => {
   describe('bubbleScale', () => {

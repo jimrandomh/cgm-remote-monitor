@@ -1,11 +1,8 @@
-'use strict';
-
+import * as security from '../../security'
+import validate from './validate'
+import path from 'path'
+import * as opTools from '../../shared/operationTools'
 const apiConst = require('../../const.json')
-  , security = require('../../security')
-  , validate = require('./validate')
-  , path = require('path')
-  , opTools = require('../../shared/operationTools')
-  ;
 
 /**
  * Replace existing document in the collection
@@ -59,4 +56,4 @@ async function replace (opCtx, doc, storageDoc, options) {
 }
 
 
-module.exports = replace;
+export default replace;
